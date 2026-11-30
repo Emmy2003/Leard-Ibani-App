@@ -1,0 +1,12 @@
+source_id,title,type,year,holder,url,permission_status,notes
+SRC-001,Ibani New Testament (27 books),scripture_text,2024,Luke Initiative / The Seed Company,https://find.bible/bibles/IBYTSC/,not_requested,"Copyright (c) The Seed Company, rights reserved, per find.bible; no open licence stated. Also on YouVersion (ID 3936). Cited as a reference only: NO text is copied into data/. Request written permission before any use."
+SRC-002,Global Recordings Network - Ijaw: Bonny audio,audio,,Global Recordings Network,https://globalrecordings.net/en/language/iby,not_requested,GRN language no. 2394. Short Bible stories/messages as MP3. Check GRN terms before reuse.
+SRC-003,A Dictionary of Ibani (Green; Brown; Fombo),dictionary,2005,Authors / publisher,,not_requested,Best lexicon source. Needs permission and a physical or scanned copy.
+SRC-004,Ibani bibi dawo diri: studies in the Ibani dialects of Ijo (Fombo),linguistics,1975,Rivers Readers Project,,not_requested,Dialect study. Occasional publication #2.
+SRC-005,Einige Notizen ueber Bonny... mit einem Glossarium (Koeler),glossary,1848,,,to_verify,Very old; likely public domain but verify. Spelling is archaic.
+SRC-006,Kleines Woerterbuch der Bonny-Sprache (Koeler),glossary,1843,,,to_verify,Very old; likely public domain but verify. Spelling is archaic.
+SRC-007,CMS mission Ibani scripture portions,scripture_text,1870-1985,Church Missionary Society / others,,to_verify,Historic portions. Locate archives and check rights.
+SRC-100,Apex community recordings,audio,,Apex / Bonny community,,granted,Our own crowdsourced data. Governed by consents.csv.
+SRC-101,Apex native-speaker phrase list,phrases,,Apex / Bonny community,,granted,Hand-built seed set written by native speakers.
+SRC-008,Endangered Languages Project: Kalabari/Ijo bibliography page (lists Ibani works),bibliography,,Endangered Languages Project,https://endangeredlanguages.com/lang/7936/bibliography,granted,"Used only to locate Ibani publications (Fombo 1975; Green, Brown & Fombo 2005). Cite as a finding aid; no text copied."
+SRC-009,Tide News (2013): LG chairmen set to develop Ibani language curriculum,news,2013,The Tide newspaper,https://www.thetidenewsonline.com/2013/03/lg-chairmen-set-to-develop-ibani-language-curriculum,granted,"Background only: Bonny and Opobo/Nkoro councils planned an Ibani curriculum; Rivers State law requires indigenous language teaching; an Ibani orthography was reported approved. Cite, do not copy. Follow up with Rivers Readers Project (Dr Tony Enyia) and the National Museum, Port Harcourt."

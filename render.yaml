@@ -1,0 +1,37 @@
+# Render "Blueprint": deploys the API and a PostgreSQL database in one go.
+# Dashboard > New > Blueprint > pick this repo. Fill in the values marked sync: false when asked.
+# Check Render's current free-plan limits (free databases can expire). For the demo day use a paid starter plan.
+services:
+  - type: web
+    name: learn-ibani-api
+    runtime: docker
+    dockerContext: ./backend
+    dockerfilePath: ./backend/Dockerfile
+    plan: starter
+    region: frankfurt            # closest to Nigeria on Render. Record this in docs/policies/09
+    healthCheckPath: /health
+    envVars:
+      - { key: APP_ENV, value: production }
+      - { key: TRUST_PROXY, value: "true" }
+      - { key: PROXY_HOPS, value: "1" }
+      - { key: SECRET_KEY, generateValue: true }
+      - key: DATABASE_URL
+        fromDatabase: { name: learn-ibani-db, property: connectionString }
+      - { key: ALLOWED_ORIGINS, sync: false }   # https://YOUR-APP-ADDRESS
+      - { key: FRONTEND_URL, sync: false }      # https://YOUR-APP-ADDRESS
+      - { key: PUBLIC_API_URL, sync: false }    # https://YOUR-API-ADDRESS
+      - { key: SMTP_HOST, sync: false }
+      - { key: SMTP_PORT, value: "587" }
+      - { key: SMTP_USER, sync: false }
+      - { key: SMTP_PASSWORD, sync: false }
+      - { key: MAIL_FROM, sync: false }
+      - { key: GOOGLE_CLIENT_ID, sync: false }
+      - { key: GOOGLE_CLIENT_SECRET, sync: false }
+      - { key: FACEBOOK_CLIENT_ID, sync: false }
+      - { key: FACEBOOK_CLIENT_SECRET, sync: false }
+      - { key: LINKEDIN_CLIENT_ID, sync: false }
+      - { key: LINKEDIN_CLIENT_SECRET, sync: false }
+databases:
+  - name: learn-ibani-db
+    plan: basic-256mb
+    region: frankfurt

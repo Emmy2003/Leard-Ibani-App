@@ -1,0 +1,63 @@
+/*
+  THEME FILE: the only place colours live.
+  Light values come from Figma variant D, dark values from variant A.
+  Change a value here and the whole app follows.
+*/
+:root {
+  color-scheme: light;
+  --bg: #f7fafc;
+  --surface: #ffffff;
+  --surface-2: #eaf1f8;
+  --primary: #093e70;
+  --text: #093e70;
+  --muted: #596d83;
+  --accent: #ff9f08;
+  --on-accent: #093e70;
+  --success: #20854a;
+  --danger: #c0392b;
+  --border: rgba(9, 62, 112, 0.14);
+  --shadow: 0 8px 28px rgba(9, 62, 112, 0.1);
+  --egret: #ffffff;
+  --hero-a: #093e70;
+  --hero-b: #0b5394;
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #010b1a;
+  --surface: #011127;
+  --surface-2: #001b44;
+  --primary: #001b44;
+  --text: #ffffff;
+  --muted: #8095b1;
+  --accent: #fa9802;
+  --on-accent: #001b44;
+  --success: #3dbe74;
+  --danger: #ff6b5e;
+  --border: rgba(128, 149, 177, 0.22);
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+  --hero-a: #001b44;
+  --hero-b: #00306f;
+}
+
+/* If scripts are blocked, still follow the device setting. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --bg: #010b1a;
+    --surface: #011127;
+    --surface-2: #001b44;
+    --primary: #001b44;
+    --text: #ffffff;
+    --muted: #8095b1;
+    --accent: #fa9802;
+    --on-accent: #001b44;
+    --success: #3dbe74;
+    --danger: #ff6b5e;
+    --border: rgba(128, 149, 177, 0.22);
+    --shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+    --hero-a: #001b44;
+    --hero-b: #00306f;
+  }
+}

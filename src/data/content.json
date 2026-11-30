@@ -1,0 +1,728 @@
+{
+  "meta": {
+    "sample": true,
+    "note": "All Ibani words and history in this file are placeholders. Replace them with verified material from native speakers and historians."
+  },
+  "introCards": [
+    {
+      "id": "i1",
+      "scene": "river",
+      "headline": "Meet the Bonny people",
+      "text": "Sample content: replace this with the verified story from our research team."
+    },
+    {
+      "id": "i2",
+      "scene": "canoe",
+      "headline": "Where the river meets the sea",
+      "text": "Sample content: replace this with the verified story from our research team."
+    },
+    {
+      "id": "i3",
+      "scene": "kingdom",
+      "headline": "A kingdom with a story",
+      "text": "Sample content: replace this with the verified story from our research team."
+    },
+    {
+      "id": "i4",
+      "scene": "drums",
+      "headline": "Voices and traditions",
+      "text": "Sample content: replace this with the verified story from our research team."
+    },
+    {
+      "id": "i5",
+      "scene": "welcome",
+      "headline": "Now learn their language",
+      "text": "Start with a few words today and keep going one short lesson at a time.",
+      "cta": "Continue"
+    }
+  ],
+  "goals": [
+    {
+      "id": "heritage",
+      "label": "Connect with my heritage"
+    },
+    {
+      "id": "family",
+      "label": "Speak with my family"
+    },
+    {
+      "id": "school",
+      "label": "School or research"
+    },
+    {
+      "id": "curious",
+      "label": "I am curious about the culture"
+    }
+  ],
+  "levelChoices": [
+    {
+      "id": "beginner",
+      "label": "Beginner",
+      "hint": "I know no Ibani yet"
+    },
+    {
+      "id": "elementary",
+      "label": "Elementary",
+      "hint": "I know a few words and phrases"
+    },
+    {
+      "id": "intermediate",
+      "label": "Intermediate",
+      "hint": "I can hold a simple conversation"
+    }
+  ],
+  "levels": [
+    {
+      "id": "l1",
+      "order": 1,
+      "title": "Beginner",
+      "units": [
+        {
+          "id": "l1u1",
+          "title": "Greetings",
+          "lessons": [
+            {
+              "id": "l1u1le1",
+              "title": "Lesson 1",
+              "words": [
+                {
+                  "id": "l1u1le1w1",
+                  "ibani": "Ibani word 1",
+                  "english": "Meaning 1",
+                  "audio": "/audio/l1u1le1w1.mp3",
+                  "sample": true
+                },
+                {
+                  "id": "l1u1le1w2",
+                  "ibani": "Ibani word 2",
+                  "english": "Meaning 2",
+                  "audio": "/audio/l1u1le1w2.mp3",
+                  "sample": true
+                },
+                {
+                  "id": "l1u1le1w3",
+                  "ibani": "Ibani word 3",
+                  "english": "Meaning 3",
+                  "audio": "/audio/l1u1le1w3.mp3",
+                  "sample": true
+                }
+              ]
+            },
+            {
+              "id": "l1u1le2",
+              "title": "Lesson 2",
+              "words": [
+                {
+                  "id": "l1u1le2w1",
+                  "ibani": "Ibani word 4",
+                  "english": "Meaning 4",
+                  "audio": "/audio/l1u1le2w1.mp3",
+                  "sample": true
+                },
+                {
+                  "id": "l1u1le2w2",
+                  "ibani": "Ibani word 5",
+                  "english": "Meaning 5",
+                  "audio": "/audio/l1u1le2w2.mp3",
+                  "sample": true
+                },
+                {
+                  "id": "l1u1le2w3",
+                  "ibani": "Ibani word 6",
+                  "english": "Meaning 6",
+                  "audio": "/audio/l1u1le2w3.mp3",
+                  "sample": true
+                }
+              ]
+            },
+            {
+              "id": "l1u1le3",
+              "title": "Lesson 3",
+              "words": [
+                {
+                  "id": "l1u1le3w1",
+                  "ibani": "Ibani word 7",
+                  "english": "Meaning 7",
+                  "audio": "/audio/l1u1le3w1.mp3",
+                  "sample": true
+                },
+                {
+                  "id": "l1u1le3w2",
+                  "ibani": "Ibani word 8",
+                  "english": "Meaning 8",
+                  "audio": "/audio/l1u1le3w2.mp3",
+                  "sample": true
+                },
+                {
+                  "id": "l1u1le3w3",
+                  "ibani": "Ibani word 9",
+                  "english": "Meaning 9",
+                  "audio": "/audio/l1u1le3w3.mp3",
+                  "sample": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "l1u2",
+          "title": "Family",
+          "lessons": [
+            {
+              "id": "l1u2le1",
+              "title": "Lesson 1",
+              "words": [
+                {
+                  "id": "l1u2le1w1",
+                  "ibani": "Ibani word 10",
+                  "english": "Meaning 10",
+                  "audio": "/audio/l1u2le1w1.mp3",
+                  "sample": true
+                },
+                {
+                  "id": "l1u2le1w2",
+                  "ibani": "Ibani word 11",
+                  "english": "Meaning 11",
+                  "audio": "/audio/l1u2le1w2.mp3",
+                  "sample": true
+                },
+                {
+                  "id": "l1u2le1w3",
+                  "ibani": "Ibani word 12",
+                  "english": "Meaning 12",
+                  "audio": "/audio/l1u2le1w3.mp3",
+                  "sample": true
+                }
+              ]
+            },
+            {
+              "id": "l1u2le2",
+              "title": "Lesson 2",
+              "words": [
+                {
+                  "id": "l1u2le2w1",
+                  "ibani": "Ibani word 13",
+                  "english": "Meaning 13",
+                  "audio": "/audio/l1u2le2w1.mp3",
+                  "sample": true
+                },
+                {
+                  "id": "l1u2le2w2",
+                  "ibani": "Ibani word 14",
+                  "english": "Meaning 14",
+                  "audio": "/audio/l1u2le2w2.mp3",
+                  "sample": true
+                },
+                {
+                  "id": "l1u2le2w3",
+                  "ibani": "Ibani word 15",
+                  "english": "Meaning 15",
+                  "audio": "/audio/l1u2le2w3.mp3",
+                  "sample": true
+                }
+              ]
+            },
+            {
+              "id": "l1u2le3",
+              "title": "Lesson 3",
+              "words": [
+                {
+                  "id": "l1u2le3w1",
+                  "ibani": "Ibani word 16",
+                  "english": "Meaning 16",
+                  "audio": "/audio/l1u2le3w1.mp3",
+                  "sample": true
+                },
+                {
+                  "id": "l1u2le3w2",
+                  "ibani": "Ibani word 17",
+                  "english": "Meaning 17",
+                  "audio": "/audio/l1u2le3w2.mp3",
+                  "sample": true
+                },
+                {
+                  "id": "l1u2le3w3",
+                  "ibani": "Ibani word 18",
+                  "english": "Meaning 18",
+                  "audio": "/audio/l1u2le3w3.mp3",
+                  "sample": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "l1u3",
+          "title": "Numbers",
+          "lessons": [
+            {
+              "id": "l1u3le1",
+              "title": "Lesson 1",
+              "words": [
+                {
+                  "id": "l1u3le1w1",
+                  "ibani": "Ibani word 19",
+                  "english": "Meaning 19",
+                  "audio": "/audio/l1u3le1w1.mp3",
+                  "sample": true
+                },
+                {
+                  "id": "l1u3le1w2",
+                  "ibani": "Ibani word 20",
+                  "english": "Meaning 20",
+                  "audio": "/audio/l1u3le1w2.mp3",
+                  "sample": true
+                },
+                {
+                  "id": "l1u3le1w3",
+                  "ibani": "Ibani word 21",
+                  "english": "Meaning 21",
+                  "audio": "/audio/l1u3le1w3.mp3",
+                  "sample": true
+                }
+              ]
+            },
+            {
+              "id": "l1u3le2",
+              "title": "Lesson 2",
+              "words": [
+                {
+                  "id": "l1u3le2w1",
+                  "ibani": "Ibani word 22",
+                  "english": "Meaning 22",
+                  "audio": "/audio/l1u3le2w1.mp3",
+                  "sample": true
+                },
+                {
+                  "id": "l1u3le2w2",
+                  "ibani": "Ibani word 23",
+                  "english": "Meaning 23",
+                  "audio": "/audio/l1u3le2w2.mp3",
+                  "sample": true
+                },
+                {
+                  "id": "l1u3le2w3",
+                  "ibani": "Ibani word 24",
+                  "english": "Meaning 24",
+                  "audio": "/audio/l1u3le2w3.mp3",
+                  "sample": true
+                }
+              ]
+            },
+            {
+              "id": "l1u3le3",
+              "title": "Lesson 3",
+              "words": [
+                {
+                  "id": "l1u3le3w1",
+                  "ibani": "Ibani word 25",
+                  "english": "Meaning 25",
+                  "audio": "/audio/l1u3le3w1.mp3",
+                  "sample": true
+                },
+                {
+                  "id": "l1u3le3w2",
+                  "ibani": "Ibani word 26",
+                  "english": "Meaning 26",
+                  "audio": "/audio/l1u3le3w2.mp3",
+                  "sample": true
+                },
+                {
+                  "id": "l1u3le3w3",
+                  "ibani": "Ibani word 27",
+                  "english": "Meaning 27",
+                  "audio": "/audio/l1u3le3w3.mp3",
+                  "sample": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "order": 2,
+      "title": "Elementary",
+      "units": [
+        {
+          "id": "l2u1",
+          "title": "Market and river words",
+          "lessons": [
+            {
+              "id": "l2u1le1",
+              "title": "Lesson 1",
+              "words": [
+                {
+                  "id": "l2u1le1w1",
+                  "ibani": "Ibani word 28",
+                  "english": "Meaning 28",
+                  "audio": "/audio/l2u1le1w1.mp3",
+                  "sample": true
+                },
+                {
+                  "id": "l2u1le1w2",
+                  "ibani": "Ibani word 29",
+                  "english": "Meaning 29",
+                  "audio": "/audio/l2u1le1w2.mp3",
+                  "sample": true
+                },
+                {
+                  "id": "l2u1le1w3",
+                  "ibani": "Ibani word 30",
+                  "english": "Meaning 30",
+                  "audio": "/audio/l2u1le1w3.mp3",
+                  "sample": true
+                }
+              ]
+            },
+            {
+              "id": "l2u1le2",
+              "title": "Lesson 2",
+              "words": [
+                {
+                  "id": "l2u1le2w1",
+                  "ibani": "Ibani word 31",
+                  "english": "Meaning 31",
+                  "audio": "/audio/l2u1le2w1.mp3",
+                  "sample": true
+                },
+                {
+                  "id": "l2u1le2w2",
+                  "ibani": "Ibani word 32",
+                  "english": "Meaning 32",
+                  "audio": "/audio/l2u1le2w2.mp3",
+                  "sample": true
+                },
+                {
+                  "id": "l2u1le2w3",
+                  "ibani": "Ibani word 33",
+                  "english": "Meaning 33",
+                  "audio": "/audio/l2u1le2w3.mp3",
+                  "sample": true
+                }
+              ]
+            },
+            {
+              "id": "l2u1le3",
+              "title": "Lesson 3",
+              "words": [
+                {
+                  "id": "l2u1le3w1",
+                  "ibani": "Ibani word 34",
+                  "english": "Meaning 34",
+                  "audio": "/audio/l2u1le3w1.mp3",
+                  "sample": true
+                },
+                {
+                  "id": "l2u1le3w2",
+                  "ibani": "Ibani word 35",
+                  "english": "Meaning 35",
+                  "audio": "/audio/l2u1le3w2.mp3",
+                  "sample": true
+                },
+                {
+                  "id": "l2u1le3w3",
+                  "ibani": "Ibani word 36",
+                  "english": "Meaning 36",
+                  "audio": "/audio/l2u1le3w3.mp3",
+                  "sample": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "order": 3,
+      "title": "Intermediate",
+      "units": [],
+      "comingSoon": true
+    },
+    {
+      "id": "l4",
+      "order": 4,
+      "title": "Advanced",
+      "units": [],
+      "comingSoon": true
+    }
+  ],
+  "timeOptions": [
+    {
+      "minutes": 5,
+      "label": "5 minutes a day",
+      "hint": "Casual: a quick daily habit"
+    },
+    {
+      "minutes": 10,
+      "label": "10 minutes a day",
+      "hint": "Regular: steady progress"
+    },
+    {
+      "minutes": 15,
+      "label": "15 minutes a day",
+      "hint": "Serious: faster progress"
+    },
+    {
+      "minutes": 20,
+      "label": "20 minutes a day",
+      "hint": "Committed: a real routine"
+    },
+    {
+      "minutes": 30,
+      "label": "30 minutes a day",
+      "hint": "Intense: as fast as you can go"
+    }
+  ],
+  "backgrounds": [
+    {
+      "src": "",
+      "scene": "river",
+      "alt": "Placeholder background"
+    },
+    {
+      "src": "",
+      "scene": "canoe",
+      "alt": "Placeholder background"
+    },
+    {
+      "src": "",
+      "scene": "kingdom",
+      "alt": "Placeholder background"
+    },
+    {
+      "src": "",
+      "scene": "drums",
+      "alt": "Placeholder background"
+    },
+    {
+      "src": "",
+      "scene": "welcome",
+      "alt": "Placeholder background"
+    }
+  ],
+  "specialChars": [
+    "ẹ",
+    "ị",
+    "ọ",
+    "ụ",
+    "ṅ"
+  ],
+  "videoCategories": [
+    "All",
+    "History",
+    "Language",
+    "Culture"
+  ],
+  "videos": [
+    {
+      "id": "v1",
+      "title": "Sample video: the story of Bonny",
+      "category": "History",
+      "channel": "Learn Ibani",
+      "youtubeId": "",
+      "duration": "",
+      "views": "",
+      "published": "Placeholder",
+      "description": "Sample content: replace with a real video. Paste the YouTube video ID into content.json and it will play here on our site."
+    },
+    {
+      "id": "v2",
+      "title": "Sample video: the story of Opobo",
+      "category": "History",
+      "channel": "Learn Ibani",
+      "youtubeId": "",
+      "duration": "",
+      "views": "",
+      "published": "Placeholder",
+      "description": "Sample content: replace with a real video. Paste the YouTube video ID into content.json and it will play here on our site."
+    },
+    {
+      "id": "v3",
+      "title": "Sample video: greetings in Ibani",
+      "category": "Language",
+      "channel": "Learn Ibani",
+      "youtubeId": "",
+      "duration": "",
+      "views": "",
+      "published": "Placeholder",
+      "description": "Sample content: replace with a real video. Paste the YouTube video ID into content.json and it will play here on our site."
+    },
+    {
+      "id": "v4",
+      "title": "Sample video: numbers in Ibani",
+      "category": "Language",
+      "channel": "Learn Ibani",
+      "youtubeId": "",
+      "duration": "",
+      "views": "",
+      "published": "Placeholder",
+      "description": "Sample content: replace with a real video. Paste the YouTube video ID into content.json and it will play here on our site."
+    },
+    {
+      "id": "v5",
+      "title": "Sample video: music and drums",
+      "category": "Culture",
+      "channel": "Learn Ibani",
+      "youtubeId": "",
+      "duration": "",
+      "views": "",
+      "published": "Placeholder",
+      "description": "Sample content: replace with a real video. Paste the YouTube video ID into content.json and it will play here on our site."
+    },
+    {
+      "id": "v6",
+      "title": "Sample video: food and the river",
+      "category": "Culture",
+      "channel": "Learn Ibani",
+      "youtubeId": "",
+      "duration": "",
+      "views": "",
+      "published": "Placeholder",
+      "description": "Sample content: replace with a real video. Paste the YouTube video ID into content.json and it will play here on our site."
+    },
+    {
+      "id": "v7",
+      "title": "Sample video: family words",
+      "category": "Language",
+      "channel": "Learn Ibani",
+      "youtubeId": "",
+      "duration": "",
+      "views": "",
+      "published": "Placeholder",
+      "description": "Sample content: replace with a real video. Paste the YouTube video ID into content.json and it will play here on our site."
+    },
+    {
+      "id": "v8",
+      "title": "Sample video: kings and kingdoms",
+      "category": "History",
+      "channel": "Learn Ibani",
+      "youtubeId": "",
+      "duration": "",
+      "views": "",
+      "published": "Placeholder",
+      "description": "Sample content: replace with a real video. Paste the YouTube video ID into content.json and it will play here on our site."
+    }
+  ],
+  "stories": [
+    {
+      "id": "s1",
+      "title": "Sample story one: the river",
+      "scene": "river",
+      "summary": "Placeholder. The first history story will go here.",
+      "minutes": 3,
+      "sample": true,
+      "pages": [
+        {
+          "text": "Sample story 1, page 1. This is placeholder text. The real history will be written with Bonny and Opobo elders and historians, then checked before it appears here."
+        },
+        {
+          "text": "Sample story 1, page 2. This is placeholder text. The real history will be written with Bonny and Opobo elders and historians, then checked before it appears here."
+        },
+        {
+          "text": "Sample story 1, page 3. This is placeholder text. The real history will be written with Bonny and Opobo elders and historians, then checked before it appears here."
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Sample question 1 for story 1",
+          "options": [
+            "Sample answer A",
+            "Sample answer B",
+            "Sample answer C"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "Sample question 2 for story 1",
+          "options": [
+            "Sample answer A",
+            "Sample answer B",
+            "Sample answer C"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Sample story two: the canoe",
+      "scene": "canoe",
+      "summary": "Placeholder. The second history story will go here.",
+      "minutes": 3,
+      "sample": true,
+      "pages": [
+        {
+          "text": "Sample story 2, page 1. This is placeholder text. The real history will be written with Bonny and Opobo elders and historians, then checked before it appears here."
+        },
+        {
+          "text": "Sample story 2, page 2. This is placeholder text. The real history will be written with Bonny and Opobo elders and historians, then checked before it appears here."
+        },
+        {
+          "text": "Sample story 2, page 3. This is placeholder text. The real history will be written with Bonny and Opobo elders and historians, then checked before it appears here."
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Sample question 1 for story 2",
+          "options": [
+            "Sample answer A",
+            "Sample answer B",
+            "Sample answer C"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "Sample question 2 for story 2",
+          "options": [
+            "Sample answer A",
+            "Sample answer B",
+            "Sample answer C"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "Sample story three: the kingdom",
+      "scene": "kingdom",
+      "summary": "Placeholder. The third history story will go here.",
+      "minutes": 3,
+      "sample": true,
+      "pages": [
+        {
+          "text": "Sample story 3, page 1. This is placeholder text. The real history will be written with Bonny and Opobo elders and historians, then checked before it appears here."
+        },
+        {
+          "text": "Sample story 3, page 2. This is placeholder text. The real history will be written with Bonny and Opobo elders and historians, then checked before it appears here."
+        },
+        {
+          "text": "Sample story 3, page 3. This is placeholder text. The real history will be written with Bonny and Opobo elders and historians, then checked before it appears here."
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Sample question 1 for story 3",
+          "options": [
+            "Sample answer A",
+            "Sample answer B",
+            "Sample answer C"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "Sample question 2 for story 3",
+          "options": [
+            "Sample answer A",
+            "Sample answer B",
+            "Sample answer C"
+          ],
+          "answer": 0
+        }
+      ]
+    }
+  ]
+}

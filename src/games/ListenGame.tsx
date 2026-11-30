@@ -1,0 +1,65 @@
+import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
+import Icon from "../components/Icon";
+import { Word, finishGame, getUnlockedWords, shuffle } from "../api";
+import { speak } from "../lib/audio";
+
+/* LISTEN & PICK: hear a word, choose the right meaning. 8 questions. */
+const N = 8;
+export default function ListenGame() {
+  const [round, setRound] = useState(0);
+  const qs = useMemo(() => {
+    const pool = getUnlockedWords();
+    return Array.from({ length: N }, () => {
+      const w = pool[Math.floor(Math.random() * pool.length)];
+      return { w, options: shuffle([w, ...shuffle(pool.filter((x) => x.id !== w.id)).slice(0, 3)]) as Word[] };
+    });
+  }, [round]);
+  const [i, setI] = useState(0);
+  const [score, setScore] = useState(0);
+  const [picked, setPicked] = useState("");
+  const [result, setResult] = useState<{ score: number; coins: number } | null>(null);
+  const q = qs[i];
+
+  function choose(o: Word) {
+    if (picked) return;
+    setPicked(o.id);
+    if (o.id === q.w.id) setScore((s) => s + 1);
+  }
+  function next() {
+    if (i + 1 >= N) {
+      const pts = (score) * 12;
+      setResult({ score: pts, coins: finishGame("listen", pts).coins });
+      return;
+    }
+    setI(i + 1); setPicked("");
+  }
+  function again() { setRound((r) => r + 1); setI(0); setScore(0); setPicked(""); setResult(null); }
+
+  if (result)
+    return (
+      <div className="card stack" style={{ maxWidth: 520 }}>
+        <h1 className="h2">{score} of {N} right</h1>
+        <p className="muted">Score {result.score}, +{result.coins} coins.</p>
+        <div className="row"><button className="btn btn-primary" onClick={again}>Play again</button><Link to="/games" className="btn btn-secondary">More games</Link></div>
+      </div>
+    );
+
+  return (
+    <div className="stack" style={{ maxWidth: 560 }}>
+      <div className="row"><Link to="/games" className="btn btn-ghost btn-sm">Back to games</Link><span className="pill">{i + 1} / {N}</span></div>
+      <div className="card stack" style={{ alignItems: "center", textAlign: "center" }}>
+        <h1 className="h2">Listen and pick the meaning</h1>
+        <button className="btn btn-primary" onClick={() => speak(q.w.ibani, q.w.audio)}><Icon name="sound" size={20} /> Play word</button>
+      </div>
+      <div className="stack" role="radiogroup">
+        {q.options.map((o) => (
+          <button key={o.id} role="radio" aria-checked={picked === o.id} className={"option" + (picked && o.id === q.w.id ? " right" : picked === o.id ? " wrongpick" : "")} onClick={() => choose(o)} disabled={!!picked}>
+            <b>{o.english.split("/")[0].trim()}</b>
+          </button>
+        ))}
+      </div>
+      {picked && <button className="btn btn-primary btn-block" onClick={next}>{i + 1 >= N ? "Finish" : "Next"}</button>}
+    </div>
+  );
+}

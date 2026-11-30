@@ -1,0 +1,26 @@
+phrase_id,category,ibani,english,audio_id,dialect,source_id,status,verified_by,notes
+PH-001,greetings,,Hello,,,SRC-101,draft,,Fill the ibani column from native-speaker knowledge. Do not copy from the dictionary or New Testament.
+PH-002,greetings,,Good morning,,,SRC-101,draft,,Fill the ibani column from native-speaker knowledge. Do not copy from the dictionary or New Testament.
+PH-003,greetings,,Good evening,,,SRC-101,draft,,Fill the ibani column from native-speaker knowledge. Do not copy from the dictionary or New Testament.
+PH-004,greetings,,How are you?,,,SRC-101,draft,,Fill the ibani column from native-speaker knowledge. Do not copy from the dictionary or New Testament.
+PH-005,greetings,,I am fine,,,SRC-101,draft,,Fill the ibani column from native-speaker knowledge. Do not copy from the dictionary or New Testament.
+PH-006,greetings,,Thank you,,,SRC-101,draft,,Fill the ibani column from native-speaker knowledge. Do not copy from the dictionary or New Testament.
+PH-007,greetings,,Please,,,SRC-101,draft,,Fill the ibani column from native-speaker knowledge. Do not copy from the dictionary or New Testament.
+PH-008,greetings,,Goodbye,,,SRC-101,draft,,Fill the ibani column from native-speaker knowledge. Do not copy from the dictionary or New Testament.
+PH-009,greetings,,Welcome,,,SRC-101,draft,,Fill the ibani column from native-speaker knowledge. Do not copy from the dictionary or New Testament.
+PH-010,family,,Mother,,,SRC-101,draft,,Fill the ibani column from native-speaker knowledge. Do not copy from the dictionary or New Testament.
+PH-011,family,,Father,,,SRC-101,draft,,Fill the ibani column from native-speaker knowledge. Do not copy from the dictionary or New Testament.
+PH-012,family,,Child,,,SRC-101,draft,,Fill the ibani column from native-speaker knowledge. Do not copy from the dictionary or New Testament.
+PH-013,family,,Brother,,,SRC-101,draft,,Fill the ibani column from native-speaker knowledge. Do not copy from the dictionary or New Testament.
+PH-014,family,,Sister,,,SRC-101,draft,,Fill the ibani column from native-speaker knowledge. Do not copy from the dictionary or New Testament.
+PH-015,family,,Grandmother,,,SRC-101,draft,,Fill the ibani column from native-speaker knowledge. Do not copy from the dictionary or New Testament.
+PH-016,numbers,,One,,,SRC-101,draft,,Fill the ibani column from native-speaker knowledge. Do not copy from the dictionary or New Testament.
+PH-017,numbers,,Two,,,SRC-101,draft,,Fill the ibani column from native-speaker knowledge. Do not copy from the dictionary or New Testament.
+PH-018,numbers,,Three,,,SRC-101,draft,,Fill the ibani column from native-speaker knowledge. Do not copy from the dictionary or New Testament.
+PH-019,numbers,,Four,,,SRC-101,draft,,Fill the ibani column from native-speaker knowledge. Do not copy from the dictionary or New Testament.
+PH-020,numbers,,Five,,,SRC-101,draft,,Fill the ibani column from native-speaker knowledge. Do not copy from the dictionary or New Testament.
+PH-021,river,,Water,,,SRC-101,draft,,Fill the ibani column from native-speaker knowledge. Do not copy from the dictionary or New Testament.
+PH-022,river,,Fish,,,SRC-101,draft,,Fill the ibani column from native-speaker knowledge. Do not copy from the dictionary or New Testament.
+PH-023,river,,Canoe,,,SRC-101,draft,,Fill the ibani column from native-speaker knowledge. Do not copy from the dictionary or New Testament.
+PH-024,river,,River,,,SRC-101,draft,,Fill the ibani column from native-speaker knowledge. Do not copy from the dictionary or New Testament.
+PH-025,river,,Market,,,SRC-101,draft,,Fill the ibani column from native-speaker knowledge. Do not copy from the dictionary or New Testament.
