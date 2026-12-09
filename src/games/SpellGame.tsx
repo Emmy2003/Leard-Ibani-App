@@ -1,7 +1,7 @@
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Icon from "../components/Icon";
-import { finishGame, getSpecialChars, getUnlockedWords, shuffle } from "../api";
+import { finishGame, getPracticeWords, getSpecialChars, markWord } from "../api";
 import { Grade, firstAnswer, gradeAnswer, isRight } from "../lib/grade";
 import { speak } from "../lib/audio";
 
@@ -16,7 +16,7 @@ const POINTS: Record<Grade, number> = { correct: 12, almost: 8, close: 3, wrong:
 
 export default function SpellGame() {
   const [round, setRound] = useState(0);
-  const words = useMemo(() => shuffle(getUnlockedWords()).slice(0, N), [round]);
+  const words = useMemo(() => getPracticeWords().slice(0, N), [round]);
   const [i, setI] = useState(0);
   const [text, setText] = useState("");
   const [grade, setGrade] = useState<Grade | null>(null);
@@ -46,6 +46,7 @@ export default function SpellGame() {
     const g = gradeAnswer(text, w.ibani);
     setGrade(g);
     setScore((s) => s + POINTS[g]);
+    markWord(w.id, isRight(g));
     if (isRight(g)) setRight((r) => r + 1);
     else setMissed((m) => [...m, [w.ibani, firstAnswer(w.english)]]);
   }

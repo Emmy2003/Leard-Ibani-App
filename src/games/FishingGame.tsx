@@ -1,6 +1,6 @@
 import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { Word, finishGame, getUnlockedWords, spendBait, useAppState } from "../api";
+import { Word, finishGame, getPracticeWords, markWord, spendBait, useAppState } from "../api";
 import { Grade, firstAnswer, gradeAnswer, isRight, uniqueByMeaning } from "../lib/grade";
 import { speak } from "../lib/audio";
 import Icon from "../components/Icon";
@@ -55,7 +55,7 @@ function FishingInner() {
     const canvas = cv.current!;
     const ctx = canvas.getContext("2d")!;
     const s = g.current;
-    s.words = uniqueByMeaning(getUnlockedWords()); // two fish must never both be "the right one"
+    s.words = uniqueByMeaning(getPracticeWords()); // weakest words first // two fish must never both be "the right one"
     const FONT = '700 14px Inter, system-ui, sans-serif';
     const rnd = (n: number) => { const x = Math.sin(n * 9301 + 49297) * 233280; return x - Math.floor(x); };
 
@@ -93,7 +93,9 @@ function FishingInner() {
     };
     const nextTarget = () => {
       const others = s.words.filter((w) => w.id !== s.lastId);
-      const pool = others.length ? others : s.words;
+      // half the time, choose from the weakest third of the words so they come back sooner
+      const weak = others.slice(0, Math.max(2, Math.ceil(others.length / 3)));
+      const pool = others.length ? (Math.random() < 0.5 ? weak : others) : s.words;
       s.target = pool[Math.floor(Math.random() * pool.length)];
       s.lastId = s.target.id; s.targetLeft = WORD_TIME;
       if (!s.fishes.some((f) => f.state === "swim" && f.w.id === s.target!.id)) spawn(s.target);
@@ -114,6 +116,7 @@ function FishingInner() {
       const g = gradeAnswer(raw, t.english);
       const fish = s.fishes.find((f) => f.state === "swim" && f.w.id === t.id);
       s.tries++;
+      if (g !== "close") markWord(t.id, isRight(g));
       if (isRight(g)) {
         s.combo++; s.caught++;
         const pts = 10 * (1 + Math.min(4, Math.floor((s.combo - 1) / 3)));

@@ -112,6 +112,29 @@ export function getRelatedWords(word: Word, n = 4): Word[] {
   return [];
 }
 
+/*
+  WORDS TO REVIEW
+  Getting a word wrong adds 2 to its "owed" count; getting it right takes 1 off. Every game and lesson picks
+  owed words first, so weak words keep coming back until they are right twice. Kept on the device.
+*/
+export function markWord(id: string, right: boolean) {
+  const missed = { ...getState().missed };
+  const owed = (missed[id] || 0) + (right ? -1 : 2);
+  if (owed > 0) missed[id] = Math.min(owed, 6);
+  else delete missed[id];
+  setState({ missed });
+}
+export const getReviewCount = () => {
+  const m = getState().missed;
+  return getUnlockedWords().filter((w) => m[w.id]).length;
+};
+/** The learner's words, weakest first, the rest in random order. */
+export function getPracticeWords(): Word[] {
+  const m = getState().missed;
+  const all = shuffle(getUnlockedWords());
+  return all.sort((a, b) => (m[b.id] || 0) - (m[a.id] || 0));
+}
+
 export function shuffle<T>(arr: T[]): T[] {
   const a = [...arr];
   for (let i = a.length - 1; i > 0; i--) {
@@ -331,7 +354,7 @@ export function computeProgress(s: AppState) {
     { id: "story-1", title: "Story reader", text: "Finish a story", icon: "stories", earned: s.storiesDone.length >= 1 },
     { id: "story-all", title: "Keeper of history", text: "Finish every story", icon: "stories", earned: getStories().length > 0 && s.storiesDone.length >= getStories().length },
     { id: "angler", title: "Master angler", text: "Score 100 in Fishing Boat Adventure", icon: "bait", earned: best("fishing") >= 100 },
-    { id: "player", title: "Game on", text: "Finish a round of any game", icon: "games", earned: best("fishing") + best("match") + best("listen") + best("spell") > 0 },
+    { id: "player", title: "Game on", text: "Finish a round of any game", icon: "games", earned: best("fishing") + best("match") + best("listen") + best("spell") + best("history") > 0 },
   ];
   return { xp, level, floor, next, pct: Math.min(1, (xp - floor) / (next - floor)), badges };
 }

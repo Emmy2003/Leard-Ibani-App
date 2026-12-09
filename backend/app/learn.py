@@ -547,7 +547,7 @@ def get_word(db, word_id: str) -> dict:
 # User progress and learning activity
 # ---------------------------------------------------------------------------
 
-GAMES = ("fishing", "match", "listen", "spell")
+GAMES = ("fishing", "match", "listen", "spell", "history")
 
 
 def today() -> str:

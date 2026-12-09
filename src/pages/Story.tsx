@@ -59,7 +59,7 @@ export default function Story() {
       <div className="ob-top">
         <Link to="/stories" className="btn btn-ghost btn-sm" aria-label="Leave story"><Icon name="close" /></Link>
         <div className="progress grow" style={{ margin: "0 12px" }} aria-hidden="true"><i style={{ width: `${(done / total) * 100}%` }} /></div>
-        <SampleTag />
+        <SampleTag sample={!!story.sample} />
       </div>
 
       {reading ? (

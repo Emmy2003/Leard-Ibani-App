@@ -2,7 +2,7 @@ import { FormEvent, useMemo, useRef, useState, useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import Icon from "../components/Icon";
 import SampleTag from "../components/SampleTag";
-import { LessonResult, Word, completeLesson, findLesson, getLessonStatus, getSpecialChars, getUnlockedWords, shuffle } from "../api";
+import { LessonResult, Word, completeLesson, findLesson, markWord, getLessonStatus, getSpecialChars, getUnlockedWords, shuffle } from "../api";
 import { Grade, firstAnswer, gradeAnswer, isRight, sameMeaning } from "../lib/grade";
 import { speak } from "../lib/audio";
 
@@ -80,6 +80,7 @@ export default function Lesson() {
     else if (q.kind === "ibani") g = gradeAnswer(text, q.word.ibani);
     else g = picked === q.word.id ? "correct" : "wrong";
     setGrade(g);
+    markWord(q.word.id, isRight(g));
     if (isRight(g)) setCorrect((c) => c + 1);
   }
 

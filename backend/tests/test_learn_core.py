@@ -57,7 +57,7 @@ def test_search_treats_percent_and_underscore_as_plain_text():
 
 def test_every_game_the_app_has_is_accepted():
     db = fresh()
-    for game in ("fishing", "match", "listen", "spell"):
+    for game in ("fishing", "match", "listen", "spell", "history"):
         assert learn.finish_game(db, 5, game, 50)["coins"] == 2
 
 

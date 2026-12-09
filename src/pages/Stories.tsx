@@ -10,7 +10,7 @@ export default function Stories() {
   const list = getStories();
   return (
     <>
-      <div className="row"><h1 className="display grow">Stories</h1><SampleTag /></div>
+      <div className="row"><h1 className="display grow">Stories</h1><SampleTag sample={list.some((s) => s.sample)} /></div>
       <p className="muted">Read the history of the Bonny and Opobo people in short stories. Answer a quick quiz at the end to earn coins and keep your streak.</p>
       <div className="story-grid">
         {list.map((s, i) => {

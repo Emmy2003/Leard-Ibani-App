@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import Icon from "../components/Icon";
-import { Word, finishGame, getUnlockedWords, shuffle } from "../api";
+import { Word, finishGame, getPracticeWords, getUnlockedWords, markWord, shuffle } from "../api";
 import { speak } from "../lib/audio";
 import { firstAnswer, sameMeaning, uniqueByMeaning } from "../lib/grade";
 
@@ -12,7 +12,7 @@ export default function ListenGame() {
   const qs = useMemo(() => {
     const pool = getUnlockedWords();
     // Different words each time, and never two options with the same meaning.
-    return uniqueByMeaning(shuffle(pool)).slice(0, MAX).map((w) => ({
+    return uniqueByMeaning(getPracticeWords()).slice(0, MAX).map((w) => ({
       w,
       options: shuffle([w, ...shuffle(pool.filter((x) => x.id !== w.id && !sameMeaning(x, w))).slice(0, 3)]) as Word[],
     }));
@@ -30,6 +30,7 @@ export default function ListenGame() {
   function choose(o: Word) {
     if (picked) return;
     setPicked(o.id);
+    markWord(q.w.id, o.id === q.w.id);
     if (o.id === q.w.id) setScore((s) => s + 1);
   }
   function next() {

@@ -681,118 +681,229 @@
   "stories": [
     {
       "id": "s1",
-      "title": "Sample story one: the river",
-      "scene": "river",
-      "summary": "Placeholder. The first history story will go here.",
-      "minutes": 3,
-      "sample": true,
+      "title": "His Majesty: from birth to the throne",
+      "scene": "kingdom",
+      "minutes": 4,
+      "summary": "The life of King Edward Asimini William Dappa Pepple III, Perekule XI, Amanyanabo of Grand Bonny.",
       "pages": [
         {
-          "text": "Sample story 1, page 1. This is placeholder text. The real history will be written with Bonny and Opobo elders and historians, then checked before it appears here."
+          "text": "Edward Asimini William Dappa Pepple III was born on 11 June 1965 into the Perekule royal family of Grand Bonny. His father, King Eugene William Dappa Pepple II, Perekule IX, reigned as Amanyanabo from 1957 until his death in 1972, when his son was still a child. His mother was Queen Gladys Atonye William Dappa Pepple."
         },
         {
-          "text": "Sample story 1, page 2. This is placeholder text. The real history will be written with Bonny and Opobo elders and historians, then checked before it appears here."
+          "text": "The Bonny royal line is old. William Dappa Pepple I, Perekule V, an ancestor of the king, was the first Bonny monarch to become a Christian and died in 1866. The Perekule dynasty began with Perekule I. Today's king is counted as the 11th of that dynasty and the 23rd Amanyanabo of Bonny."
         },
         {
-          "text": "Sample story 1, page 3. This is placeholder text. The real history will be written with Bonny and Opobo elders and historians, then checked before it appears here."
+          "text": "Before he was king, the prince studied accounting and earned a B.Sc. at what was then the Rivers State University of Science and Technology in Port Harcourt. He then worked at Allied Bank, a bank that no longer exists."
+        },
+        {
+          "text": "When his uncle, King Captain Opuada Secondus Pepple, Perekule X, died, the family and chiefs turned to him. He left his banking job. He was proclaimed king on 6 April 1996, aged 31, and crowned on 21 December 1996. He is married to Queen Paula Edward Pepple, and they have four children. His full style is King Dr Edward Asimini William Dappa Pepple III, CON, JP, Perekule XI."
         }
       ],
       "quiz": [
         {
-          "q": "Sample question 1 for story 1",
+          "q": "When was His Majesty born?",
           "options": [
-            "Sample answer A",
-            "Sample answer B",
-            "Sample answer C"
+            "11 June 1965",
+            "21 December 1996",
+            "6 April 1996"
           ],
           "answer": 0
         },
         {
-          "q": "Sample question 2 for story 1",
+          "q": "What work did he do before becoming king?",
           "options": [
-            "Sample answer A",
-            "Sample answer B",
-            "Sample answer C"
+            "He worked at a bank",
+            "He was a soldier",
+            "He was a teacher"
           ],
           "answer": 0
+        },
+        {
+          "q": "On what date was he crowned?",
+          "options": [
+            "6 April 1996",
+            "21 December 1996",
+            "11 June 1965"
+          ],
+          "answer": 1
+        }
+      ],
+      "sources": [
+        {
+          "title": "ThisDay: Grand Bonny, King Perekule XI @ 60",
+          "url": "https://www.thisdaylive.com/2025/06/15/grand-bonny-king-perekule-xi-60/"
+        },
+        {
+          "title": "Kristina Reports: The King @ 55",
+          "url": "https://kristinareports.net/the-king-55-why-bonny-kingdom-is-celebrating-her-king/"
         }
       ]
     },
     {
       "id": "s2",
-      "title": "Sample story two: the canoe",
-      "scene": "canoe",
-      "summary": "Placeholder. The second history story will go here.",
-      "minutes": 3,
-      "sample": true,
+      "title": "Thirty years on the throne",
+      "scene": "drums",
+      "minutes": 4,
+      "summary": "Marking 30 years since the coronation of the Amanyanabo of Grand Bonny on 21 December 1996.",
       "pages": [
         {
-          "text": "Sample story 2, page 1. This is placeholder text. The real history will be written with Bonny and Opobo elders and historians, then checked before it appears here."
+          "text": "On 21 December 1996 King Edward Asimini William Dappa Pepple III was crowned Amanyanabo of Grand Bonny. On 21 December 2026 the kingdom marks thirty years since that day. Amanyanabo is the Ibani title for the king, the natural ruler of the people."
         },
         {
-          "text": "Sample story 2, page 2. This is placeholder text. The real history will be written with Bonny and Opobo elders and historians, then checked before it appears here."
+          "text": "Through the years the king has encouraged community groups such as the Bonny Kingdom Development Committee. He has also pressed successive governments, beginning with President Obasanjo's, to complete the road linking Bonny to Bodo, so that the island is joined to the rest of Rivers State by land."
         },
         {
-          "text": "Sample story 2, page 3. This is placeholder text. The real history will be written with Bonny and Opobo elders and historians, then checked before it appears here."
+          "text": "Supporters also point to education: the Bonny Educational Trust Fund sponsors students, and the island has a Federal Polytechnic of Oil and Gas and a vocational centre. These are claims made in published tributes, and this app will add dates and names as the palace and historians confirm them."
+        },
+        {
+          "text": "In June 2025, for his 60th birthday, a thanksgiving service was held at St. Stephen's Cathedral, Grand Bonny. Governor Siminialayi Fubara attended. The king also gives time to young people: he has attended the Bonny Boat Regatta, and has given football boots to promising young players."
         }
       ],
       "quiz": [
         {
-          "q": "Sample question 1 for story 2",
+          "q": "Which date is the 30th anniversary of the coronation?",
           "options": [
-            "Sample answer A",
-            "Sample answer B",
-            "Sample answer C"
+            "21 December 2026",
+            "11 June 2026",
+            "26 December 2026"
           ],
           "answer": 0
         },
         {
-          "q": "Sample question 2 for story 2",
+          "q": "What does Amanyanabo mean?",
           "options": [
-            "Sample answer A",
-            "Sample answer B",
-            "Sample answer C"
+            "King, the natural ruler",
+            "Chief priest",
+            "Canoe house head"
           ],
           "answer": 0
+        },
+        {
+          "q": "Where was the thanksgiving service for his 60th birthday held?",
+          "options": [
+            "St. Stephen's Cathedral, Grand Bonny",
+            "Port Harcourt",
+            "Opobo"
+          ],
+          "answer": 0
+        }
+      ],
+      "sources": [
+        {
+          "title": "ThisDay: Grand Bonny, King Perekule XI @ 60",
+          "url": "https://www.thisdaylive.com/2025/06/15/grand-bonny-king-perekule-xi-60/"
+        },
+        {
+          "title": "Kristina Reports: The King @ 55",
+          "url": "https://kristinareports.net/the-king-55-why-bonny-kingdom-is-celebrating-her-king/"
+        },
+        {
+          "title": "Wikipedia: Kingdom of Bonny",
+          "url": "https://en.wikipedia.org/wiki/Kingdom_of_Bonny"
         }
       ]
     },
     {
       "id": "s3",
-      "title": "Sample story three: the kingdom",
-      "scene": "kingdom",
-      "summary": "Placeholder. The third history story will go here.",
-      "minutes": 3,
-      "sample": true,
+      "title": "The Bonny Kingdom Boat Regatta",
+      "scene": "canoe",
+      "minutes": 4,
+      "summary": "Decorated boats, Bonny houses and a day on the water the day after Christmas.",
       "pages": [
         {
-          "text": "Sample story 3, page 1. This is placeholder text. The real history will be written with Bonny and Opobo elders and historians, then checked before it appears here."
+          "text": "The Bonny Kingdom Boat Regatta began in 2023. Its promoter, Tonye Ibiama of Grafton Entertainment, says it recalls something the forefathers did: boats were used for war, and decorated for celebration. The king calls it a cornerstone of Bonny heritage, tied to the resilience, skill and unity of the Bonny people."
         },
         {
-          "text": "Sample story 3, page 2. This is placeholder text. The real history will be written with Bonny and Opobo elders and historians, then checked before it appears here."
+          "text": "Bonny has 34 houses and one royal house. Houses register boats to race for prizes. About eight houses took part in the first edition, and eleven plus the royal house in the second. The day before the regatta there is the Nwaotom Carnival, a masquerade event."
         },
         {
-          "text": "Sample story 3, page 3. This is placeholder text. The real history will be written with Bonny and Opobo elders and historians, then checked before it appears here."
+          "text": "On 26 December 2024, along the Admiral Waterway at Coal Beach, 11 teams raced for a N4.5 million prize. Wilcox House won and Banigo House was runner-up. Dublin Green House had been the 2023 champion. Nigeria LNG supported the event."
+        },
+        {
+          "text": "At the 2024 regatta the king asked visitors to become ambassadors of Bonny's culture, festivals and history, and to look past the fun to its deeper meaning. The regatta is held the day after Christmas, and its organisers hope to build a cultural and tourist centre in Bonny to keep fading traditions alive."
         }
       ],
       "quiz": [
         {
-          "q": "Sample question 1 for story 3",
+          "q": "When did the Bonny Kingdom Boat Regatta begin?",
           "options": [
-            "Sample answer A",
-            "Sample answer B",
-            "Sample answer C"
+            "2023",
+            "1996",
+            "1866"
           ],
           "answer": 0
         },
         {
-          "q": "Sample question 2 for story 3",
+          "q": "Which house won the 2024 regatta?",
           "options": [
-            "Sample answer A",
-            "Sample answer B",
-            "Sample answer C"
+            "Wilcox House",
+            "Banigo House",
+            "Dublin Green House"
           ],
           "answer": 0
+        },
+        {
+          "q": "What is held the day before the regatta?",
+          "options": [
+            "The Nwaotom Carnival",
+            "A football final",
+            "A coronation"
+          ],
+          "answer": 0
+        }
+      ],
+      "sources": [
+        {
+          "title": "The Sun: Why I'm promoting Bonny Kingdom's Boat Regatta",
+          "url": "https://thesun.ng/why-im-promoting-bonny-kingdoms-boat-regatta/"
+        },
+        {
+          "title": "Kristina Reports: 2024 regatta, Wilcox House emerge winners",
+          "url": "https://kristinareports.net/be-ambassadors-of-our-culture-bonny-monarch-urges-boat-regatta-visitors-as-wilcox-house-emerge-2024-winners/"
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "The Amanyanabo Football Tournament",
+      "scene": "river",
+      "minutes": 3,
+      "summary": "The annual youth tournament named for the king, built on peace and unity.",
+      "pages": [
+        {
+          "text": "The Amanyanabo Football Tournament is an annual event. It is described as strengthening youth engagement, community cohesion and peacebuilding in the kingdom. It carries the title of the king, who has given football boots to promising young players."
+        },
+        {
+          "text": "The tournament has been played for several years: a 2023 edition is on record, and registration for a later edition opened on 15 October 2025. Bonny Local Government chairman Abinye Pepple gave N10 million to the tournament and N10 million to the Boat Regatta, supporting tourism, culture and youth development."
+        },
+        {
+          "text": "Together the tournament and the regatta give the kingdom two annual celebrations at the end of the year: sport for the young on the field, and heritage on the water. More of this history, including past winners, will be added once the organisers confirm it."
+        }
+      ],
+      "quiz": [
+        {
+          "q": "What is the tournament said to strengthen?",
+          "options": [
+            "Youth engagement, community cohesion and peace",
+            "Oil exports",
+            "Road building"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "Who gave N10 million to the tournament and the regatta?",
+          "options": [
+            "Chairman Abinye Pepple",
+            "Tonye Ibiama",
+            "Governor Fubara"
+          ],
+          "answer": 0
+        }
+      ],
+      "sources": [
+        {
+          "title": "Kristina Reports: Football Tournament and Boat Regatta get a boost",
+          "url": "https://kristinareports.net/amanyanabo-football-tournament-bonny-kingdom-boat-regatta-gets-big-boost-as-lg-chairman-endorses-events/"
         }
       ]
     }

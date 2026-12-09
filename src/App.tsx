@@ -29,6 +29,7 @@ const FishingGame = lazy(() => import("./games/FishingGame"));
 const MatchGame = lazy(() => import("./games/MatchGame"));
 const ListenGame = lazy(() => import("./games/ListenGame"));
 const SpellGame = lazy(() => import("./games/SpellGame"));
+const HistoryGame = lazy(() => import("./games/HistoryGame"));
 const Profile = lazy(() => import("./pages/Profile"));
 const Settings = lazy(() => import("./pages/Settings"));
 const Legal = lazy(() => import("./pages/Legal"));
@@ -84,6 +85,7 @@ export default function App() {
             <Route path="/games/match" element={<MatchGame />} />
             <Route path="/games/listen" element={<ListenGame />} />
             <Route path="/games/spell" element={<SpellGame />} />
+            <Route path="/games/history" element={<HistoryGame />} />
             <Route path="/profile" element={<Profile />} />
             <Route path="/settings" element={<Settings />} />
           </Route>

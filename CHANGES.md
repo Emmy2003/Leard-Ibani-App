@@ -36,3 +36,15 @@
 - Fishing: type the meaning of the glowing fish to catch it (90 s, hints, "so close" retry, missed words listed).
 - New game Spell It (hear it, write it in Ibani with tone-mark buttons). Match has a timer and speed bonus.
   Listen & Pick plays each word automatically and shows the word and meaning after you answer.
+
+# Third pass: history and smarter games
+- Four sourced stories replace the placeholders: His Majesty from birth to the throne; thirty years on the throne
+  (coronation 21 December 1996, anniversary 21 December 2026); the Bonny Kingdom Boat Regatta; the Amanyanabo Football
+  Tournament. Each ends with its sources. Details I could not verify (Queen Kambasa, past tournament winners, the
+  anniversary programme) are deliberately left out until you supply them.
+- An existing database keeps its old stories. To load the new ones: `cd backend && python -m app.seed --replace`
+  (a brand new database seeds itself).
+- Games remember the words you miss (kept on the device). Fishing, Match, Listen, Spell It and lessons all bring weak words
+  back first; the Games page tells you how many need practice.
+- New game: Bonny History Quiz (3 lives, 20 s clock, streak, speed bonus; questions come from the story quizzes and each
+  mistake links back to its story).

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { Word, finishGame, getUnlockedWords, shuffle } from "../api";
+import { Word, finishGame, getPracticeWords, markWord, shuffle } from "../api";
 import { speak } from "../lib/audio";
 import { firstAnswer, uniqueByMeaning } from "../lib/grade";
 
@@ -11,7 +11,7 @@ export default function MatchGame() {
   const [round, setRound] = useState(0);
   const cards = useMemo<Card[]>(() => {
     // One word per meaning, so two cards never share the same English.
-    const ws = uniqueByMeaning(shuffle(getUnlockedWords())).slice(0, 6);
+    const ws = uniqueByMeaning(getPracticeWords()).slice(0, 6); // weak words first
     return shuffle(ws.flatMap((w) => [
       { key: w.id + "i", id: w.id, text: w.ibani, side: "ib" as const, word: w },
       { key: w.id + "e", id: w.id, text: firstAnswer(w.english), side: "en" as const, word: w },
@@ -40,6 +40,7 @@ export default function MatchGame() {
     if (sel.key === c.key) return setSel(null);
     if (sel.side === c.side) return setSel(c);
     if (sel.id === c.id) {
+      markWord(c.id, true);
       const nd = [...done, c.id];
       setDone(nd); setSel(null);
       if (nd.length === total) {
@@ -48,6 +49,7 @@ export default function MatchGame() {
         setResult({ score, coins: finishGame("match", score).coins });
       }
     } else {
+      markWord(sel.id, false); markWord(c.id, false);
       setMisses((m) => m + 1); setWrong([sel.key, c.key]); setSel(null);
       window.setTimeout(() => setWrong([]), 600);
     }
