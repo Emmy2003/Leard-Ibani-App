@@ -2,8 +2,8 @@ import { FormEvent, useMemo, useRef, useState, useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import Icon from "../components/Icon";
 import SampleTag from "../components/SampleTag";
-import { LessonResult, Word, completeLesson, findLesson, getLessonStatus, getSpecialChars, getUnlockedWords, shuffle } from "../api";
-import { Grade, firstAnswer, gradeAnswer, isRight } from "../lib/grade";
+import { LessonResult, Word, completeLesson, findLesson, markWord, getLessonStatus, getSpecialChars, getUnlockedWords, shuffle } from "../api";
+import { Grade, firstAnswer, gradeAnswer, isRight, sameMeaning } from "../lib/grade";
 import { speak } from "../lib/audio";
 
 /*
@@ -22,7 +22,8 @@ function buildQuestions(words: Word[]): Q[] {
   const part1: Q[] = shuffle(words).map((word) => ({ kind: "meaning", word }));
   const part2: Q[] = shuffle(
     words.flatMap<Q>((word) => {
-      const others = shuffle(pool.filter((w) => w.id !== word.id)).slice(0, 3);
+      // Never offer a second word that means the same thing, or two answers would be right.
+      const others = shuffle(pool.filter((w) => w.id !== word.id && !sameMeaning(w, word))).slice(0, 3);
       return [
         { kind: "ibani", word },
         { kind: "pick", word, options: shuffle([word, ...others]) },
@@ -79,6 +80,7 @@ export default function Lesson() {
     else if (q.kind === "ibani") g = gradeAnswer(text, q.word.ibani);
     else g = picked === q.word.id ? "correct" : "wrong";
     setGrade(g);
+    markWord(q.word.id, isRight(g));
     if (isRight(g)) setCorrect((c) => c + 1);
   }
 
@@ -118,6 +120,15 @@ export default function Lesson() {
       </div>
     );
 
+  if (!q)
+    return (
+      <div className="card stack">
+        <h1 className="h2">This lesson has no words yet</h1>
+        <p className="muted">Check back soon.</p>
+        <Link to="/home" className="btn btn-primary">Back to lessons</Link>
+      </div>
+    );
+
   const w = q.word;
   const answerShown = q.kind === "meaning" ? firstAnswer(w.english) : q.kind === "ibani" ? w.ibani : w.english;
 
@@ -126,7 +137,7 @@ export default function Lesson() {
       <div className="ob-top">
         <Link to="/home" className="btn btn-ghost btn-sm" aria-label="Leave lesson"><Icon name="close" /></Link>
         <div className="progress grow" style={{ margin: "0 12px" }} aria-hidden="true"><i style={{ width: `${(i / questions.length) * 100}%` }} /></div>
-        <SampleTag />
+        <SampleTag sample={found.lesson.words.some((word) => word.sample)} />
       </div>
       <span className="label">{i < part2Start ? "Part 1: hear it, say what it means" : "Part 2: practise it again"}</span>
 
@@ -138,6 +149,10 @@ export default function Lesson() {
               <button type="button" className="btn btn-primary" onClick={() => speak(w.ibani, w.audio)}><Icon name="sound" size={20} /> Listen</button>
               <span className="display">{w.ibani}</span>
             </div>
+            <details>
+              <summary className="link" style={{ cursor: "pointer" }}>Show meaning</summary>
+              <p className="muted">{w.english}</p>
+            </details>
           </>
         )}
         {q.kind === "ibani" && (

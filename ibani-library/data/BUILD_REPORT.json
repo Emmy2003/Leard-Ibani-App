@@ -1,0 +1,56 @@
+{
+  "dictionary_db_rows": 2852,
+  "exact_duplicates_dropped": 2,
+  "dropped_empty": 0,
+  "lexicon_entries": 2850,
+  "distinct_headwords": 2718,
+  "quality_ok": 2713,
+  "quality_review": 137,
+  "flag_counts": {
+    "long_gloss": 49,
+    "odd_chars": 16,
+    "editor_note": 48,
+    "midword_upper": 4,
+    "unknown_pos": 20,
+    "pua": 1
+  },
+  "json_rows": 1356,
+  "json_only_for_review": 147,
+  "pairs": 2585,
+  "instructions": 4899,
+  "instructions_by_task": {
+    "ibani_to_english": 2585,
+    "english_to_ibani": 2314
+  },
+  "split_sizes": {
+    "train": 2324,
+    "valid": 115,
+    "test": 146
+  },
+  "songs_in_catalog": 55,
+  "flashcards": 2585,
+  "theme_rows": {
+    "days_of_the_week": 5,
+    "family_and_people": 26,
+    "body": 39,
+    "nature_and_weather": 35,
+    "animals": 19,
+    "food_and_farm": 17,
+    "numbers": 25,
+    "exclamations": 23
+  },
+  "theme_words_without_match": {
+    "days_of_the_week": [
+      "tuesday",
+      "saturday"
+    ],
+    "family_and_people": [
+      "husband"
+    ],
+    "food_and_farm": [
+      "milk",
+      "pineapple",
+      "groundnuts"
+    ]
+  }
+}

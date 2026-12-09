@@ -1,6 +1,3 @@
-"""Sign in with Google, Facebook or LinkedIn (OAuth 2.0 authorization-code flow, done on the server).
-The browser never sees the provider's secret or tokens. The login result is handed back through a
-one-time code that lasts 60 seconds."""
 import json
 import secrets
 import urllib.error
@@ -10,6 +7,7 @@ import urllib.request
 import jwt
 
 from .config import Settings
+
 
 PROVIDERS = {
     "google": {
@@ -24,7 +22,7 @@ PROVIDERS = {
         "userinfo": "https://graph.facebook.com/v19.0/me?fields=id,name,email",
         "scope": "email,public_profile",
     },
-    "linkedin": {  # "Sign In with LinkedIn using OpenID Connect"
+    "linkedin": {
         "auth": "https://www.linkedin.com/oauth/v2/authorization",
         "token": "https://www.linkedin.com/oauth/v2/accessToken",
         "userinfo": "https://api.linkedin.com/v2/userinfo",
@@ -33,59 +31,141 @@ PROVIDERS = {
 }
 
 
-def credentials(s: Settings, provider: str) -> tuple[str, str]:
-    return getattr(s, f"{provider}_client_id", ""), getattr(s, f"{provider}_client_secret", "")
+def credentials(settings: Settings, provider: str) -> tuple[str, str]:
+    client_id = getattr(settings, f"{provider}_client_id", "")
+    client_secret = getattr(settings, f"{provider}_client_secret", "")
+    return client_id, client_secret
 
 
-def enabled(s: Settings) -> dict[str, bool]:
-    return {p: all(credentials(s, p)) for p in PROVIDERS}
+def enabled(settings: Settings) -> dict[str, bool]:
+    return {
+        provider: all(credentials(settings, provider))
+        for provider in PROVIDERS
+    }
 
 
-def redirect_uri(s: Settings, provider: str) -> str:
-    # Register exactly this address in the provider's developer console.
-    return f"{s.public_api_url}/api/auth/oauth/{provider}/callback"
+def redirect_uri(settings: Settings, provider: str) -> str:
+    return f"{settings.public_api_url}/api/auth/oauth/{provider}/callback"
 
 
-def make_state(s: Settings, provider: str, nonce: str, now: int) -> str:
-    return jwt.encode({"p": provider, "n": nonce, "exp": now + 600}, s.secret_key, algorithm="HS256")
+def make_state(
+    settings: Settings,
+    provider: str,
+    nonce: str,
+    now: int,
+) -> str:
+    payload = {
+        "p": provider,
+        "n": nonce,
+        "exp": now + 600,
+    }
+
+    return jwt.encode(
+        payload,
+        settings.secret_key,
+        algorithm="HS256",
+    )
 
 
-def read_state(s: Settings, state: str, provider: str, nonce_cookie: str) -> bool:
-    """State must be our own signature, unexpired, for this provider, and match the cookie set in THIS browser."""
+def read_state(
+    settings: Settings,
+    state: str,
+    provider: str,
+    nonce_cookie: str,
+) -> bool:
     try:
-        data = jwt.decode(state, s.secret_key, algorithms=["HS256"], options={"require": ["exp"]})
+        data = jwt.decode(
+            state,
+            settings.secret_key,
+            algorithms=["HS256"],
+            options={"require": ["exp"]},
+        )
     except jwt.PyJWTError:
         return False
-    return data.get("p") == provider and bool(nonce_cookie) and secrets.compare_digest(str(data.get("n")), nonce_cookie)
+
+    return (
+        data.get("p") == provider
+        and bool(nonce_cookie)
+        and secrets.compare_digest(str(data.get("n")), nonce_cookie)
+    )
 
 
-def authorize_url(s: Settings, provider: str, state: str) -> str:
-    cid, _ = credentials(s, provider)
-    q = {"client_id": cid, "redirect_uri": redirect_uri(s, provider), "response_type": "code", "scope": PROVIDERS[provider]["scope"], "state": state}
+def authorize_url(settings: Settings, provider: str, state: str) -> str:
+    client_id, _ = credentials(settings, provider)
+
+    params = {
+        "client_id": client_id,
+        "redirect_uri": redirect_uri(settings, provider),
+        "response_type": "code",
+        "scope": PROVIDERS[provider]["scope"],
+        "state": state,
+    }
+
     if provider == "google":
-        q["prompt"] = "select_account"
-    return PROVIDERS[provider]["auth"] + "?" + urllib.parse.urlencode(q)
+        params["prompt"] = "select_account"
+
+    base_url = PROVIDERS[provider]["auth"]
+    return base_url + "?" + urllib.parse.urlencode(params)
 
 
-def _request(req: urllib.request.Request) -> dict:
+def _request(request: urllib.request.Request) -> dict:
     try:
-        with urllib.request.urlopen(req, timeout=15) as r:
-            return json.loads(r.read().decode())
-    except (urllib.error.URLError, ValueError, TimeoutError) as e:
-        raise RuntimeError("provider request failed") from e
+        with urllib.request.urlopen(request, timeout=15) as response:
+            return json.loads(response.read().decode())
+    except (urllib.error.URLError, ValueError, TimeoutError) as error:
+        raise RuntimeError("provider request failed") from error
 
 
-def fetch_profile(s: Settings, provider: str, code: str) -> dict:
-    """Swap the code for a token, then ask the provider who this is. Returns uid, email, email_verified, name."""
-    cfg = PROVIDERS[provider]
-    cid, secret = credentials(s, provider)
-    body = urllib.parse.urlencode({"grant_type": "authorization_code", "code": code, "redirect_uri": redirect_uri(s, provider), "client_id": cid, "client_secret": secret}).encode()
-    tok = _request(urllib.request.Request(cfg["token"], data=body, headers={"Content-Type": "application/x-www-form-urlencoded", "Accept": "application/json"}))
-    access = tok.get("access_token")
-    if not access:
+def fetch_profile(settings: Settings, provider: str, code: str) -> dict:
+    provider_config = PROVIDERS[provider]
+    client_id, client_secret = credentials(settings, provider)
+
+    token_data = {
+        "grant_type": "authorization_code",
+        "code": code,
+        "redirect_uri": redirect_uri(settings, provider),
+        "client_id": client_id,
+        "client_secret": client_secret,
+    }
+
+    request_body = urllib.parse.urlencode(token_data).encode()
+
+    token_request = urllib.request.Request(
+        provider_config["token"],
+        data=request_body,
+        headers={
+            "Content-Type": "application/x-www-form-urlencoded",
+            "Accept": "application/json",
+        },
+    )
+
+    token_response = _request(token_request)
+    access_token = token_response.get("access_token")
+
+    if not access_token:
         raise RuntimeError("no access token")
-    info = _request(urllib.request.Request(cfg["userinfo"], headers={"Authorization": f"Bearer {access}", "Accept": "application/json"}))
+
+    profile_request = urllib.request.Request(
+        provider_config["userinfo"],
+        headers={
+            "Authorization": f"Bearer {access_token}",
+            "Accept": "application/json",
+        },
+    )
+
+    profile = _request(profile_request)
+
     if provider == "facebook":
-        # Facebook does not say whether the email was verified, so we treat it as NOT verified.
-        return {"uid": str(info.get("id", "")), "email": info.get("email") or "", "email_verified": False, "name": info.get("name") or ""}
-    return {"uid": str(info.get("sub", "")), "email": info.get("email") or "", "email_verified": bool(info.get("email_verified")), "name": info.get("name") or ""}
+        return {
+            "uid": str(profile.get("id", "")),
+            "email": profile.get("email") or "",
+            "email_verified": False,
+            "name": profile.get("name") or "",
+        }
+
+    return {
+        "uid": str(profile.get("sub", "")),
+        "email": profile.get("email") or "",
+        "email_verified": bool(profile.get("email_verified")),
+        "name": profile.get("name") or "",
+    }

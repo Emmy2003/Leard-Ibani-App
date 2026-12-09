@@ -25,11 +25,29 @@ function distance(a: string, b: string): number {
   return d[m][n];
 }
 
-/** `answers` can hold several accepted answers, written as "thank you / thanks" in content.json. */
+/**
+ * Meanings are written like "greet; salute", "thank you / thanks" or "Good morning (lit. Have you broken the day?)".
+ * Any one of the meanings is accepted, with or without the bracketed note, and so is the whole line.
+ */
+function acceptedAnswers(accepted: string): string[] {
+  const out = new Set<string>();
+  const add = (v: string) => {
+    const c = clean(v);
+    if (c) out.add(c);
+  };
+  add(accepted);
+  for (const part of accepted.split(/[/;]/)) {
+    add(part);
+    add(part.replace(/\(.*?\)/g, ""));
+  }
+  return [...out];
+}
+
+/** `accepted` can hold several accepted answers (see acceptedAnswers). */
 export function gradeAnswer(input: string, accepted: string): Grade {
   const typed = clean(input);
   if (!typed) return "wrong";
-  const answers = accepted.split("/").map(clean).filter(Boolean);
+  const answers = acceptedAnswers(accepted);
   if (answers.some((a) => a.toLowerCase() === typed.toLowerCase() && a === typed)) return "correct";
   if (answers.some((a) => a.toLowerCase() === typed.toLowerCase())) return "almost";
   if (answers.some((a) => strip(a).toLowerCase() === strip(typed).toLowerCase())) return "almost";
@@ -40,4 +58,26 @@ export function gradeAnswer(input: string, accepted: string): Grade {
 export const isRight = (g: Grade) => g === "correct" || g === "almost";
 
 /** First meaning when several are accepted. */
-export const firstAnswer = (accepted: string) => accepted.split("/")[0].trim();
+export const firstAnswer = (accepted: string) => accepted.split(/[/;]/)[0].replace(/\(.*?\)/g, "").trim() || accepted.trim();
+
+/**
+ * Two words with the same English meaning ("please" for two different Ibani words) must never be offered as
+ * "right" against "wrong" in the same question. Compares the first meaning, ignoring brackets and capitals.
+ */
+export const meaningKey = (english: string) =>
+  strip(english.split("/")[0].split(";")[0].replace(/\(.*?\)/g, ""))
+    .toLowerCase()
+    .replace(/\s+/g, " ")
+    .trim();
+export const sameMeaning = (a: { english: string }, b: { english: string }) => meaningKey(a.english) === meaningKey(b.english);
+
+/** Keep one word per meaning. */
+export function uniqueByMeaning<T extends { english: string }>(words: T[]): T[] {
+  const seen = new Set<string>();
+  return words.filter((w) => {
+    const k = meaningKey(w.english);
+    if (seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  });
+}

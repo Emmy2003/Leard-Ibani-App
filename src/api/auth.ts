@@ -1,4 +1,5 @@
-import { API_URL, RemoteError, call, getToken, remote, setToken } from "./remote";
+import { API_URL, RemoteError, call, getToken, remote, setToken, setUnauthorizedHandler } from "./remote";
+import { onSessionEnd, onSessionStart } from "./sync";
 /*
   MOCK AUTH
   Demo only. It follows the same rules the real backend must enforce:
@@ -271,9 +272,11 @@ export async function continueAsGuest(): Promise<User> {
 }
 
 export function logOut() {
+  const wasGuest = !!getState().user?.guest;
   if (remote && getToken()) call("/api/auth/logout", { method: "POST", auth: true }).catch(() => {}); // also ends the session on the server
   setToken(null);
   setState({ user: null, pending: null });
+  onSessionEnd(wasGuest);
 }
 
 const PROFILE_FIELDS: (keyof User)[] = [
@@ -539,8 +542,17 @@ function startSession(r: Session, fresh: boolean): User {
   const user = fromApi(r.user);
   if (fresh) setState({ ...(PROGRESS_RESET as any), user, pending: null, notices: [], welcomed: false, toured: false });
   else setState({ user, pending: null });
+  if (user.verified) onSessionStart(); // fetch this account's lessons and progress
   return user;
 }
+
+// If the server stops accepting the saved login (12 hour limit, or the password was changed on another device), sign out cleanly.
+setUnauthorizedHandler(() => {
+  setToken(null);
+  const wasGuest = !!getState().user?.guest;
+  setState({ user: null, pending: null });
+  onSessionEnd(wasGuest);
+});
 
 function toAuthError(e: unknown): never {
   if (e instanceof RemoteError) {
@@ -643,6 +655,7 @@ export async function deleteAccount(password: string): Promise<void> {
   }
   setToken(null);
   setState({ ...(PROGRESS_RESET as any), user: null, pending: null, notices: [], welcomed: false, toured: false });
+  onSessionEnd(true);
 }
 
 /** Everything we hold about the person (the account) plus the progress saved on this device. */

@@ -4,6 +4,7 @@ import Scene from "../components/Scene";
 import Icon from "../components/Icon";
 import SampleTag from "../components/SampleTag";
 import { completeStory, getStories, getStory, guestAllowsStory, isGuest } from "../api";
+import { STORY_SCENE_PHOTOS } from "../assets/photos";
 
 /* STORY reader: pages, then a short quiz, then the result. */
 export default function Story() {
@@ -29,7 +30,9 @@ export default function Story() {
   const reading = qi < 0;
   const total = story.pages.length + story.quiz.length;
   const done = reading ? page : story.pages.length + qi;
-  const nextStory = getStories().find((s) => s.id !== story.id && Number(s.id.slice(1)) > Number(story.id.slice(1)));
+  // The story after this one in the list. (Ids from the server are not numbered, so never do sums on them.)
+  const all = getStories();
+  const nextStory = all[all.findIndex((s) => s.id === story.id) + 1];
 
   function nextQuestion() {
     if (qi + 1 >= story!.quiz.length) setResult(completeStory(story!.id, correct, story!.quiz.length));
@@ -52,19 +55,34 @@ export default function Story() {
     );
 
   const q = !reading ? story.quiz[qi] : null;
+  const photo = STORY_SCENE_PHOTOS[story.scene];
   return (
     <div className="stack" style={{ maxWidth: 680 }}>
       <div className="ob-top">
         <Link to="/stories" className="btn btn-ghost btn-sm" aria-label="Leave story"><Icon name="close" /></Link>
         <div className="progress grow" style={{ margin: "0 12px" }} aria-hidden="true"><i style={{ width: `${(done / total) * 100}%` }} /></div>
-        <SampleTag />
+        <SampleTag sample={!!story.sample} />
       </div>
 
       {reading ? (
         <article className="card stack" style={{ gap: 16 }}>
-          <div className="story-art tall"><Scene scene={story.scene} /></div>
+          <div className="story-art tall">
+            {photo
+              ? <img src={photo.src} alt={photo.title} />
+              : <Scene scene={story.scene} />}
+          </div>
           <span className="label">{story.title} · page {page + 1} of {story.pages.length}</span>
           <p className="story-text">{story.pages[page].text}</p>
+          {page === story.pages.length - 1 && story.sources?.length ? (
+            <p className="muted" style={{ fontSize: 14, lineHeight: 1.6 }}>
+              Sources: {story.sources.map((source, i) => (
+                <span key={source.url}>
+                  {i > 0 && "; "}
+                  <a href={source.url} target="_blank" rel="noopener noreferrer">{source.title}</a>
+                </span>
+              ))}
+            </p>
+          ) : null}
           <div className="row">
             <button className="btn btn-secondary" disabled={page === 0} onClick={() => setPage(page - 1)}><Icon name="left" /> Back</button>
             <span className="grow" />

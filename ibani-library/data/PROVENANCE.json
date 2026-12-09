@@ -1,0 +1,14 @@
+{
+  "files": {
+    "dictionary.db": {
+      "sha256": "1708d7f7558984489e25822348057d6ba655b2a22f222f94f34fbc4e20ee286d"
+    },
+    "IbaniDictionary.json": {
+      "sha256": "df1402784c44ae3f8a147eb846de3ec34701ff568b3e56af52294f061342683b"
+    },
+    "ibaniSongs.js": {
+      "sha256": "0fb4eed9ce585ac31502bc8aa63aee447d07f604c0b1f5e703fe808757fb842e"
+    }
+  },
+  "source_commits": "Tamuno-omi/Ibani-dictionary 85ab396160193aa70473e2f572ec9e6158c034f2\nwilliampepple1/ibani_music 769909b1f28632cfa31911631cf7e7bd7561f6ea\nwilliampepple1/ibani-tts 7ebb7f66d676c18549fba53f9a847c83d21d316a\nKuthumiPepple/Ibani 4c1104a9cdf52d5370c5f09ea107056716d02008\n"
+}

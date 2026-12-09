@@ -1,0 +1,66 @@
+/* PICTURES: every photo is bundled here so it always ships with the app. Edit captions in this list. */
+import p_king from "./king.jpg";
+import p_bonny_local_government_chairman from "./bonny-local-government-chairman.jpg";
+import p_chairman_wilcox from "./chairman-wilcox.jpg";
+import p_chairman_irimagha from "./chairman-irimagha.jpg";
+import p_bonny_consulate from "./bonny-consulate.jpg";
+import p_bonny_regatta from "./bonny-regatta.jpg";
+import p_bonny_gig from "./bonny-gig.jpg";
+import p_coast_aerial from "./coast-aerial.jpg";
+import p_historic_canoes from "./historic-canoes.jpg";
+import p_st_stephen from "./st-stephen.jpg";
+import p_r from "./r.jpg";
+import p_ra from "./ra.jpg";
+import p_img_20261127_wa0024 from "./img-20261127-wa0024.jpg";
+import p_img_20261127_wa0025 from "./img-20261127-wa0025.jpg";
+import p_img_20261127_wa0027 from "./img-20261127-wa0027.jpg";
+import p_img_20261127_wa0030 from "./img-20261127-wa0030.jpg";
+import p_img_20261127_wa0033 from "./img-20261127-wa0033.jpg";
+import p_img_20261127_wa0034 from "./img-20261127-wa0034.jpg";
+import p_painted_masks from "../backgrounds/painted-masks.jpg";
+import p_historic_group from "../backgrounds/historic-group.jpg";
+
+export type Photo = { src: string; title: string; caption: string };
+export const PHOTOS: Photo[] = [
+  { src: p_king, title: 'The King of Bonny', caption: 'Royal portrait. Add the name, title and photo credit.' },
+  { src: p_bonny_local_government_chairman, title: 'Amasenibo Hon. Abinye Blessing Pepple, DSSRS', caption: 'Chairman, Bonny Local Government Area (as captioned on the photo).' },
+  { src: p_chairman_wilcox, title: 'Dame Hon. Anengi Barasua Claude Wilcox, DSSRS, JP', caption: 'Chairman, Caretaker Committee, Bonny LGA (as captioned on the photo).' },
+  { src: p_chairman_irimagha, title: 'Hon. Engr. David Rogers Irimagha', caption: 'Executive Chairman, Bonny LGA (as captioned on the photo).' },
+  { src: p_bonny_consulate, title: 'Bonny consulate', caption: 'Photo supplied by the Learn Ibani team.' },
+  { src: p_bonny_regatta, title: 'Bonny regatta', caption: 'Boat regatta on the water.' },
+  { src: p_bonny_gig, title: 'Bonny boat', caption: 'Photo supplied by the Learn Ibani team.' },
+  { src: p_coast_aerial, title: 'Bonny coast from above', caption: '' },
+  { src: p_historic_canoes, title: 'Historic canoes', caption: '' },
+  { src: p_st_stephen, title: "St Stephen's Church, Bonny", caption: '' },
+  { src: p_r, title: 'Bonny scene', caption: '' },
+  { src: p_ra, title: 'Bonny scene', caption: '' },
+  { src: p_img_20261127_wa0024, title: 'Bonny photo', caption: 'Add a caption and credit.' },
+  { src: p_img_20261127_wa0025, title: 'Bonny photo', caption: 'Add a caption and credit.' },
+  { src: p_img_20261127_wa0027, title: 'Bonny photo', caption: 'Add a caption and credit.' },
+  { src: p_img_20261127_wa0030, title: 'Bonny photo', caption: 'Add a caption and credit.' },
+  { src: p_img_20261127_wa0033, title: 'Bonny photo', caption: 'Add a caption and credit.' },
+  { src: p_img_20261127_wa0034, title: 'Bonny photo', caption: 'Add a caption and credit.' },
+];
+
+export const STORY_PHOTOS: Record<string, Photo> = {
+  coast: { src: p_coast_aerial, title: "Bonny coast", caption: "A view of Bonny's waterways and coastline." },
+  canoes: { src: p_historic_canoes, title: "Historic canoes", caption: "Historic photograph from the Bonny collection." },
+  church: { src: p_st_stephen, title: "St Stephen's Church, Bonny", caption: "St Stephen's Church in Bonny." },
+  royal: { src: p_king, title: "The King of Bonny", caption: "Royal portrait from the Bonny collection." },
+};
+
+export const STORY_SCENE_PHOTOS: Record<string, Photo> = {
+  kingdom: STORY_PHOTOS.royal,
+  drums: STORY_PHOTOS.church,
+  canoe: STORY_PHOTOS.canoes,
+  river: STORY_PHOTOS.coast,
+  welcome: { src: p_bonny_regatta, title: "Bonny Kingdom Boat Regatta", caption: "A celebration of boats and Bonny culture." },
+};
+
+export const ONBOARDING_PHOTOS: Record<string, Photo> = {
+  coast: STORY_PHOTOS.coast,
+  regatta: { src: p_bonny_regatta, title: "Bonny Kingdom Boat Regatta", caption: "A decorated boat competition on the water." },
+  royal: STORY_PHOTOS.royal,
+  traditions: { src: p_painted_masks, title: "Bonny cultural artifacts", caption: "Painted cultural carvings from the Bonny collection." },
+  learning: { src: p_historic_group, title: "Bonny community gathering", caption: "A historic photograph of people from the Bonny community." },
+};

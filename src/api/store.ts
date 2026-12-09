@@ -78,6 +78,8 @@ export type AppState = {
   storiesDone: string[];
   badgesSeen: string[];
   storyBest: Record<string, number>;
+  /** Words the learner got wrong, with how many times in a row they are still owed. Games bring these back first. */
+  missed: Record<string, number>;
   notices: Notice[];
   lastReminder: string | null;
   welcomed: boolean;
@@ -101,6 +103,7 @@ export const PROGRESS_RESET: Partial<AppState> = {
   storiesDone: [],
   badgesSeen: [],
   storyBest: {},
+  missed: {},
   lastReminder: null,
 };
 
@@ -134,6 +137,12 @@ export function setState(update: Partial<AppState> | ((s: AppState) => Partial<A
   try {
     localStorage.setItem(STATE_KEY, JSON.stringify(state));
   } catch {}
+  listeners.forEach((l) => l());
+}
+
+/** Tell every screen to re-read things that live outside the saved state (for example lesson content). Nothing is saved. */
+export function touch() {
+  state = { ...state };
   listeners.forEach((l) => l());
 }
 

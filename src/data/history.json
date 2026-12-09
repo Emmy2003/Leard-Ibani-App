@@ -1,0 +1,203 @@
+{
+  "note": "Short summaries written in our own words from the public sources listed below. Dates and names differ between sources; elders and historians should review before launch.",
+  "sources": [
+    {
+      "id": "H1",
+      "title": "Kingdom of Bonny",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Kingdom_of_Bonny"
+    },
+    {
+      "id": "H4",
+      "title": "Christianity in the Delta States",
+      "publisher": "Kawa, West African history notes",
+      "url": "https://kawa.ac.ug/WestAfricanhistory/christianity_in_the_delta_states.html"
+    },
+    {
+      "id": "H5",
+      "title": "Bight of Biafra",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Bight_of_Biafra"
+    },
+    {
+      "id": "H7",
+      "title": "Reflections on Alagbariya, Asimini and Halliday-Awusa (journal paper, pp. 70, 73-74)",
+      "publisher": "Semantic Scholar PDF",
+      "url": "https://pdfs.semanticscholar.org/f09a/4951fec9264346d9501363fba50404554988.pdf"
+    },
+    {
+      "id": "H8",
+      "title": "Queen Edimini Kambasa (blog post, 2018, no sources cited)",
+      "publisher": "Information Palace",
+      "url": "https://creativemindsinitiative.wordpress.com/2018/05/08/queen-edimini-kambasa/"
+    },
+    {
+      "id": "H10",
+      "title": "Iria ceremony",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Iria_ceremony"
+    },
+    {
+      "id": "H11",
+      "title": "Fungi Mini Festival season begins across Bonny LGA (2026; the site says it is AI-assisted and still being verified)",
+      "publisher": "Finima.net",
+      "url": "https://www.finima.net/community/fungi-mini-festival-begins-bonny-lga-august-2026/"
+    },
+    {
+      "id": "H12",
+      "title": "Bonny Landing",
+      "publisher": "Wikipedia (CC BY-SA 4.0)",
+      "url": "https://en.wikipedia.org/wiki/Bonny_Landing"
+    }
+  ],
+  "timeline": [
+    {
+      "when": "About 1000 AD or earlier",
+      "title": "Ijaw settlers found Bonny",
+      "text": "Ijaw settlers from the Ebeni-toru area first lived at Orupiri, then moved to Okoloama, the heart of Grand Bonny. Ibani tradition names four founding fathers as the first kings: Ndoli, Opuamakuba, Alagbariya and Asimini.",
+      "source": "H1",
+      "topic": "kingdom"
+    },
+    {
+      "when": "Early kings (no firm date)",
+      "title": "Queen Kambasa",
+      "text": "Kambasa (Ediminiba Kambasa) was the daughter of King Edimini, a son of King Asimini. Her father had arranged for her to marry Prince Opoli of Azuogu in Ndoki. She gave up that engagement, returned to Bonny and succeeded her father as ruler. A scholarly paper lists both Edimini and Kambasa among Bonny's rulers. Popular accounts add that she cared for her father before his death, took the ivory tusk that symbolises kingship, kept the palace guards loyal and let trade prosper. Those details come from a blog with no sources, so treat them as tradition to be confirmed with elders. No reliable dates are known, and claims that she was the 'first' woman ruler are not backed by a source here.",
+      "source": "H7, H8",
+      "image": "kambasa.jpg",
+      "imageCredit": "Add credit and permission for this picture",
+      "topic": "kingdom"
+    },
+    {
+      "when": "15th century onward",
+      "title": "Bonny becomes a trading port",
+      "text": "After Portuguese traders arrived, Bonny grew into an important port of the Atlantic trade, later dealing with the Dutch and the British. Bonny also kept a fleet of war canoes to protect its trade routes.",
+      "source": "H1",
+      "topic": "trade"
+    },
+    {
+      "when": "By the mid-1700s",
+      "title": "Bonny and the slave trade",
+      "text": "By the middle of the 18th century Bonny had become the leading slave-trading port on the Bight of Biafra, overtaking New Calabar and Old Calabar. Together these three ports handled over 90% of the trade from that coast. Millions of people were taken from the region, and the trade caused great suffering. Britain made the trade illegal in 1807.",
+      "source": "H5",
+      "topic": "trade"
+    },
+    {
+      "when": "Later 18th century",
+      "title": "The Pepple dynasty",
+      "text": "King Perekule I began the Pepple line of kings and created a new class of chiefs, starting with Chief Allison.",
+      "source": "H1",
+      "topic": "kingdom"
+    },
+    {
+      "when": "1807 onward",
+      "title": "From the slave trade to palm oil",
+      "text": "After Britain banned the slave trade in 1807, Bonny's merchants turned to palm oil, ivory and pepper.",
+      "source": "H1",
+      "topic": "trade"
+    },
+    {
+      "when": "1830",
+      "title": "William Dappa Pepple I becomes king",
+      "text": "He came to the throne in 1830. After illness in 1852 and a dispute with the British, he was sent away in 1854. He was restored in 1861 and died on 30 September 1866.",
+      "source": "H1",
+      "topic": "kingdom"
+    },
+    {
+      "when": "1864",
+      "title": "Christianity comes to Bonny",
+      "text": "In 1864 Bonny's king invited Bishop Samuel Ajayi Crowther, who led the Church Missionary Society's Niger Mission. Crowther worked mainly in Bonny with Creole missionaries. The royal house, including King George Pepple, supported the new faith, and the 1867 decision about the sacred monitor lizard is linked to this period.",
+      "source": "H4, H1",
+      "topic": "faith"
+    },
+    {
+      "when": "1867",
+      "title": "King George Oruigbiji Pepple",
+      "text": "His son George, educated in England, became king. On 21 April 1867 he declared that the monitor lizard would no longer be treated as the kingdom's sacred deity.",
+      "source": "H1",
+      "topic": "kingdom"
+    },
+    {
+      "when": "1870s and 1880s",
+      "title": "Resistance and return of the mission",
+      "text": "Some powerful chiefs opposed Christianity and backed traditional religion. Oko Jumbo first supported the mission, then turned against it, and Crowther was forced out. After the 1886 treaty removed Oko Jumbo's power, Crowther was allowed to return in 1888, and Christianity became the main religion of Bonny. The source is unclear on some details of who did what.",
+      "source": "H4, H1",
+      "topic": "faith"
+    },
+    {
+      "when": "1886",
+      "title": "Protectorate treaty with Britain",
+      "text": "In February 1886 Bonny signed a protectorate treaty with Britain. A ruling council was set up and King George Pepple was restored after being deposed in 1883.",
+      "source": "H1",
+      "topic": "kingdom"
+    },
+    {
+      "when": "1869 onward",
+      "title": "Rivalry and clashes",
+      "text": "In the 1860s fighting between Bonny's Manilla Pepple and Anne Pepple houses led to a major battle in 1869. As Bonny pushed up rivers long controlled by the Kalabari it also had armed clashes with them, and was sometimes backed by Nembe and Okrika. In 1873 and 1882 the British consul forced the feuding sides to sign treaties.",
+      "source": "H1",
+      "topic": "war"
+    },
+    {
+      "when": "25 July 1967",
+      "title": "The Bonny Landing",
+      "text": "During the Nigerian Civil War, a Nigerian task force of nine ships and about 1,540 soldiers left Lagos on 22 July 1967 and landed at Bonny on 25 July. About 300 Biafran soldiers defended the island, and Nigeria secured it by the next day. Historians call it the first amphibious operation by a modern Black African armed force. Bonny mattered because it had the region's only crude oil export terminal.",
+      "source": "H12",
+      "topic": "war"
+    },
+    {
+      "when": "25 Sept 1967 to 8 Jan 1968",
+      "title": "Operation Sea Jack",
+      "text": "Biafran forces tried to retake the island. They briefly recaptured Dawes Island, but Nigeria held Bonny for the rest of the war. Local accounts from Bonny elders are still to be added.",
+      "source": "H12",
+      "topic": "war"
+    },
+    {
+      "when": "Annual season",
+      "title": "Owu-Ogbo and the Fungi festival season",
+      "text": "Owu-Ogbo is a masquerade tradition with layered cloth, carved headpieces, drumming and call-and-response singing, and its costumes and dance differ between communities such as Finima and Bonny Town. The Fungi festival season in Bonny LGA brings families, youth groups and elders together. On 1 August 2026 an Owu-Ogbo House and playground were opened in Finima.",
+      "source": "H11",
+      "topic": "culture"
+    },
+    {
+      "when": "Long tradition",
+      "title": "The Iria ceremony",
+      "text": "Iria is a women's coming-of-age festival of the Ibani Ijaw, with three stages by age: Kala-Egerebite for girls of about 12 to 15, Opu-Egerebite for young women of about 18 to 21, and Bibite for women of 40 and above, the most respected stage in Bonny. Its origins are not well documented in the source.",
+      "source": "H10",
+      "topic": "culture"
+    },
+    {
+      "when": "Today",
+      "title": "Bonny now",
+      "text": "Bonny is a traditional Ijaw state in Rivers State, Nigeria. The King (Amanyanabo) has a mainly ceremonial role, and the kingdom has thirty-five chieftaincy houses.",
+      "source": "H1",
+      "topic": "kingdom"
+    }
+  ],
+  "topics": [
+    {
+      "id": "all",
+      "label": "All"
+    },
+    {
+      "id": "kingdom",
+      "label": "Kings and kingdom"
+    },
+    {
+      "id": "trade",
+      "label": "Trade and slavery"
+    },
+    {
+      "id": "faith",
+      "label": "Faith"
+    },
+    {
+      "id": "culture",
+      "label": "Clubs and culture"
+    },
+    {
+      "id": "war",
+      "label": "Wars and conflict"
+    }
+  ],
+  "todo": "Still to add with Bonny elders: the individual Bonny social clubs and age-grade groups, when and how each began, and local accounts of the 1967-68 war. We do not publish these until a source is recorded."
+}

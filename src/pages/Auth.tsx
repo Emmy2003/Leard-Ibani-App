@@ -59,7 +59,13 @@ export default function Auth({ mode }: { mode: "signup" | "login" }) {
       const user = signup ? await signUp({ name, email, password, confirm }) : await logIn({ email, password });
       nav(routeFor(user), { replace: true });
     } catch (err) {
-      setFormError(err instanceof AuthError ? err.message : "Something went wrong. Please try again.");
+      setFormError(
+        err instanceof AuthError
+          ? err.message
+          : err instanceof Error
+            ? err.message
+            : "Something went wrong. Please try again."
+      );
       if (!signup) {
         window.setTimeout(() => document.getElementById("password")?.focus(), 0);
         setPassword("");

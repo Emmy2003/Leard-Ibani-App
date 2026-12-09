@@ -1,10 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Logo from "../components/Logo";
-import Scene from "../components/Scene";
-import SampleTag from "../components/SampleTag";
 import Icon from "../components/Icon";
 import { getIntroCards } from "../api";
+import { ONBOARDING_PHOTOS, STORY_SCENE_PHOTOS } from "../assets/photos";
 
 /*
   STORY INTRO
@@ -16,9 +15,13 @@ export default function StoryIntro() {
   const nav = useNavigate();
   const [i, setI] = useState(0);
   const touchX = useRef<number | null>(null);
-  const last = i === cards.length - 1;
+  const last = cards.length > 0 && i === cards.length - 1;
 
   const next = useCallback(() => {
+    if (cards.length === 0) {
+      nav("/signup");
+      return;
+    }
     if (i >= cards.length - 1) nav("/signup");
     else setI(i + 1);
   }, [i, cards.length, nav]);
@@ -55,18 +58,20 @@ export default function StoryIntro() {
           }}
         >
           <div className="story-track" style={{ transform: `translateX(-${i * 100}%)` }}>
-            {cards.map((c, idx) => (
-              <section key={c.id} className="story-card" aria-hidden={idx !== i} aria-label={`Story ${idx + 1} of ${cards.length}`}>
-                <Scene scene={c.scene} />
-                <div className="stack" style={{ gap: 10 }}>
-                  <h1 className="display">{c.headline}</h1>
-                  <p className="muted" style={{ fontSize: 18, lineHeight: "28px" }}>
-                    {c.text}
-                  </p>
-                  {!c.cta && <SampleTag />}
-                </div>
-              </section>
-            ))}
+            {cards.map((c, idx) => {
+              const photo = c.image ? ONBOARDING_PHOTOS[c.image] : STORY_SCENE_PHOTOS[c.scene];
+              return (
+                <section key={c.id} className="story-card" aria-hidden={idx !== i} aria-label={`Story ${idx + 1} of ${cards.length}`}>
+                  {photo && <img className="story-intro-photo" src={photo.src} alt={photo.title} />}
+                  <div className="stack" style={{ gap: 10 }}>
+                    <h1 className="display">{c.headline}</h1>
+                    <p className="muted" style={{ fontSize: 18, lineHeight: "28px" }}>
+                      {c.text}
+                    </p>
+                  </div>
+                </section>
+              );
+            })}
           </div>
         </div>
 
@@ -91,7 +96,7 @@ export default function StoryIntro() {
             </button>
           )}
           <button className="btn btn-primary grow" onClick={next}>
-            {last ? cards[i].cta || "Continue" : "Next"}
+            {last ? cards[i]?.cta || "Continue" : "Next"}
             <Icon name="right" />
           </button>
         </div>
