@@ -29,7 +29,9 @@ export default function Story() {
   const reading = qi < 0;
   const total = story.pages.length + story.quiz.length;
   const done = reading ? page : story.pages.length + qi;
-  const nextStory = getStories().find((s) => s.id !== story.id && Number(s.id.slice(1)) > Number(story.id.slice(1)));
+  // The story after this one in the list. (Ids from the server are not numbered, so never do sums on them.)
+  const all = getStories();
+  const nextStory = all[all.findIndex((s) => s.id === story.id) + 1];
 
   function nextQuestion() {
     if (qi + 1 >= story!.quiz.length) setResult(completeStory(story!.id, correct, story!.quiz.length));
@@ -65,6 +67,16 @@ export default function Story() {
           <div className="story-art tall"><Scene scene={story.scene} /></div>
           <span className="label">{story.title} · page {page + 1} of {story.pages.length}</span>
           <p className="story-text">{story.pages[page].text}</p>
+          {page === story.pages.length - 1 && story.sources?.length ? (
+            <p className="muted" style={{ fontSize: 14, lineHeight: 1.6 }}>
+              Sources: {story.sources.map((source, i) => (
+                <span key={source.url}>
+                  {i > 0 && "; "}
+                  <a href={source.url} target="_blank" rel="noopener noreferrer">{source.title}</a>
+                </span>
+              ))}
+            </p>
+          ) : null}
           <div className="row">
             <button className="btn btn-secondary" disabled={page === 0} onClick={() => setPage(page - 1)}><Icon name="left" /> Back</button>
             <span className="grow" />

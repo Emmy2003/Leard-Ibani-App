@@ -79,7 +79,7 @@
       "units": [
         {
           "id": "l1u1",
-          "title": "Greetings",
+          "title": "Everyday words and phrases",
           "lessons": [
             {
               "id": "l1u1le1",
@@ -87,24 +87,30 @@
               "words": [
                 {
                   "id": "l1u1le1w1",
-                  "ibani": "Ibani word 1",
-                  "english": "Meaning 1",
-                  "audio": "/audio/l1u1le1w1.mp3",
-                  "sample": true
+                  "dictionaryId": "iby-01409",
+                  "sourceId": "SRC-011",
+                  "ibani": "Ị́ báāmá",
+                  "english": "Good morning (lit. Have you broken the day?)",
+                  "audio": "",
+                  "sample": false
                 },
                 {
                   "id": "l1u1le1w2",
-                  "ibani": "Ibani word 2",
-                  "english": "Meaning 2",
-                  "audio": "/audio/l1u1le1w2.mp3",
-                  "sample": true
+                  "dictionaryId": "iby-01410",
+                  "sourceId": "SRC-011",
+                  "ibani": "ị́ mịẹḅám",
+                  "english": "Thank you (lit. You have done (well))",
+                  "audio": "",
+                  "sample": false
                 },
                 {
                   "id": "l1u1le1w3",
-                  "ibani": "Ibani word 3",
-                  "english": "Meaning 3",
-                  "audio": "/audio/l1u1le1w3.mp3",
-                  "sample": true
+                  "dictionaryId": "iby-00745",
+                  "sourceId": "SRC-011",
+                  "ibani": "dighidighíi",
+                  "english": "goodbye",
+                  "audio": "",
+                  "sample": false
                 }
               ]
             },
@@ -114,24 +120,30 @@
               "words": [
                 {
                   "id": "l1u1le2w1",
-                  "ibani": "Ibani word 4",
-                  "english": "Meaning 4",
-                  "audio": "/audio/l1u1le2w1.mp3",
-                  "sample": true
+                  "dictionaryId": "iby-00301",
+                  "sourceId": "SRC-011",
+                  "ibani": "bíé ḅẹ̄lẹ́má",
+                  "english": "please",
+                  "audio": "",
+                  "sample": false
                 },
                 {
                   "id": "l1u1le2w2",
-                  "ibani": "Ibani word 5",
-                  "english": "Meaning 5",
-                  "audio": "/audio/l1u1le2w2.mp3",
-                  "sample": true
+                  "dictionaryId": "iby-02582",
+                  "sourceId": "SRC-011",
+                  "ibani": "sibị́pị́ sị̄",
+                  "english": "greet; salute",
+                  "audio": "",
+                  "sample": false
                 },
                 {
                   "id": "l1u1le2w3",
-                  "ibani": "Ibani word 6",
-                  "english": "Meaning 6",
-                  "audio": "/audio/l1u1le2w3.mp3",
-                  "sample": true
+                  "dictionaryId": "iby-01579",
+                  "sourceId": "SRC-011",
+                  "ibani": "kẹ́lẹ̄",
+                  "english": "please (give me a little)",
+                  "audio": "",
+                  "sample": false
                 }
               ]
             },
@@ -141,24 +153,30 @@
               "words": [
                 {
                   "id": "l1u1le3w1",
-                  "ibani": "Ibani word 7",
-                  "english": "Meaning 7",
-                  "audio": "/audio/l1u1le3w1.mp3",
-                  "sample": true
+                  "dictionaryId": "iby-00333",
+                  "sourceId": "SRC-011",
+                  "ibani": "bií",
+                  "english": "greet",
+                  "audio": "",
+                  "sample": false
                 },
                 {
                   "id": "l1u1le3w2",
-                  "ibani": "Ibani word 8",
-                  "english": "Meaning 8",
-                  "audio": "/audio/l1u1le3w2.mp3",
-                  "sample": true
+                  "dictionaryId": "iby-00001",
+                  "sourceId": "SRC-011",
+                  "ibani": "a",
+                  "english": "I",
+                  "audio": "",
+                  "sample": false
                 },
                 {
                   "id": "l1u1le3w3",
-                  "ibani": "Ibani word 9",
-                  "english": "Meaning 9",
-                  "audio": "/audio/l1u1le3w3.mp3",
-                  "sample": true
+                  "dictionaryId": "iby-01408",
+                  "sourceId": "SRC-011",
+                  "ibani": "ị́",
+                  "english": "you; your",
+                  "audio": "",
+                  "sample": false
                 }
               ]
             }
@@ -174,24 +192,30 @@
               "words": [
                 {
                   "id": "l1u2le1w1",
-                  "ibani": "Ibani word 10",
-                  "english": "Meaning 10",
-                  "audio": "/audio/l1u2le1w1.mp3",
-                  "sample": true
+                  "dictionaryId": "iby-00650",
+                  "sourceId": "SRC-011",
+                  "ibani": "daa",
+                  "english": "father; dad",
+                  "audio": "",
+                  "sample": false
                 },
                 {
                   "id": "l1u2le1w2",
-                  "ibani": "Ibani word 11",
-                  "english": "Meaning 11",
-                  "audio": "/audio/l1u2le1w2.mp3",
-                  "sample": true
+                  "dictionaryId": "iby-02072",
+                  "sourceId": "SRC-011",
+                  "ibani": "nyingi",
+                  "english": "mother; nyingiḅọ",
+                  "audio": "",
+                  "sample": false
                 },
                 {
                   "id": "l1u2le1w3",
-                  "ibani": "Ibani word 12",
-                  "english": "Meaning 12",
-                  "audio": "/audio/l1u2le1w3.mp3",
-                  "sample": true
+                  "dictionaryId": "iby-01789",
+                  "sourceId": "SRC-011",
+                  "ibani": "mbireowí",
+                  "english": "brother",
+                  "audio": "",
+                  "sample": false
                 }
               ]
             },
@@ -201,24 +225,30 @@
               "words": [
                 {
                   "id": "l1u2le2w1",
-                  "ibani": "Ibani word 13",
-                  "english": "Meaning 13",
-                  "audio": "/audio/l1u2le2w1.mp3",
-                  "sample": true
+                  "dictionaryId": "iby-01794",
+                  "sourceId": "SRC-011",
+                  "ibani": "mbịrá",
+                  "english": "sister",
+                  "audio": "",
+                  "sample": false
                 },
                 {
                   "id": "l1u2le2w2",
-                  "ibani": "Ibani word 14",
-                  "english": "Meaning 14",
-                  "audio": "/audio/l1u2le2w2.mp3",
-                  "sample": true
+                  "dictionaryId": "iby-02237",
+                  "sourceId": "SRC-011",
+                  "ibani": "opuáda",
+                  "english": "grandfather",
+                  "audio": "",
+                  "sample": false
                 },
                 {
                   "id": "l1u2le2w3",
-                  "ibani": "Ibani word 15",
-                  "english": "Meaning 15",
-                  "audio": "/audio/l1u2le2w3.mp3",
-                  "sample": true
+                  "dictionaryId": "iby-02249",
+                  "sourceId": "SRC-011",
+                  "ibani": "opunyingi",
+                  "english": "grandmother",
+                  "audio": "",
+                  "sample": false
                 }
               ]
             },
@@ -228,24 +258,30 @@
               "words": [
                 {
                   "id": "l1u2le3w1",
-                  "ibani": "Ibani word 16",
-                  "english": "Meaning 16",
-                  "audio": "/audio/l1u2le3w1.mp3",
-                  "sample": true
+                  "dictionaryId": "iby-02803",
+                  "sourceId": "SRC-011",
+                  "ibani": "tụwọ",
+                  "english": "child (pl. awọ)",
+                  "audio": "",
+                  "sample": false
                 },
                 {
                   "id": "l1u2le3w2",
-                  "ibani": "Ibani word 17",
-                  "english": "Meaning 17",
-                  "audio": "/audio/l1u2le3w2.mp3",
-                  "sample": true
+                  "dictionaryId": "iby-01544",
+                  "sourceId": "SRC-011",
+                  "ibani": "kálá ōwútụ́wọ",
+                  "english": "boy; son",
+                  "audio": "",
+                  "sample": false
                 },
                 {
                   "id": "l1u2le3w3",
-                  "ibani": "Ibani word 18",
-                  "english": "Meaning 18",
-                  "audio": "/audio/l1u2le3w3.mp3",
-                  "sample": true
+                  "dictionaryId": "iby-01953",
+                  "sourceId": "SRC-011",
+                  "ibani": "ndụḅá",
+                  "english": "daughter",
+                  "audio": "",
+                  "sample": false
                 }
               ]
             }
@@ -261,24 +297,30 @@
               "words": [
                 {
                   "id": "l1u3le1w1",
-                  "ibani": "Ibani word 19",
-                  "english": "Meaning 19",
-                  "audio": "/audio/l1u3le1w1.mp3",
-                  "sample": true
+                  "dictionaryId": "iby-01979",
+                  "sourceId": "SRC-011",
+                  "ibani": "ngẹẹ́",
+                  "english": "one (counting)",
+                  "audio": "",
+                  "sample": false
                 },
                 {
                   "id": "l1u3le1w2",
-                  "ibani": "Ibani word 20",
-                  "english": "Meaning 20",
-                  "audio": "/audio/l1u3le1w2.mp3",
-                  "sample": true
+                  "dictionaryId": "iby-01885",
+                  "sourceId": "SRC-011",
+                  "ibani": "mmẹẹ́",
+                  "english": "two",
+                  "audio": "",
+                  "sample": false
                 },
                 {
                   "id": "l1u3le1w3",
-                  "ibani": "Ibani word 21",
-                  "english": "Meaning 21",
-                  "audio": "/audio/l1u3le1w3.mp3",
-                  "sample": true
+                  "dictionaryId": "iby-02721",
+                  "sourceId": "SRC-011",
+                  "ibani": "tẹ́rẹ́",
+                  "english": "three",
+                  "audio": "",
+                  "sample": false
                 }
               ]
             },
@@ -288,24 +330,30 @@
               "words": [
                 {
                   "id": "l1u3le2w1",
-                  "ibani": "Ibani word 22",
-                  "english": "Meaning 22",
-                  "audio": "/audio/l1u3le2w1.mp3",
-                  "sample": true
+                  "dictionaryId": "iby-01349",
+                  "sourceId": "SRC-011",
+                  "ibani": "íní",
+                  "english": "four",
+                  "audio": "",
+                  "sample": false
                 },
                 {
                   "id": "l1u3le2w2",
-                  "ibani": "Ibani word 23",
-                  "english": "Meaning 23",
-                  "audio": "/audio/l1u3le2w2.mp3",
-                  "sample": true
+                  "dictionaryId": "iby-02620",
+                  "sourceId": "SRC-011",
+                  "ibani": "sọ́nọ́",
+                  "english": "five",
+                  "audio": "",
+                  "sample": false
                 },
                 {
                   "id": "l1u3le2w3",
-                  "ibani": "Ibani word 24",
-                  "english": "Meaning 24",
-                  "audio": "/audio/l1u3le2w3.mp3",
-                  "sample": true
+                  "dictionaryId": "iby-02633",
+                  "sourceId": "SRC-011",
+                  "ibani": "sóníé",
+                  "english": "six",
+                  "audio": "",
+                  "sample": false
                 }
               ]
             },
@@ -315,24 +363,30 @@
               "words": [
                 {
                   "id": "l1u3le3w1",
-                  "ibani": "Ibani word 25",
-                  "english": "Meaning 25",
-                  "audio": "/audio/l1u3le3w1.mp3",
-                  "sample": true
+                  "dictionaryId": "iby-02623",
+                  "sourceId": "SRC-011",
+                  "ibani": "sọ́nọ́ma",
+                  "english": "seven",
+                  "audio": "",
+                  "sample": false
                 },
                 {
                   "id": "l1u3le3w2",
-                  "ibani": "Ibani word 26",
-                  "english": "Meaning 26",
-                  "audio": "/audio/l1u3le3w2.mp3",
-                  "sample": true
+                  "dictionaryId": "iby-01355",
+                  "sourceId": "SRC-011",
+                  "ibani": "íníne",
+                  "english": "eight",
+                  "audio": "",
+                  "sample": false
                 },
                 {
                   "id": "l1u3le3w3",
-                  "ibani": "Ibani word 27",
-                  "english": "Meaning 27",
-                  "audio": "/audio/l1u3le3w3.mp3",
-                  "sample": true
+                  "dictionaryId": "iby-00894",
+                  "sourceId": "SRC-011",
+                  "ibani": "éséníé",
+                  "english": "nine",
+                  "audio": "",
+                  "sample": false
                 }
               ]
             }
@@ -355,24 +409,30 @@
               "words": [
                 {
                   "id": "l2u1le1w1",
-                  "ibani": "Ibani word 28",
-                  "english": "Meaning 28",
-                  "audio": "/audio/l2u1le1w1.mp3",
-                  "sample": true
+                  "dictionaryId": "iby-02013",
+                  "sourceId": "SRC-011",
+                  "ibani": "nji",
+                  "english": "fish (general)",
+                  "audio": "",
+                  "sample": false
                 },
                 {
                   "id": "l2u1le1w2",
-                  "ibani": "Ibani word 29",
-                  "english": "Meaning 29",
-                  "audio": "/audio/l2u1le1w2.mp3",
-                  "sample": true
+                  "dictionaryId": "iby-01864",
+                  "sourceId": "SRC-011",
+                  "ibani": "mingi",
+                  "english": "water",
+                  "audio": "",
+                  "sample": false
                 },
                 {
                   "id": "l2u1le1w3",
-                  "ibani": "Ibani word 30",
-                  "english": "Meaning 30",
-                  "audio": "/audio/l2u1le1w3.mp3",
-                  "sample": true
+                  "dictionaryId": "iby-00195",
+                  "sourceId": "SRC-011",
+                  "ibani": "árụ́",
+                  "english": "canoe",
+                  "audio": "",
+                  "sample": false
                 }
               ]
             },
@@ -382,24 +442,30 @@
               "words": [
                 {
                   "id": "l2u1le2w1",
-                  "ibani": "Ibani word 31",
-                  "english": "Meaning 31",
-                  "audio": "/audio/l2u1le2w1.mp3",
-                  "sample": true
+                  "dictionaryId": "iby-00999",
+                  "sourceId": "SRC-011",
+                  "ibani": "fẹ́",
+                  "english": "market (outside the township)",
+                  "audio": "",
+                  "sample": false
                 },
                 {
                   "id": "l2u1le2w2",
-                  "ibani": "Ibani word 32",
-                  "english": "Meaning 32",
-                  "audio": "/audio/l2u1le2w2.mp3",
-                  "sample": true
+                  "dictionaryId": "iby-02748",
+                  "sourceId": "SRC-011",
+                  "ibani": "tọ́rụ́",
+                  "english": "river",
+                  "audio": "",
+                  "sample": false
                 },
                 {
                   "id": "l2u1le2w3",
-                  "ibani": "Ibani word 33",
-                  "english": "Meaning 33",
-                  "audio": "/audio/l2u1le2w3.mp3",
-                  "sample": true
+                  "dictionaryId": "iby-00852",
+                  "sourceId": "SRC-011",
+                  "ibani": "ebezi",
+                  "english": "ocean",
+                  "audio": "",
+                  "sample": false
                 }
               ]
             },
@@ -409,24 +475,30 @@
               "words": [
                 {
                   "id": "l2u1le3w1",
-                  "ibani": "Ibani word 34",
-                  "english": "Meaning 34",
-                  "audio": "/audio/l2u1le3w1.mp3",
-                  "sample": true
+                  "dictionaryId": "iby-02180",
+                  "sourceId": "SRC-011",
+                  "ibani": "okolo",
+                  "english": "creek",
+                  "audio": "",
+                  "sample": false
                 },
                 {
                   "id": "l2u1le3w2",
-                  "ibani": "Ibani word 35",
-                  "english": "Meaning 35",
-                  "audio": "/audio/l2u1le3w2.mp3",
-                  "sample": true
+                  "dictionaryId": "iby-00786",
+                  "sourceId": "SRC-011",
+                  "ibani": "dọghụ́",
+                  "english": "paddle (canoe)",
+                  "audio": "",
+                  "sample": false
                 },
                 {
                   "id": "l2u1le3w3",
-                  "ibani": "Ibani word 36",
-                  "english": "Meaning 36",
-                  "audio": "/audio/l2u1le3w3.mp3",
-                  "sample": true
+                  "dictionaryId": "iby-01122",
+                  "sourceId": "SRC-011",
+                  "ibani": "fụ́",
+                  "english": "salt",
+                  "audio": "",
+                  "sample": false
                 }
               ]
             }

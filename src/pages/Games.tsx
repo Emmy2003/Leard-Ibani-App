@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import Icon, { IconName } from "../components/Icon";
 import SampleTag from "../components/SampleTag";
-import { useAppState } from "../api";
+import { hasSampleWords, useAppState } from "../api";
 
 const GAMES: { id: string; to: string; title: string; text: string; icon: IconName; bait?: boolean }[] = [
   { id: "fishing", to: "/games/fishing", title: "Fishing Boat Adventure", text: "Tap the fish with the right Ibani word before time runs out. Costs 1 bait.", icon: "bait", bait: true },
@@ -13,7 +13,7 @@ export default function Games() {
   const { bait, gameBest, user } = useAppState();
   return (
     <>
-      <div className="row"><h1 className="display grow">Games</h1><SampleTag /></div>
+      <div className="row"><h1 className="display grow">Games</h1><SampleTag sample={hasSampleWords()} /></div>
       <p className="muted">Practise your words by playing. You have <b>{bait}</b> bait. Finish a lesson to earn more.</p>
       <div className="games-grid">
         {GAMES.map((g) => (

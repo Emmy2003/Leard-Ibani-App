@@ -7,8 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit",
-    "content": "python3 scripts/build-content.py"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "react": "18.3.1",

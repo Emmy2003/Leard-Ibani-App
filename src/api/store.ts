@@ -137,6 +137,12 @@ export function setState(update: Partial<AppState> | ((s: AppState) => Partial<A
   listeners.forEach((l) => l());
 }
 
+/** Tell every screen to re-read things that live outside the saved state (for example lesson content). Nothing is saved. */
+export function touch() {
+  state = { ...state };
+  listeners.forEach((l) => l());
+}
+
 export function subscribe(listener: () => void) {
   listeners.add(listener);
   return () => {

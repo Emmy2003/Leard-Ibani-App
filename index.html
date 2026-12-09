@@ -20,22 +20,7 @@
     />
     <title>Learn Ibani</title>
     
-    <script>
-      // Apply the saved theme before first paint so there is no flash.
-      (function () {
-        try {
-          var mode = localStorage.getItem("learn-ibani:theme") || "system";
-          var dark =
-            mode === "dark" ||
-            (mode === "system" &&
-              window.matchMedia("(prefers-color-scheme: dark)").matches);
-          document.documentElement.setAttribute(
-            "data-theme",
-            dark ? "dark" : "light",
-          );
-        } catch (e) {}
-      })();
-    </script>
+    <script src="/theme-init.js"></script>
   </head>
   <body>
     <div id="root"></div>

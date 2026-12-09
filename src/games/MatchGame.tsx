@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { Word, finishGame, getUnlockedWords, shuffle } from "../api";
 import { speak } from "../lib/audio";
+import { firstAnswer, uniqueByMeaning } from "../lib/grade";
 
 /* WORD MATCH: pair each Ibani word with its meaning. Fewer misses = more points. */
 type Card = { key: string; id: string; text: string; side: "ib" | "en"; word: Word };
@@ -9,10 +10,11 @@ type Card = { key: string; id: string; text: string; side: "ib" | "en"; word: Wo
 export default function MatchGame() {
   const [round, setRound] = useState(0);
   const cards = useMemo<Card[]>(() => {
-    const ws = shuffle(getUnlockedWords()).slice(0, 6);
+    // One word per meaning, so two cards never share the same English.
+    const ws = uniqueByMeaning(shuffle(getUnlockedWords())).slice(0, 6);
     return shuffle(ws.flatMap((w) => [
       { key: w.id + "i", id: w.id, text: w.ibani, side: "ib" as const, word: w },
-      { key: w.id + "e", id: w.id, text: w.english.split("/")[0].trim(), side: "en" as const, word: w },
+      { key: w.id + "e", id: w.id, text: firstAnswer(w.english), side: "en" as const, word: w },
     ]));
   }, [round]);
   const [sel, setSel] = useState<Card | null>(null);

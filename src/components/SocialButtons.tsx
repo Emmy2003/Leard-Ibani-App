@@ -1,11 +1,10 @@
 import { useEffect, useState } from "react";
-import { Provider, SOCIAL_AVAILABLE, getProviders, startSocialLogin } from "../api";
+import { Provider, getProviders, startSocialLogin } from "../api";
 
 /*
-  Sign up with Google, Facebook or LinkedIn. Shown under the Create account button, sign up screen only
-  (the same buttons also sign returning people in).
-  Works when the backend is running AND that provider's keys are set in backend/.env.
-  Otherwise the button is switched off, with a short reason.
+  Sign up with Google, Facebook or LinkedIn.
+  A button only appears when it will really work: the app is connected to the server AND that provider's keys are
+  set in the server's settings. When none is set up the whole block is hidden, so nobody taps a dead button.
 */
 const LIST: { id: Provider; label: string; glyph: string; color: string }[] = [
   { id: "google", label: "Google", glyph: "G", color: "#ea4335" },
@@ -14,28 +13,28 @@ const LIST: { id: Provider; label: string; glyph: string; color: string }[] = [
 ];
 
 export default function SocialButtons() {
-  const [on, setOn] = useState<Record<Provider, boolean>>({ google: false, facebook: false, linkedin: false });
+  const [on, setOn] = useState<Record<Provider, boolean> | null>(null);
   useEffect(() => {
-    getProviders().then(setOn);
+    let alive = true;
+    getProviders().then((p) => alive && setOn(p));
+    return () => {
+      alive = false;
+    };
   }, []);
-  const anyOff = LIST.some((p) => !on[p.id]);
+  const ready = on ? LIST.filter((p) => on[p.id]) : [];
+  if (!ready.length) return null;
   return (
     <div className="stack" style={{ gap: 10 }}>
-      <div className="or"><span>or sign up with</span></div>
+      <div className="or"><span>or continue with</span></div>
       <div className="social-row">
-        {LIST.map((p) => (
-          <button key={p.id} type="button" className="btn btn-secondary social" disabled={!on[p.id]}
+        {ready.map((p) => (
+          <button key={p.id} type="button" className="btn btn-secondary social"
             aria-label={`Continue with ${p.label}`} title={`Continue with ${p.label}`} onClick={() => startSocialLogin(p.id)}>
             <span className="social-glyph" style={{ background: p.color }} aria-hidden="true">{p.glyph}</span>
             <span className="social-name">{p.label}</span>
           </button>
         ))}
       </div>
-      {anyOff && (
-        <p className="hint" style={{ textAlign: "center" }}>
-          {SOCIAL_AVAILABLE ? "Greyed out options are not set up yet." : "Switches on when the app is connected to the server."}
-        </p>
-      )}
     </div>
   );
 }

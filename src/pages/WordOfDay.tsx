@@ -17,7 +17,7 @@ export default function WordOfDay() {
   return (
     <>
       <Link to="/home" className="btn btn-ghost btn-sm" style={{ alignSelf: "flex-start" }}><Icon name="left" /> Back</Link>
-      <div className="row"><h1 className="display grow">Word of the day</h1><SampleTag /></div>
+      <div className="row"><h1 className="display grow">Word of the day</h1><SampleTag sample={word.sample} /></div>
 
       <div className="card hero-card stack" style={{ alignItems: "center", textAlign: "center", gap: 14 }}>
         <p className="display">{word.ibani}</p>

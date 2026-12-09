@@ -1,0 +1,76 @@
+{
+  "source_id": "SRC-011",
+  "verified_by": "SPK-001",
+  "units": [
+    {
+      "level_id": "l1",
+      "unit_id": "l1u1",
+      "title": "Everyday words and phrases",
+      "dictionary_ids": [
+        "iby-01409",
+        "iby-01410",
+        "iby-00745",
+        "iby-00301",
+        "iby-02582",
+        "iby-01579",
+        "iby-00333",
+        "iby-00001",
+        "iby-01408"
+      ]
+    },
+    {
+      "level_id": "l1",
+      "unit_id": "l1u2",
+      "title": "Family",
+      "dictionary_ids": [
+        "iby-00650",
+        "iby-02072",
+        "iby-01789",
+        "iby-01794",
+        "iby-02237",
+        "iby-02249",
+        "iby-02803",
+        "iby-01544",
+        "iby-01953"
+      ]
+    },
+    {
+      "level_id": "l1",
+      "unit_id": "l1u3",
+      "title": "Numbers",
+      "dictionary_ids": [
+        "iby-01979",
+        "iby-01885",
+        "iby-02721",
+        "iby-01349",
+        "iby-02620",
+        "iby-02633",
+        "iby-02623",
+        "iby-01355",
+        "iby-00894"
+      ]
+    },
+    {
+      "level_id": "l2",
+      "unit_id": "l2u1",
+      "title": "Market and river words",
+      "dictionary_ids": [
+        "iby-02013",
+        "iby-01864",
+        "iby-00195",
+        "iby-00999",
+        "iby-02748",
+        "iby-00852",
+        "iby-02180",
+        "iby-00786",
+        "iby-01122"
+      ]
+    }
+  ],
+  "english_overrides": {
+    "iby-00301": "please",
+    "iby-00333": "greet",
+    "iby-01408": "you; your",
+    "iby-02582": "greet; salute"
+  }
+}

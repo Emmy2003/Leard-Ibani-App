@@ -1,78 +1,150 @@
-"""Learn Ibani API. Thin web layer: every rule lives in service.py (tested without a web server).
-Run:  uvicorn app.main:app --reload --port 8000
-"""
+import secrets
+from urllib.parse import quote
+
 from fastapi import Depends, FastAPI, Header, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse, RedirectResponse
 from pydantic import BaseModel, ConfigDict, Field
 
-import secrets
-
-from . import config, db, oauth
+from . import config, db, learn, learn_routes, oauth
 from .mailer import Mailer
 from .service import ApiError, Service
 
-settings = config.load()
-service = Service(db.connect(settings.database_url), settings, Mailer(settings))
 
-app = FastAPI(title="Learn Ibani API", docs_url=None if settings.env == "production" else "/docs", redoc_url=None, openapi_url=None if settings.env == "production" else "/openapi.json")
+settings = config.load()
+service = Service(
+    db.connect(settings.database_url),
+    settings,
+    Mailer(settings),
+)
+learn_routes.setup(service, settings)
+
+
+app = FastAPI(
+    title="Learn Ibani API",
+    docs_url=None if settings.env == "production" else "/docs",
+    redoc_url=None,
+    openapi_url=None if settings.env == "production" else "/openapi.json",
+)
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=list(settings.allowed_origins),
-    allow_methods=["GET", "POST", "PATCH"],
-    allow_headers=["Authorization", "Content-Type"],
+    allow_methods=["GET", "POST", "PATCH", "PUT", "DELETE"],
+    allow_headers=["Authorization", "Content-Type", "If-None-Match"],
+    expose_headers=["ETag", "Retry-After"],
+    max_age=600,
 )
+app.add_middleware(GZipMiddleware, minimum_size=1024)
 
 
 @app.middleware("http")
 async def security_headers(request: Request, call_next):
-    resp = await call_next(request)
-    resp.headers["X-Content-Type-Options"] = "nosniff"
-    resp.headers["Referrer-Policy"] = "no-referrer"
-    resp.headers["Cache-Control"] = "no-store"
-    resp.headers["Content-Security-Policy"] = "default-src 'none'; frame-ancestors 'none'"
-    return resp
+    response = await call_next(request)
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["Referrer-Policy"] = "no-referrer"
+    response.headers.setdefault("Cache-Control", "no-store")
+    response.headers["Content-Security-Policy"] = (
+        "default-src 'none'; frame-ancestors 'none'"
+    )
+    return response
 
 
 @app.middleware("http")
 async def limit_body(request: Request, call_next):
-    """Refuse oversized requests before reading them (a plain 16 KB cap; nothing here needs more)."""
-    declared = request.headers.get("content-length")
-    if declared and (not declared.isdigit() or int(declared) > settings.max_body):
-        return JSONResponse({"error": {"code": "too_large", "message": "That request is too large."}}, status_code=413)
-    if request.method in ("POST", "PATCH", "PUT") and not declared:
-        # Our app always sends a size. A body with no declared size (chunked) could be endless, so refuse it.
-        return JSONResponse({"error": {"code": "length_required", "message": "That request is not allowed."}}, status_code=411)
+    content_length = request.headers.get("content-length")
+    is_audio = (
+        request.url.path.startswith("/api/admin/words/")
+        and request.url.path.endswith("/audio")
+    )
+
+    max_size = settings.max_upload if is_audio else settings.max_body
+
+    if content_length and (
+        not content_length.isdigit() or int(content_length) > max_size
+    ):
+        return JSONResponse(
+            {
+                "error": {
+                    "code": "too_large",
+                    "message": "That request is too large.",
+                }
+            },
+            status_code=413,
+        )
+
+    if request.method in ("POST", "PATCH", "PUT") and not content_length:
+        return JSONResponse(
+            {
+                "error": {
+                    "code": "length_required",
+                    "message": "That request is not allowed.",
+                }
+            },
+            status_code=411,
+        )
+
     return await call_next(request)
 
 
 @app.exception_handler(RequestValidationError)
-async def bad_request(_: Request, e: RequestValidationError):
-    # FastAPI's default answer repeats what was sent (including passwords). Say only which fields were wrong.
-    fields = sorted({str(x["loc"][-1]) for x in e.errors() if x.get("loc")})
-    return JSONResponse({"error": {"code": "invalid_request", "message": "Some details are missing or not valid.", "fields": fields}}, status_code=422)
+async def bad_request(request: Request, error: RequestValidationError):
+    fields = sorted({
+        str(item["loc"][-1])
+        for item in error.errors()
+        if item.get("loc")
+    })
+
+    return JSONResponse(
+        {
+            "error": {
+                "code": "invalid_request",
+                "message": "Some details are missing or not valid.",
+                "fields": fields,
+            }
+        },
+        status_code=422,
+    )
 
 
 @app.exception_handler(ApiError)
-async def api_error(_: Request, e: ApiError):
-    body = {"error": {"code": e.code, "message": e.message, "retryAfter": e.retry_after, "attemptsLeft": e.attempts_left}}
-    headers = {"Retry-After": str(e.retry_after)} if e.retry_after else None
-    return JSONResponse(body, status_code=e.status, headers=headers)
+async def api_error(request: Request, error: ApiError):
+    body = {
+        "error": {
+            "code": error.code,
+            "message": error.message,
+            "retryAfter": error.retry_after,
+            "attemptsLeft": error.attempts_left,
+        }
+    }
+
+    headers = (
+        {"Retry-After": str(error.retry_after)}
+        if error.retry_after
+        else None
+    )
+
+    return JSONResponse(body, status_code=error.status, headers=headers)
 
 
 def client_ip(request: Request) -> str:
     if settings.trust_proxy:
-        # Each proxy ADDS the address it saw to the END of the list. The start of the list is whatever the visitor
-        # typed, so it can be faked. Count back from the end by the number of proxies we trust.
-        parts = [p.strip() for p in (request.headers.get("x-forwarded-for") or "").split(",") if p.strip()]
-        if len(parts) >= settings.proxy_hops:
-            return parts[-settings.proxy_hops][:64]
+        forwarded_ips = [
+            part.strip()
+            for part in (request.headers.get("x-forwarded-for") or "").split(",")
+            if part.strip()
+        ]
+
+        if len(forwarded_ips) >= settings.proxy_hops:
+            return forwarded_ips[-settings.proxy_hops][:64]
+
     return request.client.host if request.client else "unknown"
 
 
 class Strict(BaseModel):
-    model_config = ConfigDict(extra="forbid")  # unknown fields are rejected
+    model_config = ConfigDict(extra="forbid")
 
 
 class SignUp(Strict):
@@ -139,19 +211,25 @@ class DeleteAccount(Strict):
 
 def current_user(authorization: str | None = Header(default=None)):
     token = (authorization or "").removeprefix("Bearer ").strip()
-    row = service.user_from_token(token, verified_only=True) if token else None
-    if not row:
+    user = service.user_from_token(token, verified_only=True) if token else None
+
+    if not user:
         raise ApiError(401, "unauthorized", "Please log in again.")
-    return row
+
+    return user
 
 
 def current_user_any(authorization: str | None = Header(default=None)):
-    """Same, but also lets a person who has not verified their email yet see their own profile and log out."""
     token = (authorization or "").removeprefix("Bearer ").strip()
-    row = service.user_from_token(token) if token else None
-    if not row:
+    user = service.user_from_token(token) if token else None
+
+    if not user:
         raise ApiError(401, "unauthorized", "Please log in again.")
-    return row
+
+    return user
+
+
+app.include_router(learn_routes.router)
 
 
 @app.get("/health")
@@ -160,33 +238,52 @@ def health():
 
 
 @app.post("/api/auth/signup", status_code=201)
-def signup(b: SignUp, request: Request):
-    return service.signup(b.name, b.email, b.password, client_ip(request))
+def signup(body: SignUp, request: Request):
+    return service.signup(
+        body.name,
+        body.email,
+        body.password,
+        client_ip(request),
+    )
 
 
 @app.post("/api/auth/login")
-def login(b: Login, request: Request):
-    return service.login(b.email, b.password, client_ip(request))
+def login(body: Login, request: Request):
+    return service.login(
+        body.email,
+        body.password,
+        client_ip(request),
+    )
 
 
 @app.post("/api/auth/otp/send")
-def otp_send(b: OtpSend, request: Request):
-    return service.send_otp(b.email, b.purpose, b.method, client_ip(request))
+def otp_send(body: OtpSend, request: Request):
+    return service.send_otp(
+        body.email,
+        body.purpose,
+        body.method,
+        client_ip(request),
+    )
 
 
 @app.post("/api/auth/otp/verify")
-def otp_verify(b: OtpVerify):
-    return service.verify_otp(b.email, b.code)
+def otp_verify(body: OtpVerify):
+    return service.verify_otp(body.email, body.code)
 
 
 @app.post("/api/auth/password/forgot")
-def password_forgot(b: Forgot, request: Request):
-    return service.send_otp(b.email, "reset", "email", client_ip(request))
+def password_forgot(body: Forgot, request: Request):
+    return service.send_otp(
+        body.email,
+        "reset",
+        "email",
+        client_ip(request),
+    )
 
 
 @app.post("/api/auth/password/reset")
-def password_reset(b: Reset):
-    service.reset_password(b.email, b.code, b.password)
+def password_reset(body: Reset):
+    service.reset_password(body.email, body.code, body.password)
     return {"ok": True}
 
 
@@ -202,33 +299,45 @@ def me(user=Depends(current_user_any)):
 
 
 @app.patch("/api/me")
-def update_me(b: Profile, user=Depends(current_user_any)):
-    return service.update_profile(user, b.model_dump(exclude_unset=True, exclude_none=True))
+def update_me(body: Profile, user=Depends(current_user_any)):
+    profile_data = body.model_dump(
+        exclude_unset=True,
+        exclude_none=True,
+    )
+    return service.update_profile(user, profile_data)
 
 
 @app.post("/api/me/password")
-def change_password(b: ChangePassword, user=Depends(current_user)):
-    return service.change_password(user, b.current, b.password)
+def change_password(body: ChangePassword, user=Depends(current_user)):
+    return service.change_password(user, body.current, body.password)
 
 
 @app.get("/api/me/export")
 def export_me(user=Depends(current_user)):
-    return service.export_data(user)
+    data = service.export_data(user)
+    data["learning"] = learn.export_progress(
+        learn_routes.db,
+        int(user["id"]),
+    )
+    return data
 
 
 @app.post("/api/reports")
-def report_mistake(b: Report, user=Depends(current_user)):
-    service.add_report(user, b.page, b.message)
+def report_mistake(body: Report, user=Depends(current_user)):
+    service.add_report(user, body.page, body.message)
     return {"ok": True}
 
 
 @app.post("/api/me/delete")
-def delete_me(b: DeleteAccount, user=Depends(current_user)):
-    service.delete_account(user, b.password)
+def delete_me(body: DeleteAccount, user=Depends(current_user)):
+    user_id = int(user["id"])
+
+    service.delete_account(user, body.password)
+    learn.delete_user_data(learn_routes.db, user_id)
+
     return {"ok": True}
 
 
-# ---------- social sign in ----------
 class Exchange(Strict):
     code: str = Field(max_length=100)
 
@@ -241,43 +350,83 @@ def providers():
 @app.get("/api/auth/oauth/{provider}/start")
 def oauth_start(provider: str):
     if provider not in oauth.PROVIDERS or not oauth.enabled(settings)[provider]:
-        raise ApiError(404, "provider_off", "That sign in option is not available.")
+        raise ApiError(
+            404,
+            "provider_off",
+            "That sign in option is not available.",
+        )
+
     nonce = secrets.token_urlsafe(16)
     state = oauth.make_state(settings, provider, nonce, service.now())
-    resp = RedirectResponse(oauth.authorize_url(settings, provider, state))
-    resp.set_cookie("oauth_nonce", nonce, max_age=600, httponly=True, samesite="lax", secure=settings.env == "production", path="/api/auth/oauth")
-    return resp
+
+    response = RedirectResponse(
+        oauth.authorize_url(settings, provider, state)
+    )
+    response.set_cookie(
+        "oauth_nonce",
+        nonce,
+        max_age=600,
+        httponly=True,
+        samesite="lax",
+        secure=settings.env == "production",
+        path="/api/auth/oauth",
+    )
+
+    return response
 
 
 def _back(fragment: str) -> RedirectResponse:
-    resp = RedirectResponse(f"{settings.frontend_url}/auth/callback#{fragment}")
-    resp.delete_cookie("oauth_nonce", path="/api/auth/oauth")
-    return resp
+    response = RedirectResponse(
+        f"{settings.frontend_url}/auth/callback#{fragment}"
+    )
+    response.delete_cookie("oauth_nonce", path="/api/auth/oauth")
+    return response
 
 
 @app.get("/api/auth/oauth/{provider}/callback")
-def oauth_callback(provider: str, request: Request, code: str = "", state: str = "", error: str = ""):
-    from urllib.parse import quote
-
-    def fail(msg: str):
-        return _back("error=" + quote(msg))
+def oauth_callback(
+    provider: str,
+    request: Request,
+    code: str = "",
+    state: str = "",
+    error: str = "",
+):
+    def fail(message: str):
+        return _back("error=" + quote(message))
 
     if provider not in oauth.PROVIDERS or not oauth.enabled(settings)[provider]:
         return fail("That sign in option is not available.")
+
     if error or not code:
         return fail("Sign in was cancelled.")
-    if not oauth.read_state(settings, state, provider, request.cookies.get("oauth_nonce", "")):
-        return fail("Sign in expired or was not started on this device. Please try again.")
+
+    nonce = request.cookies.get("oauth_nonce", "")
+
+    if not oauth.read_state(settings, state, provider, nonce):
+        return fail(
+            "Sign in expired or was not started on this device. Please try again."
+        )
+
     try:
-        p = oauth.fetch_profile(settings, provider, code)
-        session = service.oauth_login(provider, p["uid"], p["email"], p["email_verified"], p["name"])
-    except ApiError as e:
-        return fail(e.message)
+        profile = oauth.fetch_profile(settings, provider, code)
+        session = service.oauth_login(
+            provider,
+            profile["uid"],
+            profile["email"],
+            profile["email_verified"],
+            profile["name"],
+        )
+    except ApiError as error:
+        return fail(error.message)
     except RuntimeError:
-        return fail("Could not reach " + provider.title() + ". Please try again.")
-    return _back("code=" + service.issue_login_code(int(session["user"]["id"])))
+        return fail(
+            "Could not reach " + provider.title() + ". Please try again."
+        )
+
+    login_code = service.issue_login_code(int(session["user"]["id"]))
+    return _back("code=" + login_code)
 
 
 @app.post("/api/auth/oauth/exchange")
-def oauth_exchange(b: Exchange):
-    return service.exchange_login_code(b.code)
+def oauth_exchange(body: Exchange):
+    return service.exchange_login_code(body.code)

@@ -95,7 +95,7 @@ export default function Verify() {
           )}
           {error && <p className="error" role="alert">{error}</p>}
           <button className="btn btn-primary btn-block" onClick={send}>Send code</button>
-          <button className="btn btn-ghost btn-block" onClick={() => { logOut(); nav("/", { replace: true }); }}>Use a different account</button>
+          <button className="btn btn-ghost btn-block" onClick={() => { logOut(); nav("/login", { replace: true }); }}>Use a different account</button>
         </>
       ) : (
         <>

@@ -1,4 +1,5 @@
-import content from "../data/content.json";
+import { getContent } from "./content";
+import { clearQueue, enqueue } from "./sync";
 import { AppState, Notice, PROGRESS_RESET, Video, addDays, currentStreak, dayKey, getState, newId, setState } from "./store";
 
 /* ---------- content types and getters ---------- */
@@ -8,27 +9,32 @@ export type Unit = { id: string; title: string; lessons: Lesson[] };
 export type Level = { id: string; order: number; title: string; units: Unit[]; comingSoon?: boolean };
 export type LessonStatus = "done" | "current" | "locked" | "members";
 
-const c = content as any;
-export const isSampleContent = () => Boolean(c.meta?.sample);
+/** Always read through here, so the screens see the server's content as soon as it arrives. */
+const c = () => getContent() as any;
+export const isSampleContent = () => Boolean(c().meta?.sample);
 export const getIntroCards = () =>
-  c.introCards as { id: string; scene: string; headline: string; text: string; cta?: string }[];
-export const getGoals = () => c.goals as { id: string; label: string }[];
-export const getLevelChoices = () => c.levelChoices as { id: string; label: string; hint: string }[];
-export const getTimeOptions = () => c.timeOptions as { minutes: number; label: string; hint: string }[];
-export const getBackgrounds = () => c.backgrounds as { src: string; scene: string; alt: string }[];
-export const getSpecialChars = () => c.specialChars as string[];
-export const getVideoCategories = () => c.videoCategories as string[];
-export const getLevels = () => c.levels as Level[];
+  c().introCards as { id: string; scene: string; headline: string; text: string; cta?: string }[];
+export const getGoals = () => c().goals as { id: string; label: string }[];
+export const getLevelChoices = () => c().levelChoices as { id: string; label: string; hint: string }[];
+export const getTimeOptions = () => c().timeOptions as { minutes: number; label: string; hint: string }[];
+export const getBackgrounds = () => (c().backgrounds || []) as { src: string; scene: string; alt: string }[];
+export const getSpecialChars = () => (c().specialChars || []) as string[];
+export const getVideoCategories = () => (c().videoCategories || []) as string[];
+export const getLevels = () => c().levels as Level[];
 
 /* ---------- lessons and words ---------- */
 export function isLevelLocked(level: Level): boolean {
   if (level.comingSoon) return true;
   return level.order > 1; // later levels open when the final test is passed (next stage)
 }
-const openLessons = () =>
-  getLevels()
-    .filter((l) => !isLevelLocked(l))
-    .flatMap((l) => l.units.flatMap((u) => u.lessons));
+// Worked out once per copy of the content, not once per lesson row on the home screen.
+let openCache: { levels: Level[]; lessons: Lesson[] } | null = null;
+const openLessons = (): Lesson[] => {
+  const levels = getLevels();
+  if (openCache?.levels !== levels)
+    openCache = { levels, lessons: levels.filter((l) => !isLevelLocked(l)).flatMap((l) => l.units.flatMap((u) => u.lessons)) };
+  return openCache.lessons;
+};
 
 /*
   GUEST MODE: browsing without an account. Guests can try the first unit of Level 1, the first story,
@@ -85,10 +91,13 @@ export function getNextLesson() {
 
 /** Every word from the levels the learner can open. */
 export const getUnlockedWords = (): Word[] => openLessons().flatMap((l) => l.words);
+/** True while any word the learner can reach is still a placeholder. */
+export const hasSampleWords = (): boolean => getUnlockedWords().some((w) => w.sample);
 
 /** Word of the day: the same word all day, a new one tomorrow. */
 export function getWordOfTheDay(): Word {
   const words = getUnlockedWords();
+  if (!words.length) return { id: "none", ibani: "", english: "", audio: "", sample: false };
   const day = Math.floor(new Date(dayKey() + "T00:00:00").getTime() / 86400000);
   return words[day % words.length];
 }
@@ -194,6 +203,7 @@ export function completeLesson(lessonId: string, correct: number, total: number)
     coins: s.coins + coins,
     bait: s.bait + bait,
   });
+  enqueue({ t: "lesson", lessonId, correct, total });
   const r = recordActivity(3);
   addNotice({
     kind: "lesson",
@@ -208,6 +218,7 @@ export function spendBait(n = 1): boolean {
   const s = getState();
   if (s.bait < n) return false;
   setState({ bait: s.bait - n });
+  enqueue({ t: "bait", amount: n });
   return true;
 }
 
@@ -217,6 +228,7 @@ export function finishGame(game: string, score: number) {
   const prev = s.gameBest[game] || 0;
   const newBest = score > prev;
   setState({ coins: s.coins + coins, gameBest: { ...s.gameBest, [game]: Math.max(prev, score) } });
+  enqueue({ t: "game", game, score: Math.min(Math.max(0, Math.round(score)), 5000) });
   recordActivity(2);
   return { coins, newBest };
 }
@@ -224,6 +236,8 @@ export function finishGame(game: string, score: number) {
 /* ---------- progress reset ---------- */
 export function resetProgress() {
   setState({ ...(PROGRESS_RESET as Partial<AppState>), notices: [] });
+  clearQueue();
+  enqueue({ t: "reset" });
 }
 
 /* ---------- videos (YouTube) ---------- */
@@ -252,7 +266,7 @@ function parseYoutube(input: string): string {
   return "";
 }
 
-export const getVideos = (): Video[] => [...getState().customVideos, ...(c.videos as Video[])];
+export const getVideos = (): Video[] => [...getState().customVideos, ...((c().videos || []) as Video[])];
 export const getVideo = (id: string) => getVideos().find((v) => v.id === id) || null;
 
 export function addVideo(input: { title: string; url: string; category: string }): Video {
@@ -278,8 +292,8 @@ export const removeVideo = (id: string) => setState((s) => ({ customVideos: s.cu
 
 
 /* ---------- stories ---------- */
-export type Story = { id: string; title: string; scene: string; summary: string; minutes: number; sample?: boolean; pages: { text: string }[]; quiz: { q: string; options: string[]; answer: number }[] };
-export const getStories = () => ((c as any).stories || []) as Story[];
+export type Story = { id: string; title: string; scene: string; summary: string; minutes: number; sample?: boolean; pages: { text: string }[]; quiz: { q: string; options: string[]; answer: number }[]; sources?: { title: string; url: string }[] };
+export const getStories = () => (c().stories || []) as Story[];
 export const getStory = (id: string) => getStories().find((x) => x.id === id);
 
 /** Finishing a story counts as activity for the streak. Pass mark is 50% of the quiz. */
@@ -294,6 +308,7 @@ export function completeStory(id: string, correct: number, total: number) {
     storiesDone: first ? [...s.storiesDone, id] : s.storiesDone,
     storyBest: { ...s.storyBest, [id]: Math.max(s.storyBest[id] || 0, Math.round(pct * 100)) },
   });
+  enqueue({ t: "story", storyId: id, correct, total });
   const { streak } = recordActivity(3);
   return { passed, pct, coins, streak, first };
 }

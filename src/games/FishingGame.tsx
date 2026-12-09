@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Word, finishGame, getUnlockedWords, spendBait, useAppState } from "../api";
+import { firstAnswer, uniqueByMeaning } from "../lib/grade";
 
 /*
   FISHING BOAT ADVENTURE
@@ -25,16 +26,28 @@ function FishingInner() {
   const [hud, setHud] = useState({ score: 0, combo: 0, target: "", time: 1, word: 0 });
   const [summary, setSummary] = useState({ score: 0, coins: 0, acc: 0, best: false, missed: [] as [string, string][] });
 
+  // The game loop runs 60 times a second, but the screen only needs to change when a number the player can see changes.
+  const shown = useRef("");
   const sync = useCallback(() => {
     const s = g.current;
-    setHud({ score: s.score, combo: s.combo, target: s.target?.english.split("/")[0].trim() || "", time: Math.max(0, s.timeLeft / ROUND), word: Math.max(0, s.targetLeft / WORD_TIME) });
+    const next = {
+      score: s.score,
+      combo: s.combo,
+      target: s.target ? firstAnswer(s.target.english) : "",
+      time: Math.round(Math.max(0, s.timeLeft / ROUND) * 200) / 200,
+      word: Math.round(Math.max(0, s.targetLeft / WORD_TIME) * 100) / 100,
+    };
+    const key = JSON.stringify(next);
+    if (key === shown.current) return;
+    shown.current = key;
+    setHud(next);
   }, []);
 
   useEffect(() => {
     const canvas = cv.current!;
     const ctx = canvas.getContext("2d")!;
     const s = g.current;
-    s.words = getUnlockedWords();
+    s.words = uniqueByMeaning(getUnlockedWords()); // two fish must never both be "the right one"
     const FONT = '700 14px Inter, system-ui, sans-serif';
     const rnd = (n: number) => { const x = Math.sin(n * 9301 + 49297) * 233280; return x - Math.floor(x); };
 
@@ -71,12 +84,13 @@ function FishingInner() {
       while (n < want && s.words.length) { spawn(pickOff()); n++; }
     };
     const nextTarget = () => {
-      const pool = s.words.filter((w) => w.id !== s.lastId);
+      const others = s.words.filter((w) => w.id !== s.lastId);
+      const pool = others.length ? others : s.words;
       s.target = pool[Math.floor(Math.random() * pool.length)];
       s.lastId = s.target.id; s.targetLeft = WORD_TIME;
       if (!s.fishes.some((f) => f.state === "swim" && f.w.id === s.target!.id)) spawn(s.target);
     };
-    const miss = (w: Word) => { s.missed[w.ibani] = w.english.split("/")[0].trim(); };
+    const miss = (w: Word) => { s.missed[w.ibani] = firstAnswer(w.english); };
     const floater = (x: number, y: number, text: string, color: string) => s.floaters.push({ x, y, text, color, life: 1 });
 
     function endRound() {
