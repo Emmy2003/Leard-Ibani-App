@@ -1,15 +1,18 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Word, finishGame, getUnlockedWords, spendBait, useAppState } from "../api";
-import { firstAnswer, uniqueByMeaning } from "../lib/grade";
+import { Grade, firstAnswer, gradeAnswer, isRight, uniqueByMeaning } from "../lib/grade";
+import { speak } from "../lib/audio";
+import Icon from "../components/Icon";
 
 /*
   FISHING BOAT ADVENTURE
-  The English meaning shows at the top. Tap the fish carrying the matching Ibani word.
-  60 seconds a round. Costs 1 bait. Right tap +10 (combo multiplier), wrong tap breaks the combo.
+  One fish glows and carries an Ibani word. TYPE what it means to reel it in (recall, not guessing).
+  90 seconds a round. Costs 1 bait. Right answer +10 (combo multiplier), a wrong answer lets the fish escape
+  and shows the meaning. "So close" (one letter off) gives another try. Missed words are listed at the end.
 */
-const ROUND = 60;
-const WORD_TIME = 9;
+const ROUND = 90;
+const WORD_TIME = 14;
 const COLORS = ["#f4a259", "#8fd694", "#7cc6e8", "#f2d36b", "#e58f8f", "#b9a3e3"];
 type Fish = { w: Word; len: number; h: number; dir: number; x: number; y: number; vx: number; wob: number; color: string; state: "swim" | "caught" | "flee"; t: number; x0: number; y0: number; alpha: number };
 type Floater = { x: number; y: number; text: string; color: string; life: number };
@@ -23,7 +26,11 @@ function FishingInner() {
     target: null as Word | null, lastId: "", missed: {} as Record<string, string>, clock: 0, flash: 0, flashColor: "",
   });
   const [phase, setPhase] = useState<"start" | "play" | "over">("start");
-  const [hud, setHud] = useState({ score: 0, combo: 0, target: "", time: 1, word: 0 });
+  const [hud, setHud] = useState({ score: 0, combo: 0, target: "", time: 1, word: 0, hint: false });
+  const [text, setText] = useState("");
+  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const input = useRef<HTMLInputElement>(null);
+  const engine = useRef<{ start: () => void; submit: (t: string) => Grade } | null>(null);
   const [summary, setSummary] = useState({ score: 0, coins: 0, acc: 0, best: false, missed: [] as [string, string][] });
 
   // The game loop runs 60 times a second, but the screen only needs to change when a number the player can see changes.
@@ -33,7 +40,8 @@ function FishingInner() {
     const next = {
       score: s.score,
       combo: s.combo,
-      target: s.target ? firstAnswer(s.target.english) : "",
+      target: s.target ? s.target.ibani : "",
+      hint: s.targetLeft < WORD_TIME - 6,
       time: Math.round(Math.max(0, s.timeLeft / ROUND) * 200) / 200,
       word: Math.round(Math.max(0, s.targetLeft / WORD_TIME) * 100) / 100,
     };
@@ -70,7 +78,7 @@ function FishingInner() {
       const lo = s.waterTop + 70, hi = s.H - 40;
       const boost = s.mode === "play" ? (1 - s.timeLeft / ROUND) * 30 : 0;
       s.fishes.push({ w, len, h: len * 0.4, dir, x: dir > 0 ? -len : s.W + len, y: lo + Math.random() * Math.max(10, hi - lo),
-        vx: dir * (38 + Math.random() * 42 + boost), wob: Math.random() * 6, color: COLORS[Math.floor(Math.random() * COLORS.length)], state: "swim", t: 0, x0: 0, y0: 0, alpha: 1 });
+        vx: dir * (26 + Math.random() * 30 + boost * 0.6), wob: Math.random() * 6, color: COLORS[Math.floor(Math.random() * COLORS.length)], state: "swim", t: 0, x0: 0, y0: 0, alpha: 1 });
     };
     const pickOff = () => {
       const on = new Set(s.fishes.filter((f) => f.state === "swim").map((f) => f.w.id));
@@ -100,36 +108,41 @@ function FishingInner() {
       setPhase("over");
     }
 
-    function onTap(px: number, py: number) {
-      if (s.mode !== "play" || !s.target) return;
-      for (let i = s.fishes.length - 1; i >= 0; i--) {
-        const f = s.fishes[i];
-        if (f.state !== "swim") continue;
-        const dx = (px - f.x) / (f.len / 2 + 8), dy = (py - f.y) / (f.h / 2 + 12);
-        if (dx * dx + dy * dy > 1) continue;
-        s.tries++;
-        if (f.w.id === s.target.id) {
-          s.combo++; s.caught++;
-          const pts = 10 * (1 + Math.min(4, Math.floor((s.combo - 1) / 3)));
-          s.score += pts; f.state = "caught"; f.t = 0; f.x0 = f.x; f.y0 = f.y;
-          floater(f.x, f.y - 10, "+" + pts, "#5fd38d"); s.flash = 0.25; s.flashColor = "rgba(95,211,141,.18)";
-          nextTarget();
-        } else {
-          s.combo = 0; miss(s.target); f.state = "flee"; f.vx = f.dir * 260;
-          floater(f.x, f.y - 10, "Not that one", "#ff6b5e"); s.flash = 0.25; s.flashColor = "rgba(255,107,94,.18)";
-        }
-        sync();
-        return;
+    function submit(raw: string): Grade {
+      const t = s.target;
+      if (s.mode !== "play" || !t) return "wrong";
+      const g = gradeAnswer(raw, t.english);
+      const fish = s.fishes.find((f) => f.state === "swim" && f.w.id === t.id);
+      s.tries++;
+      if (isRight(g)) {
+        s.combo++; s.caught++;
+        const pts = 10 * (1 + Math.min(4, Math.floor((s.combo - 1) / 3)));
+        s.score += pts;
+        if (fish) { fish.state = "caught"; fish.t = 0; fish.x0 = fish.x; fish.y0 = fish.y; floater(fish.x, fish.y - 10, "+" + pts, "#5fd38d"); }
+        s.flash = 0.25; s.flashColor = "rgba(95,211,141,.18)";
+        setMsg({ ok: true, text: g === "almost" ? `Caught! Check the spelling: ${firstAnswer(t.english)}` : `Caught! ${t.ibani} = ${firstAnswer(t.english)}` });
+        nextTarget();
+      } else if (g === "close") {
+        // one letter off: no penalty, try again on the same fish
+        setMsg({ ok: false, text: "So close! Check the spelling and try again." });
+      } else {
+        s.combo = 0; miss(t);
+        if (fish) { fish.state = "flee"; fish.vx = fish.dir * 260; floater(fish.x, fish.y - 10, "Got away", "#ff6b5e"); }
+        s.flash = 0.25; s.flashColor = "rgba(255,107,94,.18)";
+        setMsg({ ok: false, text: `It got away. ${t.ibani} means “${firstAnswer(t.english)}”.` });
+        nextTarget();
       }
+      sync();
+      return g;
     }
-    const down = (e: PointerEvent) => { const r = canvas.getBoundingClientRect(); onTap(e.clientX - r.left, e.clientY - r.top); };
-    canvas.addEventListener("pointerdown", down);
-
-    (canvas as any).__start = () => {
-      Object.assign(s, { score: 0, combo: 0, caught: 0, tries: 0, missed: {}, timeLeft: ROUND, floaters: [], fishes: [], lastId: "", mode: "play" });
-      topUp(); nextTarget(); sync(); setPhase("play");
+    engine.current = {
+      start: () => {
+        Object.assign(s, { score: 0, combo: 0, caught: 0, tries: 0, missed: {}, timeLeft: ROUND, floaters: [], fishes: [], lastId: "", mode: "play" });
+        shown.current = "";
+        topUp(); nextTarget(); sync(); setPhase("play");
+      },
+      submit,
     };
-
     function update(dt: number) {
       s.clock += dt;
       for (let i = s.fishes.length - 1; i >= 0; i--) {
@@ -148,7 +161,14 @@ function FishingInner() {
       if (s.flash > 0) s.flash -= dt;
       if (s.mode === "play" && s.target) {
         s.timeLeft -= dt; s.targetLeft -= dt;
-        if (s.targetLeft <= 0) { s.combo = 0; miss(s.target); floater(s.W / 2, s.waterTop + 60, "Too slow", "#ff6b5e"); nextTarget(); }
+        if (s.targetLeft <= 0) {
+          const t = s.target; s.combo = 0; miss(t);
+          const f = s.fishes.find((x) => x.state === "swim" && x.w.id === t.id);
+          if (f) { f.state = "flee"; f.vx = f.dir * 260; }
+          floater(s.W / 2, s.waterTop + 60, "Too slow", "#ff6b5e");
+          setMsg({ ok: false, text: `Too slow. ${t.ibani} means “${firstAnswer(t.english)}”.` });
+          nextTarget();
+        }
         if (s.timeLeft <= 0) { s.timeLeft = 0; endRound(); }
         sync();
       }
@@ -185,6 +205,10 @@ function FishingInner() {
         x = f.x0 + (bx - f.x0) * p; y = f.y0 + (by - 12 - f.y0) * p - Math.sin(p * Math.PI) * 70; sc = 1 - 0.55 * p;
       }
       ctx.save(); ctx.globalAlpha = Math.max(0, f.alpha); ctx.translate(x, y); ctx.scale(sc, sc);
+      if (f.state === "swim" && s.mode === "play" && s.target && f.w.id === s.target.id) {
+        ctx.strokeStyle = "rgba(255,226,120,.95)"; ctx.lineWidth = 3; ctx.shadowColor = "#ffe278"; ctx.shadowBlur = 18;
+        ctx.beginPath(); ctx.ellipse(0, 0, f.len * 0.5 + 6, f.h / 2 + 8, 0, 0, Math.PI * 2); ctx.stroke(); ctx.shadowBlur = 0;
+      }
       ctx.save(); ctx.scale(f.dir, 1);
       const rx = f.len * 0.4, ry = f.h / 2, sway = Math.sin(f.wob * 2) * 4;
       ctx.fillStyle = f.color; ctx.beginPath(); ctx.moveTo(-rx + 4, 0); ctx.lineTo(-rx - f.len * 0.18, -ry * 0.8 + sway); ctx.lineTo(-rx - f.len * 0.18, ry * 0.8 + sway); ctx.closePath(); ctx.fill();
@@ -218,12 +242,21 @@ function FishingInner() {
     let last = performance.now(), raf = 0;
     const frame = (now: number) => { const dt = Math.min(0.05, (now - last) / 1000); last = now; update(dt); draw(); raf = requestAnimationFrame(frame); };
     raf = requestAnimationFrame(frame);
-    return () => { cancelAnimationFrame(raf); ro.disconnect(); canvas.removeEventListener("pointerdown", down); s.mode = "idle"; };
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); s.mode = "idle"; };
   }, [sync]);
 
   function play() {
     if (!spendBait(1)) return;
-    (cv.current as any).__start();
+    setText(""); setMsg(null);
+    engine.current?.start();
+    window.setTimeout(() => input.current?.focus(), 50);
+  }
+  function answer(e: FormEvent) {
+    e.preventDefault();
+    if (!text.trim() || !engine.current) return;
+    const g = engine.current.submit(text);
+    if (g !== "close") setText(""); // keep the text on "so close" so it can be fixed
+    input.current?.focus();
   }
   const mult = 1 + Math.min(4, Math.floor(Math.max(0, hud.combo - 1) / 3));
 
@@ -231,24 +264,33 @@ function FishingInner() {
     <div className="stack">
       <div className="row" style={{ flexWrap: "wrap" }}>
         <Link to="/games" className="btn btn-ghost btn-sm">Back to games</Link>
-        <span className="pill grow" style={{ textAlign: "center" }}>Bait: {app.bait}</span>
+        <span className="grow" />
         <span className="pill">Best: {app.gameBest.fishing || 0}</span>
       </div>
       <div className="fish-stage">
         <div className="fish-hud">
-          <div><span className="label">Catch the fish that means</span><b className="fish-word">{phase === "play" ? hud.target : "…"}</b></div>
+          <div>
+            <span className="label">Type what the glowing fish says</span>
+            <b className="fish-word">
+              {phase === "play" ? hud.target : "…"}
+              {phase === "play" && hud.target && (
+                <button type="button" className="icon-btn" style={{ marginLeft: 8, verticalAlign: "middle" }} aria-label="Listen"
+                  onClick={() => speak(hud.target, g.current.target?.audio)}><Icon name="sound" size={18} /></button>
+              )}
+            </b>
+          </div>
           <div style={{ textAlign: "right" }}><b className="fish-word">{hud.score}</b><span className="label">{hud.combo >= 2 ? `Streak ${hud.combo} · x${mult}` : "Score"}</span></div>
         </div>
         <div className="bar" aria-hidden="true"><i style={{ transform: `scaleX(${phase === "play" ? hud.time : 0})` }} /></div>
         <div className="bar word" aria-hidden="true"><i style={{ transform: `scaleX(${phase === "play" ? hud.word : 0})` }} /></div>
-        <canvas ref={cv} className="fish-canvas" aria-label="Fishing game. Tap the fish with the matching Ibani word." />
+        <canvas ref={cv} className="fish-canvas" aria-label="Fishing game. The glowing fish carries an Ibani word. Type its English meaning below." />
         {phase !== "play" && (
           <div className="fish-overlay">
             <div className="card stack" style={{ maxWidth: 420, width: "100%" }}>
               {phase === "start" ? (
                 <>
                   <h2 className="h2">Ready to fish?</h2>
-                  <p className="muted">Tap the fish whose Ibani word matches the English meaning at the top. Wrong taps break your streak.</p>
+                  <p className="muted">One fish glows and carries an Ibani word. Type what it means to reel it in. A wrong answer lets it escape and breaks your streak. Words you miss are listed at the end so you can learn them.</p>
                 </>
               ) : (
                 <>
@@ -269,6 +311,17 @@ function FishingInner() {
           </div>
         )}
       </div>
+      {phase === "play" && (
+        <form className="card stack" onSubmit={answer} style={{ gap: 10 }}>
+          <div className="row">
+            <input ref={input} className="grow" aria-label="The meaning in English" value={text} onChange={(e) => setText(e.target.value)}
+              placeholder="Type the meaning in English" autoComplete="off" autoCapitalize="none" spellCheck={false} />
+            <button className="btn btn-primary" disabled={!text.trim()}>Catch</button>
+          </div>
+          {hud.hint && g.current.target && <p className="muted">Hint: starts with “{firstAnswer(g.current.target.english).charAt(0)}”, {firstAnswer(g.current.target.english).length} letters.</p>}
+          {msg && <p role="status" className={msg.ok ? "ok-text" : "error"}>{msg.text}</p>}
+        </form>
+      )}
     </div>
   );
 }

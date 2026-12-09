@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import Icon from "../components/Icon";
 import { Word, finishGame, getUnlockedWords, shuffle } from "../api";
@@ -23,6 +23,9 @@ export default function ListenGame() {
   const [result, setResult] = useState<{ score: number; coins: number } | null>(null);
   const N = qs.length;
   const q = qs[i];
+
+  // Say the word as soon as each question appears.
+  useEffect(() => { if (q) speak(q.w.ibani, q.w.audio); }, [i, round]);
 
   function choose(o: Word) {
     if (picked) return;
@@ -70,6 +73,11 @@ export default function ListenGame() {
           </button>
         ))}
       </div>
+      {picked && (
+        <p role="status" className={picked === q.w.id ? "ok-text" : "error"}>
+          <b>{q.w.ibani}</b> means “{firstAnswer(q.w.english)}”.
+        </p>
+      )}
       {picked && <button className="btn btn-primary btn-block" onClick={next}>{i + 1 >= N ? "Finish" : "Next"}</button>}
     </div>
   );

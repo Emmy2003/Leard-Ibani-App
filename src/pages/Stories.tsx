@@ -12,9 +12,6 @@ export default function Stories() {
     <>
       <div className="row"><h1 className="display grow">Stories</h1><SampleTag /></div>
       <p className="muted">Read the history of the Bonny and Opobo people in short stories. Answer a quick quiz at the end to earn coins and keep your streak.</p>
-      <div className="row">
-        <Link to="/library" className="btn btn-secondary btn-sm">Browse the Ibani library</Link>
-      </div>
       <div className="story-grid">
         {list.map((s, i) => {
           const done = storiesDone.includes(s.id);

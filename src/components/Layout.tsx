@@ -17,6 +17,7 @@ import { checkBadges, currentStreak, displayName, logOut, refreshReminders, useA
 const TABS: { to: string; label: string; icon: IconName }[] = [
   { to: "/home", label: "Learn", icon: "learn" },
   { to: "/stories", label: "Stories", icon: "stories" },
+  { to: "/library", label: "Library", icon: "search" },
   { to: "/videos", label: "Videos", icon: "videos" },
   { to: "/games", label: "Games", icon: "games" },
   { to: "/profile", label: "Profile", icon: "profile" },
@@ -63,7 +64,7 @@ export default function Layout() {
           <Icon name="settings" />
           Settings
         </NavLink>
-        <button className="side-link side-logout" onClick={out}>
+        <button className="side-link side-logout" data-tour="logout" onClick={out}>
           <Icon name="logout" />
           Log out
         </button>
@@ -80,16 +81,19 @@ export default function Layout() {
               <Link to="/settings" className="icon-btn only-mobile" aria-label="Settings">
                 <Icon name="settings" size={20} />
               </Link>
-              <button className="btn btn-secondary btn-sm" data-tour="logout" onClick={out}>
+              <button className="btn btn-secondary btn-sm only-mobile" data-tour="logout" onClick={out}>
                 <Icon name="logout" size={18} /> Log out
               </button>
             </div>
           </div>
           <div className="chips" aria-label="Your progress" data-tour="chips">
-            <span className="chip" title="Day streak">
-              <Icon name="flame" size={18} /> {streak}
-              <small>streak</small>
-            </span>
+            {/* The Home screen already has a full streak card, so the streak is not repeated there. */}
+            {pathname !== "/home" && (
+              <span className="chip" title="Day streak">
+                <Icon name="flame" size={18} /> {streak}
+                <small>streak</small>
+              </span>
+            )}
             <span className="chip" title="Coins">
               <Icon name="coin" size={18} /> {state.coins}
               <small>coins</small>

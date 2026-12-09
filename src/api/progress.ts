@@ -331,7 +331,7 @@ export function computeProgress(s: AppState) {
     { id: "story-1", title: "Story reader", text: "Finish a story", icon: "stories", earned: s.storiesDone.length >= 1 },
     { id: "story-all", title: "Keeper of history", text: "Finish every story", icon: "stories", earned: getStories().length > 0 && s.storiesDone.length >= getStories().length },
     { id: "angler", title: "Master angler", text: "Score 100 in Fishing Boat Adventure", icon: "bait", earned: best("fishing") >= 100 },
-    { id: "player", title: "Game on", text: "Finish a round of any game", icon: "games", earned: best("fishing") + best("match") + best("listen") > 0 },
+    { id: "player", title: "Game on", text: "Finish a round of any game", icon: "games", earned: best("fishing") + best("match") + best("listen") + best("spell") > 0 },
   ];
   return { xp, level, floor, next, pct: Math.min(1, (xp - floor) / (next - floor)), badges };
 }

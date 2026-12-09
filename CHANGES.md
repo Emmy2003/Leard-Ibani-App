@@ -26,3 +26,13 @@
 ## Speed
 - Pages load on demand (main bundle ~18 KB of app code; the 2,500-word library is its own file, fetched only on /library).
 - React in its own cacheable chunk; slideshow keeps 3 slides in the page instead of all; duplicate images removed from /public.
+
+# Second pass: repeats, Library, games
+- Removed repeats: Log out (was in the sidebar and the top bar on desktop), the streak (chip and Home card), the bait count
+  (chip, Games text and fishing pill), the "Sample content" tag twice on Home, "Up next" next to the Continue card,
+  and the Home subtitle that said what the streak card already says. "Browse the library" button is gone: Library is now a tab.
+- Library: Ibani word + English meaning on every row, Listen button, search in both languages, words starting with
+  your search first, "Show more" (it used to stop at 100), "From my lessons" filter, lesson words merged in so nothing appears twice.
+- Fishing: type the meaning of the glowing fish to catch it (90 s, hints, "so close" retry, missed words listed).
+- New game Spell It (hear it, write it in Ibani with tone-mark buttons). Match has a timer and speed bonus.
+  Listen & Pick plays each word automatically and shows the word and meaning after you answer.

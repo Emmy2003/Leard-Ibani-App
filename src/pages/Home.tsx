@@ -35,7 +35,6 @@ export default function Home() {
         <h1 className="display">
           {`${greeting()}, ${displayName(user)}`}
         </h1>
-        <p className="muted">Keep your streak going with one short lesson.</p>
       </div>
 
       <div className="home-grid">
@@ -104,7 +103,6 @@ export default function Home() {
                                 {lesson.words.length} words
                               </span>
                             </span>
-                            {status === "current" && <span className="pill">Up next</span>}
                             {needsAccount && <span className="pill">Free account</span>}
                           </Link>
                         );
@@ -140,7 +138,6 @@ export default function Home() {
           <div className="card stack" style={{ gap: 10 }}>
             <div className="row">
               <span className="label grow">Word of the day</span>
-              <SampleTag />
             </div>
             <p className="h2">{word.ibani}</p>
             <p className="muted">{word.english}</p>

@@ -55,6 +55,12 @@ def test_search_treats_percent_and_underscore_as_plain_text():
     assert learn.search_words(db, "good")  # normal search still works
 
 
+def test_every_game_the_app_has_is_accepted():
+    db = fresh()
+    for game in ("fishing", "match", "listen", "spell"):
+        assert learn.finish_game(db, 5, game, 50)["coins"] == 2
+
+
 def test_reset_progress_clears_everything():
     db = fresh()
     learn.ensure_seeded(db)

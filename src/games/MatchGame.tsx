@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Word, finishGame, getUnlockedWords, shuffle } from "../api";
 import { speak } from "../lib/audio";
@@ -23,9 +23,18 @@ export default function MatchGame() {
   const [misses, setMisses] = useState(0);
   const [result, setResult] = useState<{ score: number; coins: number } | null>(null);
   const total = cards.length / 2;
+  // A clock that runs until the last pair is matched; finishing fast earns a bonus.
+  const [secs, setSecs] = useState(0);
+  const started = useRef(false);
+  useEffect(() => {
+    if (result) return;
+    const t = window.setInterval(() => started.current && setSecs((n) => n + 1), 1000);
+    return () => window.clearInterval(t);
+  }, [result, round]);
 
   function pick(c: Card) {
     if (done.includes(c.id) || wrong.length) return;
+    started.current = true;
     if (c.side === "ib") speak(c.word.ibani, c.word.audio);
     if (!sel) return setSel(c);
     if (sel.key === c.key) return setSel(null);
@@ -34,7 +43,8 @@ export default function MatchGame() {
       const nd = [...done, c.id];
       setDone(nd); setSel(null);
       if (nd.length === total) {
-        const score = Math.max(20, total * 20 - misses * 5);
+        const bonus = Math.max(0, Math.min(40, 60 - secs)); // up to 40 for finishing within 20 seconds
+        const score = Math.max(20, total * 20 - misses * 5 + bonus);
         setResult({ score, coins: finishGame("match", score).coins });
       }
     } else {
@@ -42,11 +52,11 @@ export default function MatchGame() {
       window.setTimeout(() => setWrong([]), 600);
     }
   }
-  function again() { setRound((r) => r + 1); setDone([]); setSel(null); setMisses(0); setResult(null); }
+  function again() { setRound((r) => r + 1); setDone([]); setSel(null); setMisses(0); setResult(null); setSecs(0); started.current = false; }
 
   return (
     <div className="stack" style={{ maxWidth: 640 }}>
-      <div className="row"><Link to="/games" className="btn btn-ghost btn-sm">Back to games</Link><span className="pill">Misses: {misses}</span></div>
+      <div className="row"><Link to="/games" className="btn btn-ghost btn-sm">Back to games</Link><span className="grow" /><span className="pill">{secs}s</span><span className="pill">Misses: {misses}</span></div>
       <h1 className="h2">Word Match</h1>
       <p className="muted">Tap an Ibani word, then tap its meaning.</p>
       <div className="match-grid">
@@ -58,7 +68,7 @@ export default function MatchGame() {
       {result && (
         <div className="card stack" role="status">
           <h2 className="h3">All matched!</h2>
-          <p className="muted">Score {result.score}, +{result.coins} coins.</p>
+          <p className="muted">Score {result.score} (time {secs}s, {misses} {misses === 1 ? "miss" : "misses"}), +{result.coins} coins.</p>
           <div className="row"><button className="btn btn-primary" onClick={again}>Play again</button><Link to="/games" className="btn btn-secondary">More games</Link></div>
         </div>
       )}

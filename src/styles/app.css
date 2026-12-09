@@ -749,7 +749,7 @@ input[aria-label="Your answer"], #meaning { min-height: 52px; padding: 0 14px; b
 .fish-hud { display: flex; justify-content: space-between; gap: 12px; padding: 12px 16px; background: rgba(0,0,0,.35); }
 .fish-hud .label { display: block; color: #9fb7b5; }
 .fish-word { font-size: 22px; font-weight: 800; display: block; }
-.fish-canvas { display: block; width: 100%; height: min(62vh, 460px); min-height: 320px; touch-action: manipulation; }
+.fish-canvas { display: block; width: 100%; height: min(46vh, 400px); min-height: 260px; touch-action: manipulation; }
 .bar { height: 4px; background: rgba(255,255,255,.12); }
 .bar i { display: block; height: 100%; background: var(--accent); transform-origin: left; }
 .bar.word i { background: #5fd38d; }
