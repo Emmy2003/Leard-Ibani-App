@@ -48,6 +48,12 @@
       "title": "Bonny Landing",
       "publisher": "Wikipedia (CC BY-SA 4.0)",
       "url": "https://en.wikipedia.org/wiki/Bonny_Landing"
+    },
+    {
+      "id": "H13",
+      "title": "Category:Bonny (saved Wikimedia Commons revision)",
+      "publisher": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/w/index.php?title=Category:Bonny&oldid=327248006"
     }
   ],
   "timeline": [
@@ -173,6 +179,129 @@
       "topic": "kingdom"
     }
   ],
+  "archive": {
+    "title": "Bonny visual and map archive",
+    "intro": "The saved Wikimedia Commons category lists 24 media files. The groups below follow the file titles and organize the records; a filename alone does not verify when an image was made, who it depicts, or the event shown. Check each file page for its description, creator and reuse license.",
+    "geography": "The category identifies Bonny as a town and local government area in Rivers State. Its linked structured data records a population of 214,983 for 2006 and an area of 645.6 km²; the population figure is historical, not a current estimate.",
+    "groups": [
+      {
+        "title": "Historical maps and river charts",
+        "records": [
+          {
+            "title": "Admiralty Chart No. 622: Bonny and New Calabar Rivers (published 1914; new edition 1930)",
+            "url": "https://commons.wikimedia.org/wiki/File:Admiralty_Chart_No_622_Bonny_and_New_Calabar_Rivers,_Published_1914,_New_Edition_1930.jpg"
+          },
+          {
+            "title": "AFR V3 D405: Bonny and New Calabar",
+            "url": "https://commons.wikimedia.org/wiki/File:AFR_V3_D405_Bonny_and_New_Calabar.jpg"
+          },
+          {
+            "title": "Admiralty Chart No. 3287: Bonny River Entrance (published 1965)",
+            "url": "https://commons.wikimedia.org/wiki/File:Admiralty_Chart_No_3287_Bonny_River_Entrance,_Published_1965.jpg"
+          }
+        ]
+      },
+      {
+        "title": "Historical people and records",
+        "records": [
+          {
+            "title": "King Peppel, of Bonny-Town (Illustrated London News file dated 1850)",
+            "url": "https://commons.wikimedia.org/wiki/File:King_Peppel,_of_Bonny-Town_ILN-1850-0622-0005.jpg"
+          },
+          {
+            "title": "Late Chief Omoni Jack Brown",
+            "url": "https://commons.wikimedia.org/wiki/File:Late_Chief_Omoni_Jack_Brown.jpg"
+          },
+          {
+            "title": "Stanley: “Sanatorium at Bonny”",
+            "url": "https://commons.wikimedia.org/wiki/File:Stanley_Founding_of_Congo_Free_State_234_Sanatorium_at_Bonny.jpg"
+          }
+        ]
+      },
+      {
+        "title": "Town, river and canal views",
+        "records": [
+          {
+            "title": "Bonny (1)",
+            "url": "https://commons.wikimedia.org/wiki/File:Bonny_(1).jpg"
+          },
+          {
+            "title": "Bonny (2)",
+            "url": "https://commons.wikimedia.org/wiki/File:Bonny_(2).jpg"
+          },
+          {
+            "title": "Bonny — Panoramio",
+            "url": "https://commons.wikimedia.org/wiki/File:Bonny_-_panoramio.jpg"
+          },
+          {
+            "title": "Bonny City — Panoramio",
+            "url": "https://commons.wikimedia.org/wiki/File:Bonny_City_-_panoramio.jpg"
+          },
+          {
+            "title": "Bonny Nigeria Wikivoyage banner",
+            "url": "https://commons.wikimedia.org/wiki/File:Bonny_Nigeria_Wikivoyage_Banner.jpg"
+          },
+          {
+            "title": "Bonny River Entrance — Panoramio",
+            "url": "https://commons.wikimedia.org/wiki/File:Bonny_River_Entrance_-_panoramio.jpg"
+          },
+          {
+            "title": "Canals in Bonny Rivers — Panoramio",
+            "url": "https://commons.wikimedia.org/wiki/File:Canals_In_Bonny_Rivers_-_panoramio.jpg"
+          },
+          {
+            "title": "City of Bonny River — Panoramio",
+            "url": "https://commons.wikimedia.org/wiki/File:City_Of_Bonny_River_-_panoramio.jpg"
+          },
+          {
+            "title": "In Bonny River — Panoramio",
+            "url": "https://commons.wikimedia.org/wiki/File:In_Bonny_River_-_panoramio.jpg"
+          },
+          {
+            "title": "Night Bonny — Panoramio",
+            "url": "https://commons.wikimedia.org/wiki/File:Night_Bonny_-_panoramio.jpg"
+          },
+          {
+            "title": "View in Bonny — Panoramio",
+            "url": "https://commons.wikimedia.org/wiki/File:View_In_Bonny_-_panoramio.jpg"
+          }
+        ]
+      },
+      {
+        "title": "Community, culture and civic life",
+        "records": [
+          {
+            "title": "Bonny United club with their banner",
+            "url": "https://commons.wikimedia.org/wiki/File:Bonny_United_club_with_their_Banner.jpg"
+          },
+          {
+            "title": "Lily Club",
+            "url": "https://commons.wikimedia.org/wiki/File:Lily_Club_.jpg"
+          },
+          {
+            "title": "Parade member (close-up)",
+            "url": "https://commons.wikimedia.org/wiki/File:Parade_member_upclose.jpg"
+          },
+          {
+            "title": "Bonny Nwaotam (rooftop)",
+            "url": "https://commons.wikimedia.org/wiki/File:Bonny_Nwaotam_(rooftop).jpg"
+          },
+          {
+            "title": "Bonny LGA Secretariat",
+            "url": "https://commons.wikimedia.org/wiki/File:Bonny_LGA_secretariat.jpg"
+          },
+          {
+            "title": "Bonny LGA Secretariat (panoramic view)",
+            "url": "https://commons.wikimedia.org/wiki/File:Bonny_LGA_secretariat_panoramic_view.jpg"
+          },
+          {
+            "title": "Ice block making machine",
+            "url": "https://commons.wikimedia.org/wiki/File:Ice_Block_making_Machine.jpg"
+          }
+        ]
+      }
+    ]
+  },
   "topics": [
     {
       "id": "all",

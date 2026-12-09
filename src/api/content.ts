@@ -14,7 +14,18 @@ import { touch } from "./store";
 export type Content = Record<string, any>;
 
 const CACHE_KEY = "learn-ibani:content:v1";
-const valid = (c: any): c is Content => !!c && Array.isArray(c.levels) && c.levels.length > 0;
+const valid = (c: any): c is Content => {
+  if (!c || !Array.isArray(c.levels) || c.levels.length === 0) return false;
+  return !c.levels.some((level: any) =>
+    level.units?.some((unit: any) =>
+      unit.lessons?.some((lesson: any) =>
+        lesson.words?.some((word: any) =>
+          /^Ibani word \d+$/i.test(word.ibani) || /^Meaning \d+$/i.test(word.english)
+        )
+      )
+    )
+  );
+};
 
 function restore(): Content | null {
   if (!remote) return null;

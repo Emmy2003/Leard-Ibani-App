@@ -271,9 +271,9 @@ class OtpTests(ServiceTestCase):
                 err(self.svc.verify_otp, "emma@x.com", old).code, "invalid_code")
         self.assertTrue(self.svc.verify_otp("emma@x.com", new)["token"])
 
-    def test_sms_is_not_faked(self):
+    def test_sms_is_rejected(self):
         self.assertEqual(err(self.svc.send_otp, "emma@x.com",
-                         "verify", "sms", "1.1.1.1").status, 501)
+                         "verify", "sms", "1.1.1.1").status, 422)
 
 
 class ResetPasswordTests(ServiceTestCase):

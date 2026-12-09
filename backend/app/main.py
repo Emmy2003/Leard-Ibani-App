@@ -1,4 +1,5 @@
 import secrets
+from typing import Literal
 from urllib.parse import quote
 
 from fastapi import Depends, FastAPI, Header, Request
@@ -161,7 +162,7 @@ class Login(Strict):
 class OtpSend(Strict):
     email: str = Field(max_length=254)
     purpose: str = "verify"
-    method: str = "email"
+    method: Literal["email"] = "email"
 
 
 class OtpVerify(Strict):

@@ -352,17 +352,24 @@ def get_content_json(db, full: bool) -> tuple[bytes, str]:
 
 
 def ensure_seeded(db, path: Path | None = None):
-    """Fill an empty database from the bundled lesson file so a fresh
-    deployment is never blank."""
-    if db.execute("SELECT 1 FROM levels LIMIT 1").fetchone():
-        return False
-
+    """Seed empty databases and replace legacy synthetic placeholder words."""
     path = path or Path(__file__).with_name("seed_content.json")
 
     if not path.exists():
         return False
 
-    seed_content(db, json.loads(path.read_text(encoding="utf-8")))
+    has_levels = db.execute("SELECT 1 FROM levels LIMIT 1").fetchone() is not None
+    has_placeholders = db.execute(
+        "SELECT 1 FROM words WHERE ibani LIKE 'Ibani word %' OR english LIKE 'Meaning %' LIMIT 1"
+    ).fetchone() is not None
+    if has_levels and not has_placeholders:
+        return False
+
+    seed_content(
+        db,
+        json.loads(path.read_text(encoding="utf-8")),
+        replace=has_placeholders,
+    )
     return True
 
 

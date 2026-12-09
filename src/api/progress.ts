@@ -13,7 +13,7 @@ export type LessonStatus = "done" | "current" | "locked" | "members";
 const c = () => getContent() as any;
 export const isSampleContent = () => Boolean(c().meta?.sample);
 export const getIntroCards = () =>
-  c().introCards as { id: string; scene: string; image?: string; headline: string; text: string; cta?: string }[];
+  c().introCards as { id: string; scene: string; image?: string; kicker?: string; headline: string; text: string; cta?: string }[];
 export const getGoals = () => c().goals as { id: string; label: string }[];
 export const getLevelChoices = () => c().levelChoices as { id: string; label: string; hint: string }[];
 export const getTimeOptions = () => c().timeOptions as { minutes: number; label: string; hint: string }[];
@@ -94,12 +94,28 @@ export const getUnlockedWords = (): Word[] => openLessons().flatMap((l) => l.wor
 /** True while any word the learner can reach is still a placeholder. */
 export const hasSampleWords = (): boolean => getUnlockedWords().some((w) => w.sample);
 
-/** Word of the day: the same word all day, a new one tomorrow. */
+/** Random word of the day. The same word stays selected for the whole day; seen words are not repeated until the full library cycle has been used. */
 export function getWordOfTheDay(): Word {
   const words = getUnlockedWords();
   if (!words.length) return { id: "none", ibani: "", english: "", audio: "", sample: false };
-  const day = Math.floor(new Date(dayKey() + "T00:00:00").getTime() / 86400000);
-  return words[day % words.length];
+  const today = dayKey();
+  const state = getState();
+  if (state.wordOfDayDate === today) {
+    const selected = words.find((word) => word.id === state.wordOfDayId);
+    if (selected) return selected;
+  }
+
+  let seen = state.wordOfDaySeen || [];
+  let available = words.filter((word) => !seen.includes(word.id));
+  if (!available.length) {
+    seen = [];
+    available = words;
+  }
+  const randomIndex = crypto.getRandomValues(new Uint32Array(1))[0] % available.length;
+  const selected = available[randomIndex];
+  seen = [...seen, selected.id];
+  setState({ wordOfDayDate: today, wordOfDayId: selected.id, wordOfDaySeen: seen });
+  return selected;
 }
 
 /** Other words from the same unit, shown beside the word of the day. */
@@ -289,7 +305,7 @@ function parseYoutube(input: string): string {
   return "";
 }
 
-export const getVideos = (): Video[] => [...getState().customVideos, ...((c().videos || []) as Video[])];
+export const getVideos = (): Video[] => ((c().videos || []) as Video[]);
 export const getVideo = (id: string) => getVideos().find((v) => v.id === id) || null;
 
 export function addVideo(input: { title: string; url: string; category: string }): Video {

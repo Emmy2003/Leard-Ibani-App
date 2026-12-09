@@ -458,8 +458,8 @@ class Service:
                 raise ApiError(422, "invalid_purpose", "Unknown request.")
             if method != "email":
                 raise ApiError(
-                    501, "channel_unavailable",
-                    "SMS and WhatsApp codes are coming soon. Please choose email.",
+                    422, "invalid_channel",
+                    "Email is the only available code delivery method.",
                 )
             self._limit(
                 f"otpip:{ip}", 20, 3600,

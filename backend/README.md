@@ -11,7 +11,7 @@ cp .env.example .env        # then edit it (set SECRET_KEY)
 set -a; source .env; set +a
 uvicorn app.main:app --reload --port 8000
 ```
-Then in the app folder create `.env.local` with `VITE_API_URL=http://localhost:8000` and run `npm run dev`.
+Then in the app folder create `.env.local` with `VITE_API_URL=http://localhost:8000` and run `npm run dev`. The dev command starts both Vite and the API (using `backend/.env`) when the API is not already running.
 Without `SMTP_HOST` the code is printed in the server console (development only, never sent to the browser).
 
 ## PostgreSQL

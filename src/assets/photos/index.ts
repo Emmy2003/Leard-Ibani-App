@@ -19,6 +19,8 @@ import p_img_20261127_wa0033 from "./img-20261127-wa0033.jpg";
 import p_img_20261127_wa0034 from "./img-20261127-wa0034.jpg";
 import p_painted_masks from "../backgrounds/painted-masks.jpg";
 import p_historic_group from "../backgrounds/historic-group.jpg";
+import p_historic_gathering from "../backgrounds/historic-gathering.jpg";
+import p_canoe_race from "../backgrounds/canoe-race.jpg";
 
 export type Photo = { src: string; title: string; caption: string };
 export const PHOTOS: Photo[] = [
@@ -58,8 +60,8 @@ export const STORY_SCENE_PHOTOS: Record<string, Photo> = {
 };
 
 export const ONBOARDING_PHOTOS: Record<string, Photo> = {
-  coast: STORY_PHOTOS.coast,
-  regatta: { src: p_bonny_regatta, title: "Bonny Kingdom Boat Regatta", caption: "A decorated boat competition on the water." },
+  community: { src: p_historic_gathering, title: "Bonny community gathering", caption: "A historic gathering in the Bonny community." },
+  regatta: { src: p_canoe_race, title: "Bonny Kingdom Boat Regatta", caption: "A decorated boat competition on the water." },
   royal: STORY_PHOTOS.royal,
   traditions: { src: p_painted_masks, title: "Bonny cultural artifacts", caption: "Painted cultural carvings from the Bonny collection." },
   learning: { src: p_historic_group, title: "Bonny community gathering", caption: "A historic photograph of people from the Bonny community." },

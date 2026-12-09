@@ -11,6 +11,6 @@ export const BRAND = {
     { id: "facebook", label: "Facebook", url: "https://www.facebook.com/" },
     { id: "x", label: "X", url: "https://x.com/" },
     { id: "instagram", label: "Instagram", url: "https://www.instagram.com/" },
-    { id: "youtube", label: "YouTube", url: "https://www.youtube.com/" },
+    { id: "youtube", label: "YouTube", url: "https://youtu.be/--1kgiJkNNc" },
   ],
 } as const;

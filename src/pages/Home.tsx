@@ -2,7 +2,6 @@ import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import Icon from "../components/Icon";
 import Ring from "../components/Ring";
-import SampleTag from "../components/SampleTag";
 import StreakCard from "../components/StreakCard";
 import {
   displayName,
@@ -62,7 +61,6 @@ export default function Home() {
           <div className="stack home-b">
             <div className="row">
               <h2 className="h3 grow">Your learning path</h2>
-              <SampleTag />
             </div>
             {getLevels().map((level) => {
               const locked = isLevelLocked(level);

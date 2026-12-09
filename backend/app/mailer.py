@@ -1,4 +1,5 @@
 import logging
+import ssl
 import smtplib
 from email.message import EmailMessage
 
@@ -30,13 +31,23 @@ class Mailer:
         message["Subject"] = subject
         message.set_content(body)
 
-        with smtplib.SMTP(
-            self.s.smtp_host,
-            self.s.smtp_port,
-            timeout=15,
-        ) as smtp:
-            smtp.starttls()
+        if self.s.smtp_port == 465:
+            smtp_client = smtplib.SMTP_SSL(
+                self.s.smtp_host,
+                self.s.smtp_port,
+                timeout=15,
+                context=ssl.create_default_context(),
+            )
+        else:
+            smtp_client = smtplib.SMTP(
+                self.s.smtp_host,
+                self.s.smtp_port,
+                timeout=15,
+            )
 
+        with smtp_client as smtp:
+            if self.s.smtp_port != 465:
+                smtp.starttls()
             if self.s.smtp_user:
                 smtp.login(self.s.smtp_user, self.s.smtp_password)
 

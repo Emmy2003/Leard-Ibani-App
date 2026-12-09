@@ -2,6 +2,7 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { ReactNode, Suspense, lazy, useEffect } from "react";
 import { bootstrap, useAppState, validateSession } from "./api";
 import Layout from "./components/Layout";
+import LogoLoader from "./components/LogoLoader";
 import Splash from "./pages/Splash";
 import Auth from "./pages/Auth";
 
@@ -46,9 +47,7 @@ function RequireUser({ children, ready = true }: { children: ReactNode; ready?: 
 const Gate = ({ children }: { children: ReactNode }) => <RequireUser>{children}</RequireUser>;
 
 const Loading = () => (
-  <div role="status" aria-live="polite" style={{ padding: 32, textAlign: "center" }} className="muted">
-    Loading…
-  </div>
+  <LogoLoader />
 );
 
 export default function App() {

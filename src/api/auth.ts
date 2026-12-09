@@ -5,7 +5,7 @@ import { onSessionEnd, onSessionStart } from "./sync";
   Demo only. It follows the same rules the real backend must enforce:
   - password rules, email and name validation
   - 4 wrong passwords lock the account (1 hour, then 2 hours on repeat)
-  - one-time code (OTP) by email, text message or WhatsApp
+  - one-time code (OTP) by email
   The real checks MUST run on the server too. Never trust the browser for security.
 */
 import { OtpMethod, PROGRESS_RESET, Pending, User, getState, newId, setState } from "./store";
@@ -336,12 +336,8 @@ export const OTP_MAX_ATTEMPTS = 5;
 const randomCode = () => String(crypto.getRandomValues(new Uint32Array(1))[0] % 1_000_000).padStart(6, "0");
 
 export function maskTarget(method: OtpMethod, target: string): string {
-  if (method === "email") {
-    const [name, domain] = target.split("@");
-    return `${name.slice(0, 2)}${"*".repeat(Math.max(2, name.length - 2))}@${domain}`;
-  }
-  const d = target.replace(/[\s()-]/g, "");
-  return `${d.slice(0, 4)}${"*".repeat(Math.max(3, d.length - 7))}${d.slice(-3)}`;
+  const [name, domain] = target.split("@");
+  return `${name.slice(0, 2)}${"*".repeat(Math.max(2, name.length - 2))}@${domain}`;
 }
 
 const OTP_SENDS_KEY = "learn-ibani:otp-sends:v1";
@@ -367,14 +363,14 @@ function makePending(method: OtpMethod, target: string): Pending {
   return { method, target, code: randomCode(), expiresAt: now + OTP_TTL_MS, sentAt: now, attempts: 0 };
 }
 
-/** Demo: the code is stored and shown on screen. The real backend sends it by email, SMS or WhatsApp. */
+/** Demo: the code is stored and shown on screen. The real backend sends it by email. */
 async function remoteSend(method: OtpMethod, target: string): Promise<Pending> {
   const u = getState().user;
   if (!u) throw new AuthError("none", "Please log in again.");
   try {
     const r = await call<{ expiresIn: number }>("/api/auth/otp/send", { body: { email: u.email, purpose: "verify", method } });
     const now = Date.now();
-    const pending: Pending = { method, target: method === "email" ? u.email : target, code: "", expiresAt: now + r.expiresIn * 1000, sentAt: now, attempts: 0 };
+    const pending: Pending = { method, target: u.email, code: "", expiresAt: now + r.expiresIn * 1000, sentAt: now, attempts: 0 };
     setState({ pending });
     return pending;
   } catch (e) {
@@ -383,9 +379,9 @@ async function remoteSend(method: OtpMethod, target: string): Promise<Pending> {
 }
 
 export async function sendOtp(method: OtpMethod, target: string): Promise<Pending> {
-  const err = method === "email" ? validateEmail(target) : validatePhone(target);
+  const err = validateEmail(target);
   if (err) throw new AuthError("invalid", err);
-  const clean = method === "email" ? target.trim().toLowerCase() : target.replace(/[\s()-]/g, "");
+  const clean = target.trim().toLowerCase();
   if (remote) return remoteSend(method, clean);
   const pending = makePending(method, clean);
   setState({ pending });
@@ -433,7 +429,7 @@ export async function verifyOtp(code: string): Promise<User> {
     throw new AuthError("wrong", left > 0 ? `That code is not right. ${left} ${left === 1 ? "try" : "tries"} left.` : "Too many wrong codes. Ask for a new one.");
   }
 
-  const user: User = { ...s.user, verified: true, phone: p.method === "email" ? s.user.phone : p.target };
+  const user: User = { ...s.user, verified: true };
   const accounts = readAccounts();
   if (accounts[user.email]) {
     accounts[user.email].verified = true;

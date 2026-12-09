@@ -32,6 +32,24 @@ export default function History() {
           </li>
         ))}
       </ol>
+      <section className="card stack history-archive">
+        <b className="h3">{data.archive.title}</b>
+        <p>{data.archive.intro}</p>
+        <p className="muted small">{data.archive.geography}</p>
+        {data.archive.groups.map((group) => (
+          <div className="stack history-archive-group" key={group.title}>
+            <b>{group.title}</b>
+            <ul className="history-archive-records">
+              {group.records.map((record) => (
+                <li key={record.url}>
+                  <a href={record.url} target="_blank" rel="noreferrer">{record.title}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+        <span className="muted small">Archive source: <a href={src.H13.url} target="_blank" rel="noreferrer">{src.H13.title}</a>.</span>
+      </section>
       <p className="muted small">{data.todo}</p>
       <section className="card stack">
         <b className="h3">Sources</b>

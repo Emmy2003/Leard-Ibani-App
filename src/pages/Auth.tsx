@@ -82,12 +82,9 @@ export default function Auth({ mode }: { mode: "signup" | "login" }) {
   }
 
   return (
-    <AuthShell>
-      <Link to="/" aria-label="Back to start" className="auth-back">
-        <Icon name="left" />
-      </Link>
+    <AuthShell compact={signup}>
       <div style={{ display: "flex", justifyContent: "center" }}>
-        <Logo size={44} stacked tone="onDark" />
+        <Logo size={signup ? 32 : 44} stacked tone="onDark" link={false} />
       </div>
       <h1 className="h2" style={{ textAlign: "center" }}>{signup ? "Create your account" : "Welcome back"}</h1>
 
@@ -103,7 +100,7 @@ export default function Auth({ mode }: { mode: "signup" | "login" }) {
           autoComplete={signup ? "new-password" : "current-password"} />
         {!signup && (
           <p style={{ textAlign: "right", marginTop: -6 }}>
-            <Link to="/forgot" className="link">Forgot password?</Link>
+            <Link to="/forgot" className="link auth-forgot-link">Forgot password?</Link>
           </p>
         )}
         {signup && (

@@ -39,13 +39,13 @@ export default function Layout() {
 
   function out() {
     logOut();
-    nav("/", { replace: true });
+    nav("/login", { replace: true });
   }
 
   return (
     <div className="shell">
       <aside className="sidebar" aria-label="Main">
-        <Logo size={40} />
+        <Logo size={40} to="/home" />
         {TABS.map((t) => (
           <NavLink key={t.to} to={t.to} data-tour={"nav-" + t.to.slice(1).replace("home", "learn")} className={({ isActive }) => "side-link" + (isActive ? " active" : "")}>
             <Icon name={t.icon} />
@@ -74,7 +74,7 @@ export default function Layout() {
         <div className="page">
           <div className="topbar">
             <div className="only-mobile">
-              <Logo size={38} wordmark={false} />
+              <Logo size={38} wordmark={false} to="/home" />
             </div>
             <div className="topbar-actions">
               <span data-tour="bell" style={{ display: "inline-flex" }}><NotificationBell /></span>

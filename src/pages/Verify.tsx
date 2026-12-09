@@ -2,27 +2,18 @@ import { useEffect, useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import AuthShell from "../components/AuthShell";
 import OtpInput from "../components/OtpInput";
-import Icon, { IconName } from "../components/Icon";
-import TextField from "../components/TextField";
+import Icon from "../components/Icon";
 import {
-  AuthError, OTP_RESEND_MS, OtpMethod, cancelOtp, logOut, maskTarget, resendOtp, routeFor, sendOtp, useAppState, verifyOtp,
+  AuthError, OTP_RESEND_MS, cancelOtp, logOut, maskTarget, resendOtp, routeFor, sendOtp, useAppState, verifyOtp,
 } from "../api";
 
 /*
-  VERIFY: step 1 choose how to receive the code (email, SMS or WhatsApp),
-  step 2 enter the 6 digit code. In this demo the code is shown on screen.
+  VERIFY: send the code by email and enter the 6 digit code.
+  In this demo the code is shown on screen.
 */
-const METHODS: { id: OtpMethod; label: string; icon: IconName }[] = [
-  { id: "email", label: "Email", icon: "mail" },
-  { id: "sms", label: "Text message (SMS)", icon: "sms" },
-  { id: "whatsapp", label: "WhatsApp", icon: "chat" },
-];
-
 export default function Verify() {
   const nav = useNavigate();
   const { user, pending } = useAppState();
-  const [method, setMethod] = useState<OtpMethod>("email");
-  const [phone, setPhone] = useState(user?.phone || "");
   const [code, setCode] = useState("");
   const [error, setError] = useState("");
   const [info, setInfo] = useState("");
@@ -40,7 +31,7 @@ export default function Verify() {
   async function send() {
     setError("");
     try {
-      await sendOtp(method, method === "email" ? user!.email : phone);
+      await sendOtp("email", user!.email);
       setCode("");
     } catch (e) {
       setError(e instanceof AuthError ? e.message : "Could not send the code.");
@@ -75,24 +66,14 @@ export default function Verify() {
       {!pending ? (
         <>
           <h1 className="h2" style={{ textAlign: "center" }}>Verify your account</h1>
-          <p className="muted" style={{ textAlign: "center" }}>How would you like to receive your 6 digit code?</p>
-          <div className="stack" role="radiogroup" aria-label="Where to send the code">
-            {METHODS.map((m) => (
-              <button key={m.id} type="button" role="radio" aria-checked={method === m.id} className="option"
-                aria-pressed={method === m.id} onClick={() => { setMethod(m.id); setError(""); }}>
-                <span className="option-icon"><Icon name={m.icon} size={22} /></span>
-                <span className="grow">
-                  <b>{m.label}</b>
-                  <span className="muted">{m.id === "email" ? maskTarget("email", user.email) : "Sent to your phone number"}</span>
-                </span>
-              </button>
-            ))}
+          <p className="muted" style={{ textAlign: "center" }}>Receive your 6 digit code by email.</p>
+          <div className="option" aria-label="Email delivery">
+            <span className="option-icon"><Icon name="mail" size={22} /></span>
+            <span className="grow">
+              <b>Email</b>
+              <span className="muted">{maskTarget("email", user.email)}</span>
+            </span>
           </div>
-          {method !== "email" && (
-            <TextField id="phone" label="Phone number" type="tel" inputMode="tel" autoComplete="tel"
-              placeholder="+234 801 234 5678" value={phone} onChange={(e) => setPhone(e.target.value)}
-              hint="Include your country code." />
-          )}
           {error && <p className="error" role="alert">{error}</p>}
           <button className="btn btn-primary btn-block" onClick={send}>Send code</button>
           <button className="btn btn-ghost btn-block" onClick={() => { logOut(); nav("/login", { replace: true }); }}>Use a different account</button>
@@ -101,7 +82,7 @@ export default function Verify() {
         <>
           <h1 className="h2" style={{ textAlign: "center" }}>Enter your code</h1>
           <p className="muted" style={{ textAlign: "center" }}>
-            We sent a 6 digit code by {pending.method === "email" ? "email" : pending.method === "sms" ? "SMS" : "WhatsApp"} to <b>{maskTarget(pending.method, pending.target)}</b>.
+            We sent a 6 digit code by email to <b>{maskTarget(pending.method, pending.target)}</b>.
           </p>
           {pending.code && (
             <div className="notice demo">

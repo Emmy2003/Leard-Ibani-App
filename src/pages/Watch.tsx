@@ -1,6 +1,6 @@
 import { Link, useParams } from "react-router-dom";
 import Icon from "../components/Icon";
-import { getVideo, getVideos, removeVideo, safeYoutubeId } from "../api";
+import { getVideo, getVideos, safeYoutubeId } from "../api";
 import { VideoThumb } from "./Videos";
 
 /* WATCH: plays the YouTube video inside our own page (youtube-nocookie embed). */
@@ -25,7 +25,6 @@ export default function Watch() {
         <h1 className="h2">{v.title}</h1>
         <div className="row" style={{ flexWrap: "wrap" }}>
           <span className="yt-avatar" aria-hidden="true">LI</span><b className="grow">{v.channel}</b>
-          {v.custom && <button className="btn btn-secondary btn-sm" onClick={() => { removeVideo(v.id); history.back(); }}>Remove</button>}
         </div>
         <div className="card"><p className="muted">{[v.views, v.published].filter(Boolean).join(" · ")}</p><p>{v.description}</p></div>
       </div>

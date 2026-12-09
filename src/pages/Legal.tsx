@@ -15,7 +15,7 @@ export default function Legal({ kind }: { kind: Kind }) {
       {kind === "terms" ? (
         <>
           <h2 className="h3">1. About Learn Ibani</h2>
-          <p>Learn Ibani is an app by Apex that teaches the Ibani language and the history of Bonny and Opobo/Nkoro. By creating an account or continuing as a guest you agree to these terms.</p>
+          <p>Learn Ibani is an app by Apex that teaches the Ibani language and the history of Bonny. By creating an account or continuing as a guest you agree to these terms.</p>
           <h2 className="h3">2. Your account</h2>
           <p>Give accurate details and keep your password private. You are responsible for what happens on your account. We may lock an account after repeated wrong passwords to protect it.</p>
           <h2 className="h3">3. Using the app</h2>

@@ -10,7 +10,7 @@ import { setState } from "../api";
 const STEPS: { key: string; title: string; text: string }[] = [
   { key: "chips", title: "Your streak, coins and bait", text: "Finish a lesson every day to grow your streak. Coins and bait are rewards you earn." },
   { key: "nav-learn", title: "Learn", text: "Your lessons, one short step at a time. Start here every day." },
-  { key: "nav-stories", title: "Stories", text: "Read the history of Bonny and Opobo, then test what you remember." },
+  { key: "nav-stories", title: "Stories", text: "Read the history of Bonny, then test what you remember." },
   { key: "nav-videos", title: "Videos", text: "Watch and search videos about the language and the people." },
   { key: "nav-games", title: "Games", text: "Play to practise. Win rounds to earn coins." },
   { key: "nav-profile", title: "Profile", text: "See your level and badges, and edit your details." },

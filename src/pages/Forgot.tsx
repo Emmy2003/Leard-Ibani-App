@@ -50,7 +50,7 @@ export default function Forgot() {
   }
 
   return (
-    <AuthShell>
+    <AuthShell compact>
       <Link to="/login" className="auth-back" aria-label="Back to log in"><Icon name="left" /></Link>
       {step === 1 && (
         <form className="stack" onSubmit={send} noValidate>

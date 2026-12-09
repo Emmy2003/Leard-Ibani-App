@@ -37,7 +37,7 @@ export default function StoryIntro() {
   }, [next, prev]);
 
   return (
-    <div className="ob">
+    <div className="ob ob-story-intro">
       <div className="ob-inner">
         <div className="ob-top">
           <Logo size={34} />
@@ -62,8 +62,16 @@ export default function StoryIntro() {
               const photo = c.image ? ONBOARDING_PHOTOS[c.image] : STORY_SCENE_PHOTOS[c.scene];
               return (
                 <section key={c.id} className="story-card" aria-hidden={idx !== i} aria-label={`Story ${idx + 1} of ${cards.length}`}>
-                  {photo && <img className="story-intro-photo" src={photo.src} alt={photo.title} />}
+                  {photo && (
+                    <img
+                      className={"story-intro-photo" + (c.image === "royal" ? " portrait" : "")}
+                      src={photo.src}
+                      alt={photo.title}
+                      decoding="async"
+                    />
+                  )}
                   <div className="stack" style={{ gap: 10 }}>
+                    {c.kicker && <span className="label story-kicker">{c.kicker}</span>}
                     <h1 className="display">{c.headline}</h1>
                     <p className="muted" style={{ fontSize: 18, lineHeight: "28px" }}>
                       {c.text}
@@ -74,8 +82,6 @@ export default function StoryIntro() {
             })}
           </div>
         </div>
-
-        <div style={{ flex: 1 }} />
 
         <div className="dots" role="tablist" aria-label="Story progress">
           {cards.map((c, idx) => (

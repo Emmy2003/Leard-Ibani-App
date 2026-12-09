@@ -16,7 +16,11 @@ export default function Games() {
   const review = getReviewCount();
   return (
     <>
-      <div className="row"><h1 className="display grow">Games</h1><SampleTag sample={hasSampleWords()} /></div>
+      <div className="row">
+        <Link to="/home" className="btn btn-ghost btn-sm">Back</Link>
+        <h1 className="display grow">Games</h1>
+        <SampleTag sample={hasSampleWords()} />
+      </div>
       <p className="muted">Practise your words by playing. Finish a lesson to earn more bait for the fishing game.</p>
       {review > 0 && (
         <div className="card" role="status">

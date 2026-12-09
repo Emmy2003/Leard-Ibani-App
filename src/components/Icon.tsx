@@ -20,7 +20,6 @@ const PATHS: Record<string, string> = {
   search: "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z M20 20l-4-4",
   plus: "M12 5v14 M5 12h14",
   mail: "M3 6h18v12H3z M3 7l9 7 9-7",
-  sms: "M4 5h16v11H9l-5 4V5z",
   chat: "M12 21a9 9 0 1 0-8-5l-1 5 5-1a9 9 0 0 0 4 1z M9 9c0 3 3 6 6 6l1.5-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2L9 9z",
   edit: "M4 20h4L19 9l-4-4L4 16v4z M13 7l4 4",
   camera: "M4 8h3l2-3h6l2 3h3v11H4V8z M12 16a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z",

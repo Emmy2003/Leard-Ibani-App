@@ -4,13 +4,13 @@ Builds the app's lessons from the Ibani Library.
 
   python3 scripts/build-content.py            # or: npm run content
 
-Reads ibani-library/data/{phrases,lexicon,audio}/*.csv and uses ONLY rows whose
-status is "verified" (approved by a named native speaker). Nothing else reaches the app.
-Audio is used only when its row is verified and its consent record exists and is not withdrawn.
+Reads approved entries from the Ibani library. CSV rows must be marked verified
+by a named speaker; the curated JSONL lexicon fallback accepts only quality "ok"
+rows with no flags. Audio requires verified consent that has not been withdrawn.
 
 Lessons: phrases are grouped into units by `category`; lexicon words are grouped by `pos`.
-Every 3 words become one lesson. Result goes into src/data/content.json (level 1).
-If the library has no verified rows yet, content.json is left untouched (sample content stays).
+Every 10 words become one lesson. Output is written to the frontend content and
+the backend seed so both app modes use the same library data.
 """
 import csv, json, shutil, sys
 from collections import OrderedDict
@@ -19,8 +19,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 LIB = ROOT / "ibani-library" / "data"
 CONTENT = ROOT / "src" / "data" / "content.json"
+BACKEND_SEED = ROOT / "backend" / "app" / "seed_content.json"
 AUDIO_OUT = ROOT / "public" / "audio"
-PER_LESSON = 3
+PER_LESSON = 10
 
 
 def rows(name):
@@ -58,6 +59,22 @@ def main():
 
     items = [i for i in items if i[2] and i[3]]
     if not items:
+        lexicon_jsonl = LIB / "lexicon.jsonl"
+        if lexicon_jsonl.exists():
+            for line in lexicon_jsonl.read_text(encoding="utf-8").splitlines():
+                if not line.strip():
+                    continue
+                row = json.loads(line)
+                if row.get("quality") != "ok" or row.get("flags"):
+                    continue
+                ibani = str(row.get("headword") or "").strip()
+                glosses = row.get("glosses") or []
+                english = "; ".join(str(gloss).strip() for gloss in glosses if str(gloss).strip())
+                if not ibani or not english:
+                    continue
+                pos = str(row.get("pos_label") or "Words").strip().title()
+                items.append((f"Words: {pos}" if pos != "Words" else "Words", str(row["id"]), ibani, english, ""))
+    if not items:
         print("No verified rows in ibani-library yet. content.json left unchanged (sample content stays).")
         return 0
 
@@ -89,9 +106,11 @@ def main():
             lv["units"] = []
             lv["comingSoon"] = True
     content.setdefault("meta", {})["sample"] = False
-    CONTENT.write_text(json.dumps(content, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    output = json.dumps(content, ensure_ascii=False, indent=2) + "\n"
+    CONTENT.write_text(output, encoding="utf-8")
+    BACKEND_SEED.write_text(output, encoding="utf-8")
     total = sum(len(g) for g in groups.values())
-    print(f"Built {len(units)} units, {total} verified words, {sum(1 for g in groups.values() for w in g if w['audio'].split('.')[-1] in ('mp3','wav','m4a','ogg') and (AUDIO_OUT / Path(w['audio']).name).exists())} with audio.")
+    print(f"Built {len(units)} units, {total} library words, {sum(1 for g in groups.values() for w in g if w['audio'].split('.')[-1] in ('mp3','wav','m4a','ogg') and (AUDIO_OUT / Path(w['audio']).name).exists())} with audio.")
     return 0
 
 

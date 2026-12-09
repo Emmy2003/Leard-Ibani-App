@@ -27,7 +27,7 @@ export default function Setup() {
   }
 
   return (
-    <div className="ob">
+    <div className="ob ob-setup">
       <div className="ob-inner">
         <div className="ob-top">
           <button className="btn btn-ghost btn-sm" onClick={() => (step === 0 ? nav("/path") : setStep(step - 1))} aria-label="Back">
@@ -42,7 +42,7 @@ export default function Setup() {
         {step === 0 && (
           <>
             <h1 className="display">Why are you learning Ibani?</h1>
-            <div className="stack">
+            <div className="stack setup-options">
               {goals.map((g) => (
                 <button key={g.id} className="option" aria-pressed={goal === g.id} onClick={() => setGoal(g.id)}>
                   <b className="grow">{g.label}</b>
@@ -54,7 +54,7 @@ export default function Setup() {
         {step === 1 && (
           <>
             <h1 className="display">How much Ibani do you know?</h1>
-            <div className="stack">
+            <div className="stack setup-options">
               {levels.map((l) => (
                 <button key={l.id} className="option" aria-pressed={level === l.id} onClick={() => setLevel(l.id)}>
                   <span className="grow"><b>{l.label}</b><span className="muted">{l.hint}</span></span>
@@ -67,7 +67,7 @@ export default function Setup() {
           <>
             <h1 className="display">How much time can you give each day?</h1>
             <p className="muted">Pick what fits your life. You can change it any time in your profile.</p>
-            <div className="stack" role="radiogroup" aria-label="Daily time">
+            <div className="stack setup-options" role="radiogroup" aria-label="Daily time">
               {times.map((t) => (
                 <button key={t.minutes} role="radio" aria-checked={minutes === t.minutes} className="option"
                   aria-pressed={minutes === t.minutes} onClick={() => setMinutes(t.minutes)}>
@@ -81,7 +81,7 @@ export default function Setup() {
         {step === 3 && (
           <>
             <h1 className="display">Quick tour</h1>
-            <div className="stack">
+            <div className="stack setup-tour">
               <div className="card row"><span className="option-icon"><Icon name="learn" size={26} /></span>
                 <span><b>Short lessons</b><br /><span className="muted">Hear a word, type what it means, then practise it again.</span></span></div>
               <div className="card row"><span className="option-icon"><Icon name="bait" size={26} /></span>

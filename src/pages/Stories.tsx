@@ -5,14 +5,14 @@ import SampleTag from "../components/SampleTag";
 import { getStories, guestAllowsStory, useAppState } from "../api";
 import { STORY_SCENE_PHOTOS } from "../assets/photos";
 
-/* STORIES: the history of Bonny and Opobo, told in short illustrated reads with a quick quiz. */
+/* STORIES: the history of Bonny, told in short illustrated reads with a quick quiz. */
 export default function Stories() {
   const { storiesDone, storyBest, user } = useAppState();
   const list = getStories();
   return (
     <>
       <div className="row"><h1 className="display grow">Stories</h1><SampleTag sample={list.some((s) => s.sample)} /></div>
-      <p className="muted">Read the history of the Bonny and Opobo people in short stories. Answer a quick quiz at the end to earn coins and keep your streak.</p>
+      <p className="muted">Read the history of Bonny in short stories. Answer a quick quiz at the end to earn coins and keep your streak.</p>
       <div className="story-grid">
         {list.map((s, i) => {
           const done = storiesDone.includes(s.id);

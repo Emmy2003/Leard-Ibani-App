@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useTheme } from "../theme/ThemeProvider";
 
 /*
@@ -22,11 +23,11 @@ export function LogoMark({ size = 64, tone = "auto" }: { size?: number; tone?: T
   );
 }
 
-type Props = { size?: number; wordmark?: boolean; tagline?: boolean; stacked?: boolean; tone?: Tone };
+type Props = { size?: number; wordmark?: boolean; tagline?: boolean; stacked?: boolean; tone?: Tone; to?: string; link?: boolean };
 
-export default function Logo({ size = 44, wordmark = true, tagline = false, stacked = false, tone = "auto" }: Props) {
-  return (
-    <div className="logo" style={stacked ? { flexDirection: "column", textAlign: "center" } : undefined} aria-label="Learn Ibani" role="img">
+export default function Logo({ size = 44, wordmark = true, tagline = false, stacked = false, tone = "auto", to = "/", link = true }: Props) {
+  const content = (
+    <>
       <span className="logo-mark" style={{ width: size, height: size }}>
         <LogoMark size={size} tone={tone} />
       </span>
@@ -38,6 +39,10 @@ export default function Logo({ size = 44, wordmark = true, tagline = false, stac
           {tagline && <span style={{ fontSize: 13, opacity: 0.8 }}>Learn. Speak. Belong.</span>}
         </span>
       )}
-    </div>
+    </>
   );
+  const style = stacked ? { flexDirection: "column" as const, textAlign: "center" as const } : undefined;
+  return link
+    ? <Link to={to} className="logo" style={style} aria-label="Learn Ibani home">{content}</Link>
+    : <div className="logo" style={style} role="img" aria-label="Learn Ibani">{content}</div>;
 }

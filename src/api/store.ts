@@ -7,7 +7,7 @@
 import { useSyncExternalStore } from "react";
 
 export type PathChoice = "history" | "language" | "video";
-export type OtpMethod = "email" | "sms" | "whatsapp";
+export type OtpMethod = "email";
 
 export type User = {
   name: string;
@@ -86,6 +86,9 @@ export type AppState = {
   toured: boolean;
   welcomeNext: "new" | "returning" | null;
   customVideos: Video[];
+  wordOfDayDate: string | null;
+  wordOfDayId: string | null;
+  wordOfDaySeen: string[];
 };
 
 export const PROGRESS_RESET: Partial<AppState> = {
@@ -115,6 +118,9 @@ const initial: AppState = {
   toured: false,
   welcomeNext: null,
   customVideos: [],
+  wordOfDayDate: null,
+  wordOfDayId: null,
+  wordOfDaySeen: [],
   ...(PROGRESS_RESET as any),
 };
 

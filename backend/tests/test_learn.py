@@ -84,7 +84,9 @@ def client(tmp_path, monkeypatch):
         supabase_service_key="secret",
         max_upload=1000,
     )
-    learn_routes.setup(FakeService(), settings)
+    service = FakeService()
+    service.db = learn.db.connect(settings.database_url)
+    learn_routes.setup(service, settings)
     learn.seed_content(learn_routes.db, CONTENT)
 
     uploads = []

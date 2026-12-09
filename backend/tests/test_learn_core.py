@@ -25,6 +25,28 @@ def test_seed_fills_empty_database_once():
     assert not any("Ibani word" in w["ibani"] for w in words)  # no placeholders
 
 
+def test_seed_replaces_legacy_placeholder_words():
+    db = fresh()
+    learn.seed_content(db, {
+        "levels": [{
+            "id": "legacy", "title": "Old", "units": [{
+                "id": "old-unit", "title": "Old", "lessons": [{
+                    "id": "old-lesson", "title": "Old", "words": [{
+                        "id": "old-word", "ibani": "Ibani word 27",
+                        "english": "Meaning 27", "sample": False,
+                    }],
+                }],
+            }],
+        }],
+    })
+
+    assert learn.ensure_seeded(db) is True
+    content = learn.build_content(db, full=True)
+    words = [w for lv in content["levels"] for u in lv["units"] for l in u["lessons"] for w in l["words"]]
+    assert words and not any("Ibani word" in w["ibani"] for w in words)
+    assert learn.ensure_seeded(db) is False
+
+
 def test_guest_content_is_trimmed():
     db = fresh()
     learn.ensure_seeded(db)
