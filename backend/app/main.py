@@ -1,4 +1,6 @@
 import secrets
+import logging
+import traceback
 from typing import Literal
 from urllib.parse import quote
 
@@ -15,6 +17,7 @@ from .service import ApiError, Service
 
 
 settings = config.load()
+log = logging.getLogger("learn_ibani.api")
 service = Service(
     db.connect(settings.database_url),
     settings,
@@ -128,6 +131,25 @@ async def api_error(request: Request, error: ApiError):
     )
 
     return JSONResponse(body, status_code=error.status, headers=headers)
+
+
+@app.exception_handler(Exception)
+async def unhandled_error(request: Request, error: Exception):
+    log.error(
+        "Unhandled API error %s %s\n%s",
+        request.method,
+        request.url.path,
+        "".join(traceback.format_exception(type(error), error, error.__traceback__)),
+    )
+    return JSONResponse(
+        {
+            "error": {
+                "code": "server_error",
+                "message": "The server encountered an unexpected problem. Please try again.",
+            }
+        },
+        status_code=500,
+    )
 
 
 def client_ip(request: Request) -> str:

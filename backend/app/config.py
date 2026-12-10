@@ -23,6 +23,8 @@ class Settings:
     smtp_user: str = ""
     smtp_password: str = ""
     mail_from: str = "Learn Ibani <no-reply@localhost>"
+    brevo_api_key: str = ""
+    brevo_sender_name: str = "Learn Ibani"
 
     max_attempts: int = 4
     lock_seconds: int = 3600
@@ -101,6 +103,8 @@ def load() -> Settings:
             "MAIL_FROM",
             "Learn Ibani <no-reply@localhost>",
         ),
+        brevo_api_key=os.getenv("BREVO_API_KEY", ""),
+        brevo_sender_name=os.getenv("BREVO_SENDER_NAME", "Learn Ibani"),
         public_api_url=os.getenv(
             "PUBLIC_API_URL",
             "http://localhost:8000",

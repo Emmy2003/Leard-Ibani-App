@@ -30,6 +30,7 @@ export default function Forgot() {
       setDemoCode(r.code);
       setStep(2);
     } catch (x) {
+      if (import.meta.env.DEV) console.error("[Learn Ibani forgot-password]", x);
       setError(x instanceof AuthError ? x.message : "Something went wrong.");
     } finally {
       setBusy(false);

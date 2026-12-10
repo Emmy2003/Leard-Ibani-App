@@ -59,6 +59,7 @@ export default function Auth({ mode }: { mode: "signup" | "login" }) {
       const user = signup ? await signUp({ name, email, password, confirm }) : await logIn({ email, password });
       nav(routeFor(user), { replace: true });
     } catch (err) {
+      if (import.meta.env.DEV) console.error("[Learn Ibani auth]", err);
       setFormError(
         err instanceof AuthError
           ? err.message
