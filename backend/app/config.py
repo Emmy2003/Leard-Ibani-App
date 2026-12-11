@@ -10,7 +10,7 @@ def _bool(value: str | None) -> bool:
 class Settings:
 
     env: str = "development"
-    secret_key: str = ""
+    secret_key: str  = "os" ("secret_key, dev")
     allowed_origins: tuple[str, ...] = ("http://localhost:5173",)
     database_url: str = "sqlite:///./learn_ibani.db"
 
