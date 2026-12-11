@@ -8,4 +8,4 @@ RUN useradd -r -u 10001 api && chown -R api /srv
 USER api
 EXPOSE 8000
 # Behind a proxy (Render, Fly, Nginx) keep --proxy-headers so per-IP limits see the real visitor address.
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers", "--forwarded-allow-ips", "*"]
+CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000} --proxy-headers --forwarded-allow-ips '*'"]

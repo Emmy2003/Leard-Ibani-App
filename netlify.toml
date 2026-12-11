@@ -5,7 +5,9 @@
 
 [build.environment]
   NODE_VERSION = "20"
-  # Set VITE_API_URL in Netlify > Site settings > Environment variables (https://YOUR-API-ADDRESS)
+  # REQUIRED: set VITE_API_URL in Netlify > Site configuration > Environment variables to your Render API address
+  # (for example https://learn-ibani-api.onrender.com), then trigger a new deploy. Without it the app runs as a
+  # browser-only demo and shows one-time codes on screen instead of emailing them.
 
 [[redirects]]          # lets /lesson/1 and /auth/callback open directly
   from = "/*"
@@ -15,8 +17,8 @@
 [[headers]]
   for = "/*"
   [headers.values]
-    # EDIT connect-src: put your API address in place of api.example.com
-    Content-Security-Policy = "default-src 'self'; img-src 'self' data: https://i.ytimg.com; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://api.example.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+    # connect-src allows any *.onrender.com API. If you move the API to your own domain, add it here.
+    Content-Security-Policy = "default-src 'self'; img-src 'self' data: https://i.ytimg.com; frame-src https://www.youtube-nocookie.com; connect-src 'self' https://*.onrender.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Strict-Transport-Security = "max-age=31536000; includeSubDomains"

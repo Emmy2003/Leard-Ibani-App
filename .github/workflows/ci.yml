@@ -8,8 +8,10 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -r backend/requirements.txt
-      - run: python backend/tests/test_service.py
-      - run: python backend/tests/test_attacks.py
+      - run: pip install pytest httpx
+      - run: python -m pytest backend/tests -q
+        env:
+          PYTHONPATH: backend
       - run: pip install pip-audit && pip-audit -r backend/requirements.txt
       - run: python -m compileall -q backend/app
   frontend:

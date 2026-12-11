@@ -3,7 +3,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from fastapi.testclient import TestClient
 
-from app import config, learn, learn_routes
+from app import config, db as dbmod, learn, learn_routes
 from app.service import ApiError
 
 
@@ -85,9 +85,9 @@ def client(tmp_path, monkeypatch):
         max_upload=1000,
     )
     service = FakeService()
-    service.db = learn.db.connect(settings.database_url)
+    service.db = dbmod.connect(settings.database_url)
     learn_routes.setup(service, settings)
-    learn.seed_content(learn_routes.db, CONTENT)
+    learn.seed_content(learn_routes.db, CONTENT, replace=True)
 
     uploads = []
 

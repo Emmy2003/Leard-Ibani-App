@@ -1,3 +1,4 @@
+import logging
 import hashlib
 import hmac
 import json
@@ -485,6 +486,7 @@ class Service:
             self._record(f"otp:{email}")
             self._record(f"otpip:{ip}")
 
+            outgoing = None
             row = self._user(email)
             eligible = row is not None and (purpose == "reset" or not row["verified"])
             self.db.execute(
@@ -509,19 +511,32 @@ class Service:
                     else "reset your Learn Ibani password"
                 )
                 minutes = self.s.otp_ttl // 60
-                self.mail.send(
+                outgoing = (
                     email,
                     f"Your Learn Ibani code: {code}",
                     f"Use this code to {action}:\n\n    {code}\n\n"
                     f"It expires in {minutes} minutes. "
                     "If you did not ask for it, ignore this email and do not share the code.",
                 )
-            return {
+            result = {
                 "sent": True,
                 "method": "email",
                 "expiresIn": self.s.otp_ttl,
                 "resendIn": self.s.otp_resend_wait,
             }
+
+        # Send AFTER the database lock is released: a slow mail provider must never freeze every other request.
+        if outgoing:
+            try:
+                self.mail.send(*outgoing)
+            except Exception:
+                logging.getLogger("learn_ibani.mail").exception("Could not send the one-time code email")
+                raise ApiError(
+                    503,
+                    "email_failed",
+                    "We could not send the email right now. Please try again in a minute.",
+                )
+        return result
 
     def _check_otp(self, email: str, purpose: str, code: str) -> None:
         if not re.match(r"^\d{6}$", code or ""):
