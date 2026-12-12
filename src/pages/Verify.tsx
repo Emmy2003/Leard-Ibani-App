@@ -81,8 +81,8 @@ export default function Verify() {
       ) : (
         <>
           <h1 className="h2" style={{ textAlign: "center" }}>Enter your code</h1>
-          <p className="muted" style={{ textAlign: "center" }}>
-            We sent a 6 digit code by email to <b>{maskTarget(pending.method, pending.target)}</b>.
+          <p className="muted" style={{ textAlign: "center", overflowWrap: "anywhere", wordBreak: "break-word" }}>
+            We sent a 6 digit code by email to <b style={{ overflowWrap: "anywhere", wordBreak: "break-word" }}>{maskTarget(pending.method, pending.target)}</b>.
           </p>
           {pending.code && (
             <div className="notice demo">

@@ -267,6 +267,12 @@ select {
 }
 .option b {
   display: block;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.option .muted {
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 /* Onboarding pages (no app navigation) */
