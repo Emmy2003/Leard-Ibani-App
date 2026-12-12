@@ -21263,6 +21263,215 @@
           "url": "https://kristinareports.net/amanyanabo-football-tournament-bonny-kingdom-boat-regatta-gets-big-boost-as-lg-chairman-endorses-events/"
         }
       ]
+    },
+    {
+      "id": "s5",
+      "title": "The founding of Bonny",
+      "scene": "founding",
+      "minutes": 4,
+      "summary": "How Ijaw settlers founded Bonny and gave the island its first name, Okoloama.",
+      "pages": [
+        {
+          "text": "Bonny's founders were Ijaw people who came from the Kolokuma area, in the Ebeni-toru region of what is now Bayelsa State. Most accounts place the founding of the settlement at around 1000 AD, many centuries before European ships ever reached the coast."
+        },
+        {
+          "text": "The first settlement was at a place called Orupiri. The people later moved to a new site on the island, which they named Okoloama — meaning “curlew town” — because the island was full of curlews, a kind of wading bird."
+        },
+        {
+          "text": "Tradition names four early kings as the founders of the settlement: Ndoli (also called Okpara Ndoli), Opuamakuba, Alagbariya and Asimini. Their descendants became the ruling houses of Bonny."
+        },
+        {
+          "text": "From the 15th century, European traders began arriving on this coast, and the port grew into one of the busiest on the Niger Delta. The English later shortened and anglicised the name to “Bonny,” which is still used today, alongside the older name Okoloama."
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Where did Bonny's founders originally come from?",
+          "options": [
+            "The Kolokuma area, Ebeni-toru region",
+            "Lagos Island",
+            "The Cameroon coast"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "What did the island's first name, Okoloama, mean?",
+          "options": [
+            "Curlew town",
+            "River mouth",
+            "Royal island"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "About how long ago was Bonny founded?",
+          "options": [
+            "Around 1000 AD",
+            "In the 1800s",
+            "In the 1700s"
+          ],
+          "answer": 0
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikipedia: Kingdom of Bonny",
+          "url": "https://en.wikipedia.org/wiki/Kingdom_of_Bonny"
+        },
+        {
+          "title": "Wikipedia: Ibani tribe",
+          "url": "https://en.wikipedia.org/wiki/Ibani_tribe"
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "title": "The significance of Bonny's symbol",
+      "scene": "symbol",
+      "minutes": 3,
+      "summary": "Why a wading bird still appears on Bonny's crest, seals and buildings today.",
+      "pages": [
+        {
+          "text": "Visitors to Bonny often notice the same image appearing again and again: a tall wading bird, standing watch, on the Bonny Consulate building, on official seals, and in community crests."
+        },
+        {
+          "text": "The best-documented explanation traces back to the island's very first name. Before it was called Bonny, the settlement was named Okoloama, meaning “curlew town,” because the island was said to be full of curlews — long-legged wading birds that lived along its creeks and mudflats."
+        },
+        {
+          "text": "Over time, that founding image of the bird of the creeks became a lasting emblem of the kingdom itself: a reminder that Bonny's identity began on the water, among its creeks, mangroves and waterbirds, long before it became a trading port."
+        },
+        {
+          "text": "This is the clearest account available from written sources. If your family or palace history holds a fuller or different telling of why the bird was chosen, it is worth recording and sharing — Learn Ibani would welcome it."
+        }
+      ],
+      "quiz": [
+        {
+          "q": "What animal is most closely linked to Bonny's original name and its symbol?",
+          "options": [
+            "A curlew (wading bird)",
+            "A leopard",
+            "A crocodile"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "What did Bonny's first name, Okoloama, mean?",
+          "options": [
+            "Curlew town",
+            "Trading post",
+            "Royal house"
+          ],
+          "answer": 0
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikipedia: Kingdom of Bonny",
+          "url": "https://en.wikipedia.org/wiki/Kingdom_of_Bonny"
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "title": "The slave trade in Bonny",
+      "scene": "slaveTrade",
+      "minutes": 5,
+      "summary": "A factual look at Bonny's painful role as a major slave-trading port, and its end.",
+      "pages": [
+        {
+          "text": "This is a difficult but important part of Bonny's history. From the 15th century, after Portuguese ships first reached this coast, Bonny grew into one of the busiest ports of what became known as the Atlantic slave trade, on a stretch of coast once called the “Slave Coast.”"
+        },
+        {
+          "text": "Over the centuries that followed, control of the trade passed between European nations trading along this coast, with the Dutch and later the British playing the largest part. It was the British who renamed the port “Bonny,” the name that is still used today."
+        },
+        {
+          "text": "Bonny's rulers and merchant houses built a navy of large war canoes to protect and extend their trade routes along the creeks; some of these canoes were large enough to carry up to 140 people and were fitted with bow-mounted guns."
+        },
+        {
+          "text": "In 1807, Britain passed a law abolishing its own involvement in the slave trade. In the decades that followed, Bonny's economy shifted away from the slave trade entirely, toward exporting palm oil, palm kernels, ivory and Guinea pepper — trades that shaped the kingdom's economy for the rest of the 19th century."
+        }
+      ],
+      "quiz": [
+        {
+          "q": "Around when did Bonny become a major slave-trading port?",
+          "options": [
+            "From the 15th century, after European ships arrived",
+            "Only in the 20th century",
+            "Before any European contact"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "What did Britain do in 1807?",
+          "options": [
+            "Passed a law abolishing its own slave trade",
+            "Founded the Bonny Consulate",
+            "Crowned the first Amanyanabo"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "What did Bonny's economy shift toward after the slave trade ended?",
+          "options": [
+            "Palm oil, palm kernels, ivory and Guinea pepper",
+            "Cocoa and rubber",
+            "Gold mining"
+          ],
+          "answer": 0
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikipedia: Kingdom of Bonny",
+          "url": "https://en.wikipedia.org/wiki/Kingdom_of_Bonny"
+        },
+        {
+          "title": "Wikipedia: Ibani tribe",
+          "url": "https://en.wikipedia.org/wiki/Ibani_tribe"
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "title": "St Stephen's Cathedral, Bonny",
+      "scene": "church",
+      "minutes": 3,
+      "summary": "The Anglican cathedral at the heart of Grand Bonny, and its place in royal and community life.",
+      "pages": [
+        {
+          "text": "St Stephen's Cathedral stands in Grand Bonny as the kingdom's Anglican cathedral, built in the era of Christian mission work that reached the Niger Delta in the 19th century."
+        },
+        {
+          "text": "Christianity's arrival in the royal house goes back generations: King William Dappa Pepple I, Perekule V, an ancestor of today's king, became the first Bonny monarch to adopt Christianity, and died in 1866. His conversion opened the way for churches and mission schools to grow across the kingdom."
+        },
+        {
+          "text": "St Stephen's has remained closely tied to royal and national life ever since. In June 2025, a thanksgiving service for the king's 60th birthday was held there, attended by Governor Siminialayi Fubara — one example of how the cathedral continues to host the kingdom's most significant occasions."
+        },
+        {
+          "text": "Today the cathedral is also one of Bonny's most recognisable landmarks, a reminder of how deeply the mission era shaped the kingdom's religious and community life, alongside its older Ibani traditions."
+        }
+      ],
+      "quiz": [
+        {
+          "q": "What kind of church is St Stephen's Cathedral?",
+          "options": [
+            "Anglican",
+            "Catholic",
+            "Methodist"
+          ],
+          "answer": 0
+        },
+        {
+          "q": "Which king was the first Bonny monarch to become a Christian?",
+          "options": [
+            "William Dappa Pepple I, Perekule V",
+            "Edward Asimini William Dappa Pepple III",
+            "Captain Opuada Secondus Pepple"
+          ],
+          "answer": 0
+        }
+      ],
+      "sources": []
     }
   ]
 }

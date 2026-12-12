@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import Icon from "../components/Icon";
 import Ring from "../components/Ring";
 import StreakCard from "../components/StreakCard";
+import PhotoCarousel from "../components/PhotoCarousel";
 import {
   displayName,
   greeting,
@@ -152,6 +153,8 @@ export default function Home() {
           </Link>
         </div>
       </div>
+
+      <PhotoCarousel />
     </>
   );
 }

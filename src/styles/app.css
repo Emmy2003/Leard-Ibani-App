@@ -993,6 +993,30 @@ a.card:hover, button.card:hover, .card.tap:hover { transform: translateY(-3px); 
 @keyframes toastIn { from { opacity: 0; transform: translate(-50%, -24px) scale(.95); } to { opacity: 1; transform: translate(-50%, 0); } }
 .welcome-toast { position: fixed; top: calc(14px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%); z-index: 150; max-width: min(92vw, 460px); padding: 14px 22px; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 700; text-align: center; box-shadow: 0 12px 30px rgba(0,0,0,.28); animation: toastIn .5s cubic-bezier(.2,.8,.2,1) both; cursor: pointer; }
 
+.carousel-card { overflow: hidden; }
+.carousel-track {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 4px;
+  -webkit-overflow-scrolling: touch;
+}
+.carousel-item {
+  flex: 0 0 auto;
+  width: 240px;
+  scroll-snap-align: start;
+  margin: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+.carousel-item img { width: 100%; height: 160px; object-fit: cover; display: block; }
+.carousel-item figcaption { padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+.carousel-item figcaption b { font-size: 14px; }
+.carousel-item figcaption span { font-size: 12px; color: var(--muted); }
+
 .ibani-keypad {
   position: fixed;
   right: max(16px, env(safe-area-inset-right, 0px));
