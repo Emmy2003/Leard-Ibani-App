@@ -115,6 +115,7 @@ export default function Lesson() {
         )}
         <div className="row" style={{ flexWrap: "wrap", justifyContent: "center" }}>
           {result.passed ? <Link to="/home" className="btn btn-primary">Continue</Link> : <button className="btn btn-primary" onClick={retry}>Try again</button>}
+          {!result.passed && <Link to="/home" className="btn btn-secondary">Back to lessons</Link>}
           {result.bait > 0 && <Link to="/games" className="btn btn-secondary">Play a game</Link>}
         </div>
       </div>

@@ -1,5 +1,6 @@
 /* PICTURES: every photo is bundled here so it always ships with the app. Edit captions in this list. */
 import p_king from "./king.jpg";
+import p_king_30th from "./king-30th-anniversary.jpg";
 import p_bonny_local_government_chairman from "./bonny-local-government-chairman.jpg";
 import p_chairman_wilcox from "./chairman-wilcox.jpg";
 import p_chairman_irimagha from "./chairman-irimagha.jpg";
@@ -25,6 +26,7 @@ import p_canoe_race from "../backgrounds/canoe-race.jpg";
 export type Photo = { src: string; title: string; caption: string };
 export const PHOTOS: Photo[] = [
   { src: p_king, title: 'The King of Bonny', caption: 'Royal portrait. Add the name, title and photo credit.' },
+  { src: p_king_30th, title: 'His Majesty King Edward Asimini William Dappa Pepple III, Perekule XI', caption: '30 years on the throne of Grand Bonny Kingdom, 1996-2026.' },
   { src: p_bonny_local_government_chairman, title: 'Amasenibo Hon. Abinye Blessing Pepple, DSSRS', caption: 'Chairman, Bonny Local Government Area (as captioned on the photo).' },
   { src: p_chairman_wilcox, title: 'Dame Hon. Anengi Barasua Claude Wilcox, DSSRS, JP', caption: 'Chairman, Caretaker Committee, Bonny LGA (as captioned on the photo).' },
   { src: p_chairman_irimagha, title: 'Hon. Engr. David Rogers Irimagha', caption: 'Executive Chairman, Bonny LGA (as captioned on the photo).' },
@@ -49,11 +51,12 @@ export const STORY_PHOTOS: Record<string, Photo> = {
   canoes: { src: p_historic_canoes, title: "Historic canoes", caption: "Historic photograph from the Bonny collection." },
   church: { src: p_st_stephen, title: "St Stephen's Church, Bonny", caption: "St Stephen's Church in Bonny." },
   royal: { src: p_king, title: "The King of Bonny", caption: "Royal portrait from the Bonny collection." },
+  anniversary: { src: p_king_30th, title: "His Majesty King Edward Asimini William Dappa Pepple III, Perekule XI", caption: "30 years on the throne of Grand Bonny Kingdom, 1996-2026." },
 };
 
 export const STORY_SCENE_PHOTOS: Record<string, Photo> = {
   kingdom: STORY_PHOTOS.royal,
-  drums: STORY_PHOTOS.church,
+  drums: STORY_PHOTOS.anniversary,
   canoe: STORY_PHOTOS.canoes,
   river: STORY_PHOTOS.coast,
   welcome: { src: p_bonny_regatta, title: "Bonny Kingdom Boat Regatta", caption: "A celebration of boats and Bonny culture." },
