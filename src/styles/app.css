@@ -993,6 +993,60 @@ a.card:hover, button.card:hover, .card.tap:hover { transform: translateY(-3px); 
 @keyframes toastIn { from { opacity: 0; transform: translate(-50%, -24px) scale(.95); } to { opacity: 1; transform: translate(-50%, 0); } }
 .welcome-toast { position: fixed; top: calc(14px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%); z-index: 150; max-width: min(92vw, 460px); padding: 14px 22px; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 700; text-align: center; box-shadow: 0 12px 30px rgba(0,0,0,.28); animation: toastIn .5s cubic-bezier(.2,.8,.2,1) both; cursor: pointer; }
 
+.ibani-keypad {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right, 0px));
+  bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+  z-index: 140;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+.ibani-keypad-fab {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 24px rgba(0,0,0,.25);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+}
+.ibani-keypad-fab-glyph { font-family: inherit; }
+.ibani-keypad-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 16px 36px rgba(0,0,0,.28);
+  padding: 14px;
+  width: min(280px, calc(100vw - 32px));
+  animation: popIn .15s ease both;
+}
+.ibani-keypad-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+.ibani-key {
+  font-size: 22px;
+  font-weight: 700;
+  padding: 10px 0;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--ink, inherit);
+}
+.ibani-key:active { background: var(--accent); color: #fff; }
+.ibani-keypad-hint { margin: 10px 0 0; font-size: 12px; color: var(--muted); text-align: center; }
+@media (min-width: 1024px) {
+  .ibani-keypad { bottom: max(24px, env(safe-area-inset-bottom, 0px)); }
+}
+
 /* compact social row (replaces the three tall buttons) */
 .social-row { display: flex; gap: 8px; }
 .social-row .social { flex: 1; min-width: 0; justify-content: center; gap: 8px; padding-left: 8px; padding-right: 8px; min-height: 46px; }

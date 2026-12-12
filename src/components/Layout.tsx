@@ -7,6 +7,7 @@ import GuestBanner from "./GuestBanner";
 import Tour from "./Tour";
 import WelcomeToast from "./WelcomeToast";
 import NotificationBell from "./NotificationBell";
+import IbaniKeypad from "./IbaniKeypad";
 import { checkBadges, currentStreak, displayName, logOut, refreshReminders, useAppState } from "../api";
 
 /*
@@ -119,6 +120,7 @@ export default function Layout() {
         ))}
       </nav>
       <WelcomeToast />
+      <IbaniKeypad />
       {!state.toured && !!state.user?.preferredName && !!state.user?.dailyMinutes && pathname === "/home" && <Tour />}
     </div>
   );
